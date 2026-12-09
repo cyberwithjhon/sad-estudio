@@ -3071,6 +3071,8 @@ function srs(id){
     s.streak=0;s.good=0;s.days=[];s.mastered=false;s.v=2;
   }
   if(!Array.isArray(s.days))s.days=[];
+  if(s.lapses==null)s.lapses=0;
+  if(s.rstep==null)s.rstep=0;
   return s;
 }
 function isDue(id,horizon){return srs(id).due<=NOW()+(horizon||0);}
@@ -3093,50 +3095,63 @@ function capDue(now,due){
   if(now>=CAP_DAY)return Math.min(due,now+dayMs);   // después del 18 dic: como mucho 1 día
   return Math.min(due,CAP_DAY);
 }
-// Aplica la nota automática. Devuelve {g, due, requeue:true si hay que volver a meterlo en la sesión}
+// Aplica la nota automática. g: 0 Mal, 1 Difícil (acierto lento), 2 Bien, 3 Fácil.
+// Fases: learning (nuevo) → review; relearning (tras un fallo) con pasos 1 → 2 → 4 días.
+const RELEARN_STEPS=[1,2,4];
 function schedule(id,g){
   const s=srs(id);const now=NOW();
-  s.reps=(s.reps||0)+1;s.lastG=g;s.lastAt=now;
+  const prevAt=s.lastAt||null;
+  const shortGap=prevAt!=null&&(now-prevAt)<60*MIN;   // repaso anterior hace menos de 1 hora
+  s.reps=(s.reps||0)+1;
   let requeue=false;
-  if(g===0){
-    s.phase='learning';s.ease=Math.max(1.3,s.ease-0.2);
-    s.iv=10/1440;s.streak=0;s.good=0;s.days=[];s.mastered=false;requeue=true;
+  if(g<=1){
+    // fallo (o acierto lento): a reaprendizaje, 10 min
+    s.phase='relearning';s.rstep=0;s.lapses=(s.lapses||0)+1;
+    s.ease=Math.max(1.3,s.ease-0.2);
+    s.iv=10/1440;requeue=true;
+    if(g===0){s.streak=0;s.good=0;s.days=[];s.mastered=false;}
   }else{
-    s.streak=(s.streak||0)+1;if(g>=2)s.good=(s.good||0)+1;
+    if(shortGap&&g===3)g=2;                 // hueco corto: como mucho Bien
+    s.streak=(s.streak||0)+1;s.good=(s.good||0)+1;
     const dk=dayKey(now);if(!s.days.includes(dk))s.days.push(dk);
-    if(g===1){
-      s.ease=Math.max(1.3,s.ease-0.15);s.iv=10/1440;requeue=true;   // la fase no cambia: el siguiente acierto bueno da 1 día si estaba aprendiendo
-    }else if(g===2){
-      if(s.phase!=='review'){s.iv=1;}
-      else{s.iv=Math.max(1,s.iv*(s.lastGoodHard?1.2:s.ease));}
-      s.phase='review';
+    if(s.phase==='relearning'){
+      const step=s.rstep||0;
+      s.iv=RELEARN_STEPS[Math.min(step,RELEARN_STEPS.length-1)];
+      const capped=shortGap&&s.iv>1;
+      if(!capped){   // si el hueco corto recorta el intervalo, se repite el mismo paso
+        if(step>=RELEARN_STEPS.length-1){s.phase='review';s.rstep=0;}   // tras el paso de 4 días, intervalos normales
+        else s.rstep=step+1;
+      }
+    }else if(s.phase!=='review'){
+      s.iv=(g===3)?3:1;s.phase='review';
     }else{
-      if(s.phase!=='review'){s.iv=3;}
-      else{s.iv=Math.max(3,s.iv*s.ease*1.3);}
-      s.phase='review';s.ease=Math.min(3,s.ease+0.15);
+      if(g===2)s.iv=Math.max(1,s.iv*(s.lastGoodHard?1.2:s.ease));
+      else{s.iv=Math.max(3,s.iv*s.ease*1.3);s.ease=Math.min(3,s.ease+0.15);}
     }
+    if(shortGap)s.iv=Math.min(s.iv,1);      // hueco corto: como mucho 1 día
   }
   if(g===1)s.lastGoodHard=true;else if(g>=2)s.lastGoodHard=false;
-  let due=now+s.iv*dayMs;
-  due=capDue(now,due);
+  s.lastG=g;s.lastAt=now;
+  let due=capDue(now,now+s.iv*dayMs);
   s.iv=Math.max(0,(due-now)/dayMs);
   s.due=due;
-  if(g!==0&&s.streak>=3&&s.good>=2&&s.days.length>=2&&s.iv>=3)s.mastered=true;
+  if(g>=2&&s.streak>=3&&s.good>=2&&s.days.length>=2&&s.iv>=3)s.mastered=true;
   save();
   return {g,due,requeue};
 }
-function fmtIn(ms){
+function fmtIn(ms,due){
   if(ms<=30000)return 'ahora';
   const m=Math.round(ms/MIN);
   if(m<60)return 'en '+m+' min';
-  const h=ms/3600000;
-  if(h<36)return 'en '+Math.round(h)+' h';
-  const d=Math.round(ms/dayMs);
-  return 'en '+d+(d===1?' día':' días');
+  const now=NOW();const d1=new Date(due!=null?due:now+ms);
+  const dayDiff=Math.round((new Date(d1.getFullYear(),d1.getMonth(),d1.getDate())-today())/dayMs);
+  if(dayDiff<=0)return 'en '+Math.max(1,Math.round(ms/3600000))+' h';
+  if(dayDiff===1)return 'mañana';
+  return 'en '+dayDiff+' días';
 }
 function resultBox(res,extra){
   const cls=['bad','warn','ok','ok'][res.g];
-  return '<div class="expl auto '+cls+'"><b>'+GNAME[res.g]+'</b>'+(extra?' · '+extra:'')+'<br>Próximo repaso: '+fmtIn(res.due-NOW())+'</div>';
+  return '<div class="expl auto '+cls+'"><b>'+GNAME[res.g]+'</b>'+(extra?' · '+extra:'')+'<br>Vuelve '+fmtIn(res.due-NOW(),res.due)+'</div>';
 }
 
 function stat(id){return P.stats[id]||(P.stats[id]={ok:0,bad:0});}
