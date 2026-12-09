@@ -1,0 +1,3499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SAD Estudio">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>SAD · Estudio para el examen</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1d2330;--mut:#667;--acc:#2563eb;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--line:#e2e5ea;--warn:#b45309}
+body.dark{--bg:#0f141b;--card:#18202b;--fg:#e6e9ef;--mut:#9aa4b2;--acc:#60a5fa;--ok:#4ade80;--okbg:#14321f;--bad:#f87171;--badbg:#3a1717;--line:#2a3442;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 10px}
+.banner{background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b;padding:8px 12px;font-size:.92em}
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+@media (max-width:560px){nav{flex-wrap:wrap;overflow-x:visible}nav button{padding:7px 10px;font-size:.92em}}
+.poolbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:140px;flex:1}
+.poolbtn b{font-size:1.3em}
+nav button{white-space:nowrap}
+main{max-width:820px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:9px 12px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.on{outline:2px solid var(--acc)}
+button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.6em}
+.mut{color:var(--mut);font-size:.88em}
+.q{font-weight:600;white-space:pre-wrap;font-size:1.05em}
+pre,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;white-space:pre-wrap;word-break:break-word}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;align-items:flex-start}
+.opt .l{font-weight:700;min-width:1.4em}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.expl{margin-top:12px;padding:10px;border-left:4px solid var(--acc);background:var(--bg);border-radius:6px;white-space:pre-wrap}
+.tag{display:inline-block;font-size:.75em;padding:2px 7px;border-radius:20px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:80px;flex:1}
+.bar i{display:block;height:100%;background:var(--acc)}
+.chip{border-radius:20px;padding:5px 10px;font-size:.9em}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.grades button{padding:12px 4px}
+textarea{width:100%;min-height:140px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.flip{width:100%;font:inherit;color:inherit;border:1px dashed var(--line);background:var(--bg);border-radius:10px;padding:12px;min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15em;cursor:pointer;white-space:pre-wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.nav2{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.nav2 button{padding:5px 9px;min-width:36px}
+.nav2 button.a{border-color:var(--ok)} .nav2 button.w{border-color:var(--bad)}
+h2{margin:8px 0}h3{margin:10px 0 4px}
+ul{padding-left:20px}
+label{cursor:pointer}
+input[type=number]{width:70px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.expl.auto.bad{border-left-color:var(--bad)} .expl.auto.ok{border-left-color:var(--ok)} .expl.auto.warn{border-left-color:var(--warn)}
+.okbtn{background:var(--okbg);border-color:var(--ok)} .badbtn{background:var(--badbg);border-color:var(--bad)}
+.twob{display:grid;grid-template-columns:1fr 1fr}
+.chk{display:flex;flex-direction:column;gap:6px;margin-top:6px} .chk label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px}
+button,label,.opt,.flip{cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.08);touch-action:manipulation}
+</style>
+</head>
+<body>
+<div id="jsbanner" class="banner">Si los botones no responden, ábrelo en el navegador (Safari/Chrome).</div>
+<div id="storewarn" class="banner" hidden>No se puede guardar el progreso en esta vista. Cópialo antes de cerrar.<div class="row" style="margin-top:6px"><button type="button" id="cpProg">Copiar código de progreso</button><button type="button" id="psProg">Pegar código</button></div><textarea id="progCode" style="display:none;min-height:70px;margin-top:6px" placeholder="Pega aquí el código"></textarea><div class="row"><button type="button" id="psGo" style="display:none">Cargar código pegado</button></div></div>
+<header>
+  <div class="brand"><span>SAD · Estudio</span><button id="theme" title="Modo oscuro">🌙</button></div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+const BANK = {
+ "mcq": [
+  {
+   "id": "m001",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Fichero: /srv/alumno/reporte.txt · Dueño: samuel · Grupo: alumno.\nLa usuaria ana necesita permisos rw sin cambiar el grupo ni abrir permisos globales. ¿Qué conjunto de comandos es correcto?",
+   "options": [
+    "setfacl -m g:alumno:rw /srv/alumno/reporte.txt\nsetfacl -m m:rw /srv/alumno/reporte.txt",
+    "chmod g+rw /srv/alumno/reporte.txt",
+    "getfacl /srv/alumno/reporte.txt\nsetfacl -m u:ana:rw /srv/alumno/reporte.txt\ngetfacl /srv/alumno/reporte.txt"
+   ],
+   "answer": 2,
+   "expl": "Para dar permisos a una usuaria concreta se añade una entrada de usuario nombrado: setfacl -m u:ana:rw. Las otras opciones cambian los permisos del grupo alumno y afectarían a todos sus miembros. Los getfacl solo sirven para comprobar antes y después.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m002",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Directorio: /datos/informes · Usuarios del grupo alumno: esmeralda, mario, rafael.\nEstos alumnos deben poder leer el contenido y entrar en los directorios, sin escribir. ¿Qué conjunto de comandos es correcto?",
+   "options": [
+    "setfacl -m g:alumno:x /datos/informes\nsetfacl -R -m g:alumno:r /datos/informes\nsetfacl -m m:rx /datos/informes",
+    "setfacl -R -m g:alumno:rx /datos/informes\nsetfacl -m d:g:alumno:rx /datos/informes",
+    "chmod 750 /datos/informes\nchgrp alumno /datos/informes"
+   ],
+   "answer": 1,
+   "expl": "-R aplica rx de forma recursiva a lo que ya existe y la ACL por defecto (d:) hace que los ficheros y subdirectorios que se creen después también hereden rx. La a deja el directorio principal solo con x (sin r) en su primera orden y no pone ACL por defecto. La c cambia el grupo propietario en lugar de añadir una ACL.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m003",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Directorio: /srv/desarrollo · Usuarios del grupo alumno: samuel, mario, rafael.\nEstos alumnos deben tener rwx en los NUEVOS ficheros. ¿Qué comando(s) lo consigue(n)?",
+   "options": [
+    "setfacl -m d:g:alumno:rwx /srv/desarrollo",
+    "setfacl -m g:alumno:rwx /srv/desarrollo",
+    "setfacl -m u:samuel:rwx /srv/desarrollo\nsetfacl -m u:mario:rwx /srv/desarrollo\nsetfacl -m u:rafael:rwx /srv/desarrollo"
+   ],
+   "answer": 0,
+   "expl": "La opción -d crea una ACL por defecto, que heredan los elementos que se creen dentro del directorio a partir de ese momento. La b y la c solo cambian la ACL de acceso del propio directorio, no la de los ficheros nuevos.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m004",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Fichero: /var/secretos/clave.txt\nRafael pertenece al grupo alumno pero debe perder acceso. ¿Qué comando es correcto?",
+   "options": [
+    "setfacl -m g:alumno:--- /var/secretos/clave.txt",
+    "setfacl -m u:rafael:--- /var/secretos/clave.txt",
+    "chmod 640 /var/secretos/clave.txt"
+   ],
+   "answer": 1,
+   "expl": "Una entrada de usuario nombrado para rafael con --- le quita el acceso solo a él, porque la entrada de usuario nombrado se evalúa antes que la del grupo. La a quitaría el acceso a todo el grupo alumno.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m005",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Directorio: /srv/desarrollo\nObjetivo: volver a solo permisos POSIX. ¿Qué comandos lo consiguen?",
+   "options": [
+    "setfacl -b /compartido\nsetfacl -k /compartido",
+    "setfacl -b /compartido",
+    "setfacl -R -b /srv/desarrollo\nsetfacl -R -k /srv/desarrollo"
+   ],
+   "answer": 2,
+   "expl": "-b borra las ACL extendidas de acceso y -k borra las ACL por defecto; hay que usar las dos y de forma recursiva (-R) para incluir el contenido. Además, la a y la b apuntan a /compartido, que no es el directorio del enunciado.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m006",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Se muestra el contenido ACL del fichero:\n# file: /datos/proyecto/documento.pdf\n# owner: samuel\n# group: alumno\nuser::rw-\nuser:ana:r--\nuser:mario:rw-\ngroup::r--\ngroup:alumno:r--\nmask::r--\nother::---\n¿Quién puede modificar el fichero documento.pdf según estas ACL?",
+   "options": [
+    "Solo Samuel.",
+    "Samuel, Mario y los miembros del grupo alumno.",
+    "Samuel y Mario."
+   ],
+   "answer": 0,
+   "expl": "La máscara limita los permisos efectivos de los usuarios nombrados y de los grupos: mario tiene rw- pero con mask r-- su permiso efectivo es r--. La máscara no afecta al propietario (user::), así que solo Samuel (rw-) puede modificarlo.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m007",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Fichero: /srv/alumno/reporte.txt\nTiene ACL con entradas para ana (rw), mario (r) y el grupo alumno.\nQuieres eliminar únicamente la entrada de ana, manteniendo el resto de las entradas. ¿Qué comando es correcto?",
+   "options": [
+    "setfacl -b /srv/alumno/reporte.txt",
+    "setfacl -m u:ana:--- /srv/alumno/reporte.txt",
+    "setfacl -x u:ana /srv/alumno/reporte.txt"
+   ],
+   "answer": 2,
+   "expl": "-x elimina una entrada concreta de la ACL. -b borra todas las entradas extendidas y -m u:ana:--- deja la entrada de ana, solo que sin permisos.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m008",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Ficheros: /datos/plantilla.txt (con una ACL ya configurada) y /datos/nuevo.txt (sin ACL).\nDebes aplicar a nuevo.txt exactamente la misma ACL que tiene plantilla.txt, sin modificar su contenido. ¿Qué comando es correcto?",
+   "options": [
+    "cp /datos/plantilla.txt /datos/nuevo.txt",
+    "getfacl /datos/plantilla.txt | setfacl --set-file=- /datos/nuevo.txt",
+    "chmod --reference=/datos/plantilla.txt /datos/nuevo.txt"
+   ],
+   "answer": 1,
+   "expl": "getfacl saca la ACL en un formato que setfacl --set-file=- puede leer por la entrada estándar, y así se copia solo la ACL. cp sobrescribiría el contenido de nuevo.txt y chmod --reference copia los permisos POSIX, no las entradas ACL extendidas.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m009",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Directorio: /datos/informes (con subdirectorios y ficheros de texto).\nEl grupo alumno debe poder leer todo y entrar en los subdirectorios, pero sin conceder ejecución sobre los ficheros normales. ¿Qué comando es correcto?",
+   "options": [
+    "setfacl -R -m g:alumno:rX /datos/informes",
+    "setfacl -R -m g:alumno:rx /datos/informes",
+    "setfacl -R -m g:alumno:r /datos/informes"
+   ],
+   "answer": 0,
+   "expl": "La X mayúscula da permiso de ejecución solo a directorios y a ficheros que ya eran ejecutables. La x minúscula lo daría también a los ficheros de texto, y solo con r no se podría entrar en los subdirectorios.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m010",
+   "topic": "UF2 · ACL",
+   "source": "Cuestionario ACL (profesor)",
+   "q": "Al ejecutar ls -l /srv/alumno ves esta línea:\n-rw-rw-r--+ 1 samuel alumno 120 nov 26 10:00 reporte.txt\n¿Qué indica el signo + final y cómo consultas lo que oculta?",
+   "options": [
+    "El fichero tiene más de un enlace duro; se consulta con stat reporte.txt.",
+    "El fichero tiene un atributo inmutable; se consulta con lsattr reporte.txt.",
+    "El fichero tiene entradas ACL extendidas; se consultan con getfacl reporte.txt."
+   ],
+   "answer": 2,
+   "expl": "El + al final de los permisos en ls -l indica que hay una ACL extendida, y se consulta con getfacl.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m011",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Tu servidor Linux actúa como cortafuegos perimetral. Quieres que solo se permita acceso SSH (puerto 22 TCP) desde la red 192.168.10.0/24 al propio cortafuegos, que por defecto debe bloquear cualquier otra conexión entrante. Además, quieres permitir las conexiones ya establecidas para no romper tráfico existente. ¿Qué conjunto de reglas implementa correctamente este comportamiento?",
+   "options": [
+    "iptables -P INPUT ACCEPT\niptables -P FORWARD DROP\niptables -A INPUT -p tcp --dport 22 -s 192.168.10.0/24 -j ACCEPT\niptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT",
+    "iptables -P INPUT DROP\niptables -P FORWARD DROP\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A INPUT -p tcp --dport 22 -s 192.168.10.0/24 -j ACCEPT",
+    "iptables -P INPUT DROP\niptables -P FORWARD DROP\niptables -A FORWARD -p tcp --dport 22 -s 192.168.10.0/24 -j ACCEPT\niptables -A INPUT -m conntrack --ctstate NEW -j ACCEPT"
+   ],
+   "answer": 1,
+   "expl": "El tráfico dirigido al propio cortafuegos pasa por INPUT, que debe tener política DROP (restrictiva). Solo se permite lo establecido/relacionado y el SSH desde esa red. La a deja INPUT en ACCEPT y la c pone el SSH en FORWARD (tráfico que atraviesa) y acepta conexiones NEW.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m012",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Dispones de un router Linux que conecta la red interna 192.168.1.0/24 con Internet a través de la interfaz eth0 (WAN). Quieres que los equipos de la LAN puedan acceder a Internet y que solo se permitan a través del cortafuegos los paquetes reenviados que formen parte de conexiones establecidas o relacionadas. ¿Qué conjunto de reglas es correcto?",
+   "options": [
+    "iptables -t nat -A PREROUTING -o eth0 -j MASQUERADE\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A FORWARD -s 192.168.1.0/24 -j ACCEPT",
+    "iptables -t nat -A POSTROUTING -i eth0 -j MASQUERADE\niptables -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A FORWARD -d 192.168.1.0/24 -j DROP",
+    "iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE\niptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A FORWARD -s 192.168.1.0/24 -o eth0 -j ACCEPT"
+   ],
+   "answer": 2,
+   "expl": "MASQUERADE (un caso de SNAT) va en la tabla nat, cadena POSTROUTING y con la interfaz de salida -o eth0. El tráfico de la LAN que atraviesa el router pasa por FORWARD. La a usa PREROUTING con -o, la b usa -i en POSTROUTING y además bloquea lo que va hacia la LAN.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m013",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Tienes un servidor web interno en 192.168.1.100:80 y un cortafuegos con IP pública en la interfaz eth0. Deseas que las conexiones entrantes desde Internet al puerto 80 TCP de la IP pública se redirijan al servidor web interno, y que el tráfico reenviado se permita adecuadamente. ¿Qué reglas aplicarías?",
+   "options": [
+    "iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j DNAT --to-destination 192.168.1.100:80\niptables -A FORWARD -p tcp -d 192.168.1.100 --dport 80 -m conntrack --ctstate NEW,ESTABLISHED,RELATED -j ACCEPT\niptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT",
+    "iptables -t nat -A POSTROUTING -i eth0 -p tcp --dport 80 -j DNAT --to-destination 192.168.1.100:80\niptables -A INPUT -p tcp -d 192.168.1.100 --dport 80 -j ACCEPT\niptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j DROP",
+    "iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j DNAT --to-destination 192.168.1.100:80\niptables -A INPUT -p tcp --dport 80 -j ACCEPT\niptables -A FORWARD -p tcp -s 192.168.1.100 --sport 80 -j DROP"
+   ],
+   "answer": 0,
+   "expl": "DNAT cambia el destino y se hace en PREROUTING con -i (interfaz de entrada). El tráfico hacia el servidor interno atraviesa el cortafuegos, así que se permite en FORWARD. La b pone DNAT en POSTROUTING y la c usa INPUT y encima bloquea las respuestas del servidor.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m014",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Quieres configurar un cortafuegos en un servidor que solo acepte tráfico HTTP y HTTPS entrante hacia sí mismo (puertos 80 y 443 TCP), bloquee el resto de nuevos accesos desde fuera, pero permita el tráfico de retorno de conexiones originadas por el propio servidor. ¿Cuál de las siguientes configuraciones es correcta?",
+   "options": [
+    "iptables -P INPUT ACCEPT\niptables -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j DROP",
+    "iptables -P INPUT DROP\niptables -A INPUT -p tcp --dport 80 -j ACCEPT\niptables -A FORWARD -p tcp --dport 443 -j ACCEPT\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j DROP",
+    "iptables -P INPUT DROP\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT"
+   ],
+   "answer": 2,
+   "expl": "Política restrictiva en INPUT, se aceptan las respuestas de conexiones ya establecidas (el retorno) y se abren 80 y 443 con multiport en INPUT. La a deja la política en ACCEPT y la b pone el 443 en FORWARD y bloquea lo establecido.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m015",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Un servidor actúa como cortafuegos y servidor de aplicaciones a la vez. Quieres permitir tráfico SSH entrante solo desde la IP 203.0.113.10, permitir todo el tráfico saliente, y registrar cualquier intento de conexión SSH desde otras IPs antes de descartarlas. ¿Qué conjunto de reglas en la cadena INPUT lo consigue?",
+   "options": [
+    "iptables -A INPUT -p tcp --dport 22 -j DROP\niptables -A INPUT -p tcp --dport 22 -s 203.0.113.10 -j ACCEPT\niptables -A INPUT -p tcp --dport 22 -j LOG --log-prefix \"SSH_DENY:\"",
+    "iptables -A INPUT -p tcp --dport 22 -s 203.0.113.10 -j ACCEPT\niptables -A INPUT -p tcp --dport 22 -j LOG --log-prefix \"SSH_DENY:\"\niptables -A INPUT -p tcp --dport 22 -j DROP",
+    "iptables -A INPUT -p tcp --sport 22 -s 203.0.113.10 -j ACCEPT\niptables -A INPUT -p tcp --dport 22 -j LOG --log-prefix \"SSH_DENY:\"\niptables -A INPUT -p tcp --dport 22 -j ACCEPT"
+   ],
+   "answer": 1,
+   "expl": "El orden importa: primero se acepta la IP permitida, después se registran (LOG) los demás intentos y al final se descartan (DROP). En la a el DROP va primero y bloquea también a la IP permitida; en la c se filtra por puerto de origen (--sport) y la última regla acepta todo el SSH.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m016",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Tu router Linux da salida a Internet a la LAN 192.168.1.0/24 por eth0, y ya existe una regla en FORWARD que acepta todo el tráfico de la LAN hacia eth0. Quieres impedir que el equipo 192.168.1.50 acceda a Internet, sin afectar al resto. ¿Qué regla es correcta?",
+   "options": [
+    "iptables -A INPUT -s 192.168.1.50 -j DROP",
+    "iptables -I FORWARD 1 -s 192.168.1.50 -o eth0 -j DROP",
+    "iptables -t nat -A POSTROUTING -s 192.168.1.50 -o eth0 -j DROP"
+   ],
+   "answer": 1,
+   "expl": "El tráfico de la LAN hacia Internet atraviesa el router (FORWARD). Como ya hay una regla que lo acepta, el DROP tiene que ir antes: -I FORWARD 1 lo inserta en la posición 1. INPUT solo afecta al tráfico dirigido al propio router.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m017",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Tienes un servidor web interno en 192.168.1.20 escuchando en el puerto 80. Quieres que las conexiones desde Internet al puerto 8080 TCP de la IP pública (eth0) lleguen a ese servidor, y que el tráfico reenviado esté permitido. ¿Qué reglas aplicarías?",
+   "options": [
+    "iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.20:80\niptables -A FORWARD -p tcp -d 192.168.1.20 --dport 8080 -j ACCEPT",
+    "iptables -t nat -A POSTROUTING -o eth0 -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.20:80\niptables -A FORWARD -p tcp -d 192.168.1.20 --dport 80 -j ACCEPT",
+    "iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.20:80\niptables -A FORWARD -p tcp -d 192.168.1.20 --dport 80 -j ACCEPT"
+   ],
+   "answer": 2,
+   "expl": "DNAT en PREROUTING traduce el puerto público 8080 al 80 interno. El filtro FORWARD se aplica después de PREROUTING, así que ve el paquete ya con destino 192.168.1.20:80; por eso se filtra por --dport 80. La a filtra por 8080 y la b usa POSTROUTING.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m018",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Tu router tiene una IP pública fija, 203.0.113.5, en eth0. Quieres que la LAN 192.168.1.0/24 salga a Internet con esa IP usando una traducción de origen explícita en lugar de MASQUERADE. ¿Qué regla es correcta?",
+   "options": [
+    "iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j SNAT --to-source 203.0.113.5",
+    "iptables -t nat -A PREROUTING -s 192.168.1.0/24 -i eth0 -j SNAT --to-source 203.0.113.5",
+    "iptables -t nat -A POSTROUTING -d 192.168.1.0/24 -o eth0 -j DNAT --to-destination 203.0.113.5"
+   ],
+   "answer": 0,
+   "expl": "SNAT cambia el origen y va en POSTROUTING con -o. Si la IP pública es fija se usa SNAT --to-source; si es dinámica, MASQUERADE.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m019",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Quieres que el propio cortafuegos responda a ping (echo-request) solo desde la LAN 192.168.1.0/24 y que descarte cualquier otro ICMP dirigido a él. ¿Qué conjunto de reglas es correcto?",
+   "options": [
+    "iptables -A INPUT -p icmp -j DROP\niptables -A INPUT -p icmp --icmp-type echo-request -s 192.168.1.0/24 -j ACCEPT",
+    "iptables -A INPUT -p icmp --icmp-type echo-request -s 192.168.1.0/24 -j ACCEPT\niptables -A INPUT -p icmp -j DROP",
+    "iptables -A FORWARD -p icmp --icmp-type echo-request -s 192.168.1.0/24 -j ACCEPT\niptables -A FORWARD -p icmp -j DROP"
+   ],
+   "answer": 1,
+   "expl": "Primero se acepta el echo-request de la LAN y después se descarta el resto de ICMP. En la a el DROP va primero y bloquea también a la LAN. FORWARD es para el tráfico que atraviesa el cortafuegos, y aquí el ping va dirigido a él (INPUT).",
+   "origin": "profesor"
+  },
+  {
+   "id": "m020",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario iptables (profesor)",
+   "q": "Un servidor tiene política DROP en INPUT y OUTPUT. Quieres que el propio servidor pueda hacer consultas DNS (UDP 53) a servidores externos y recibir las respuestas, sin abrir nada más. ¿Qué configuración es correcta?",
+   "options": [
+    "iptables -P INPUT DROP\niptables -P OUTPUT DROP\niptables -A OUTPUT -p udp --dport 53 -j ACCEPT\niptables -A INPUT -p udp --sport 53 -m conntrack --ctstate ESTABLISHED -j ACCEPT",
+    "iptables -P INPUT DROP\niptables -P OUTPUT DROP\niptables -A OUTPUT -p udp --dport 53 -j ACCEPT",
+    "iptables -P INPUT DROP\niptables -P OUTPUT DROP\niptables -A INPUT -p udp --dport 53 -j ACCEPT\niptables -A OUTPUT -p udp --sport 53 -j ACCEPT"
+   ],
+   "answer": 0,
+   "expl": "La consulta sale por OUTPUT hacia el puerto 53 (--dport 53). La respuesta vuelve por INPUT desde el puerto 53 (--sport 53) y es ESTABLISHED. La b no deja entrar las respuestas y la c abre el servidor como si fuera un servidor DNS.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m021",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "Juan quiere enviar a Luis un documento confidencial por un canal no seguro sin haber compartido antes ninguna contraseña. ¿Qué clave usa Juan para cifrar la clave de sesión simétrica?",
+   "options": [
+    "La clave pública de Luis.",
+    "La clave privada de Juan.",
+    "La clave pública de Juan.",
+    "La clave privada de Luis."
+   ],
+   "answer": 0,
+   "expl": "En el cifrado híbrido el mensaje se cifra con una clave de sesión simétrica y esa clave se cifra con la pública del destinatario (Luis), para que solo la privada de Luis pueda sacarla. Nunca se usa la propia pública.",
+   "origin": "practica"
+  },
+  {
+   "id": "m022",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "¿Con qué clave firma Juan el mensaje y con cuál comprueba Luis la firma?",
+   "options": [
+    "Juan firma con la pública de Luis; Luis verifica con la privada de Luis.",
+    "Juan firma con su clave privada principal [SC]; Luis verifica con la clave pública de Juan.",
+    "Juan firma con la clave de sesión; Luis verifica con la clave de sesión.",
+    "Juan firma con su subclave pública [E]; Luis verifica con la privada de Juan."
+   ],
+   "answer": 1,
+   "expl": "Se firma con la clave privada del emisor (autenticidad, integridad y no repudio) y se verifica con su clave pública.",
+   "origin": "practica"
+  },
+  {
+   "id": "m023",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "En la práctica de GPG, ¿en qué orden se firma y se cifra el mensaje, y por qué?",
+   "options": [
+    "Primero se cifra y luego se firma, para que la firma sea visible.",
+    "Da igual el orden.",
+    "Primero se firma y después se cifra, así la última capa es la del destinatario y nadie más puede quitar capas ni ver de quién es la firma.",
+    "Solo se cifra; la firma va en un fichero aparte."
+   ],
+   "answer": 2,
+   "expl": "El orden es primero firmar y después encriptar: la firma queda dentro del cifrado.",
+   "origin": "practica"
+  },
+  {
+   "id": "m024",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "¿Qué comando genera el par de claves (firmar y cifrar) de cada usuario?",
+   "options": [
+    "gpg --full-generate-key",
+    "gpg --gen-key --armor",
+    "gpg --import",
+    "ssh-keygen"
+   ],
+   "answer": 0,
+   "expl": "gpg --full-generate-key lanza el asistente: tipo (1) RSA y RSA, 3072 bits, caducidad 1y, nombre, correo y frase de contraseña.",
+   "origin": "practica"
+  },
+  {
+   "id": "m025",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "En la salida de gpg --list-secret-keys aparece «sec rsa3072 [SC]» y «ssb rsa3072 [E]». ¿Qué significa?",
+   "options": [
+    "sec es la subclave de cifrado y ssb la clave principal de firma.",
+    "sec es la clave privada principal, para firmar, y ssb es la subclave para cifrar.",
+    "Las dos son claves públicas.",
+    "sec es la clave de sesión y ssb la huella."
+   ],
+   "answer": 1,
+   "expl": "Con «RSA y RSA» se crea una clave principal para firmar (sec, [SC]) y una subclave para cifrar (ssb, [E]).",
+   "origin": "practica"
+  },
+  {
+   "id": "m026",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "¿Qué comando exporta la clave pública de Juan a un fichero en formato ASCII (armadura)?",
+   "options": [
+    "gpg --armor --output juan_public.asc --export juan@uax.lab",
+    "gpg --armor --output juan_public.asc --export-secret-keys juan@uax.lab",
+    "gpg --import juan_public.asc",
+    "gpg --fingerprint juan@uax.lab > juan_public.asc"
+   ],
+   "answer": 0,
+   "expl": "--export saca la pública y --armor la pone en texto (empieza por -----BEGIN PGP PUBLIC KEY BLOCK-----). --export-secret-keys sacaría la privada, que no se pasa nunca a nadie.",
+   "origin": "practica"
+  },
+  {
+   "id": "m027",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "Las claves públicas se han intercambiado por un canal no seguro. ¿Cómo se comprueba que la clave recibida es realmente de la otra persona y qué se hace después?",
+   "options": [
+    "Se mira la fecha de creación de la clave.",
+    "Se compara la huella (gpg --fingerprint) por otro canal, como en persona o por teléfono, y si coincide se firma en local con gpg --lsign-key.",
+    "Se descifra un mensaje de prueba con la clave pública.",
+    "Se publica la clave en un servidor y se confía en él."
+   ],
+   "answer": 1,
+   "expl": "Para evitar un man in the middle se compara la huella por otro canal. Tras --lsign-key la validez pasa a [full]. La firma local no se exporta ni se publica.",
+   "origin": "practica"
+  },
+  {
+   "id": "m028",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "¿Qué comando firma y cifra mensaje.txt para Luis generando mensaje.gpg?",
+   "options": [
+    "gpg --encrypt --sign --recipient juan@uax.lab --output mensaje.gpg mensaje.txt",
+    "gpg --sign --encrypt --recipient luis@uax.lab --output mensaje.gpg mensaje.txt",
+    "gpg --clearsign --output mensaje.gpg mensaje.txt",
+    "gpg --output mensaje.txt --decrypt mensaje.gpg"
+   ],
+   "answer": 1,
+   "expl": "--sign firma con la privada de Juan y --encrypt --recipient luis@uax.lab cifra para Luis. --clearsign solo firma en claro.",
+   "origin": "practica"
+  },
+  {
+   "id": "m029",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "Sin desencriptar mensaje.gpg, ¿con qué comando se demuestra que el cifrado es híbrido y qué se ve?",
+   "options": [
+    "gpg --list-packets mensaje.gpg: un «pubkey enc packet» (clave de sesión cifrada con la pública de Luis) y un «encrypted data packet» (mensaje cifrado en simétrico).",
+    "gpg --verify mensaje.gpg: la firma de Juan.",
+    "sha256sum mensaje.gpg: el hash del mensaje.",
+    "gpg --list-keys: las claves de Luis."
+   ],
+   "answer": 0,
+   "expl": "--list-packets muestra los paquetes del fichero: la parte asimétrica (pubkey enc packet, RSA) y la simétrica (encrypted data packet). mdc_method: 2 indica que lleva control de integridad.",
+   "origin": "practica"
+  },
+  {
+   "id": "m030",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "Pedro consigue una copia de mensaje.gpg y tiene la clave pública de Luis, pero no su privada. ¿Qué ocurre al ejecutar gpg --decrypt mensaje.gpg en su máquina?",
+   "options": [
+    "Lo descifra, porque tiene la pública de Luis.",
+    "GPG responde «decryption failed: No secret key» y no se crea el fichero.",
+    "Lo descifra con su propia privada.",
+    "GPG dice «BAD signature» pero muestra el texto."
+   ],
+   "answer": 1,
+   "expl": "La clave de sesión va cifrada con la pública de Luis y solo la privada de Luis la abre. La pública sirve para cifrar, no para descifrar.",
+   "origin": "practica"
+  },
+  {
+   "id": "m031",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "Se firma un mensaje en claro con gpg --clearsign y luego alguien cambia el importe de 500K a 100K. ¿Qué muestra gpg --verify sobre la versión modificada?",
+   "options": [
+    "«Good signature from Juan»",
+    "«BAD signature from Juan»",
+    "«No secret key»",
+    "«WARNING: encrypted message has been manipulated!»"
+   ],
+   "answer": 1,
+   "expl": "Al cambiar el texto, su hash ya no coincide con el que firmó Juan con su privada, y la firma pasa a ser incorrecta (BAD signature).",
+   "origin": "practica"
+  },
+  {
+   "id": "m032",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "Se añade texto al final del fichero cifrado mensaje.gpg. Al desencriptarlo, GPG muestra «Good signature» pero también un aviso. ¿Cuál y por qué?",
+   "options": [
+    "«WARNING: encrypted message has been manipulated!», porque el control de integridad (MDC) detecta los datos añadidos fuera de los paquetes.",
+    "«BAD signature», porque la firma se ha roto.",
+    "Ninguno, porque el fichero está cifrado.",
+    "«No secret key», porque falta la clave."
+   ],
+   "answer": 0,
+   "expl": "Lo añadido queda fuera de los paquetes firmados y cifrados, así que la firma sigue siendo buena, pero el control de integridad avisa de que el mensaje cifrado ha sido manipulado.",
+   "origin": "practica"
+  },
+  {
+   "id": "m033",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "¿Cuántas claves intervienen en el cifrado híbrido de la práctica y cuáles son?",
+   "options": [
+    "Dos: la pública y la privada de Juan.",
+    "Tres: las públicas de Juan y Luis y la de sesión.",
+    "Cinco: el par de Juan, el par de Luis y la clave simétrica de sesión, generada en el momento para ese mensaje.",
+    "Una: la clave de sesión."
+   ],
+   "answer": 2,
+   "expl": "Cinco claves: par de Juan, par de Luis y clave de sesión simétrica de un solo uso.",
+   "origin": "practica"
+  },
+  {
+   "id": "m034",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "¿Qué comando usa Luis para descifrar mensaje.gpg y obtener el texto?",
+   "options": [
+    "gpg --output mensaje_desencriptado.txt --decrypt mensaje.gpg",
+    "gpg --verify mensaje.gpg",
+    "gpg --clearsign mensaje.gpg",
+    "gpg --list-packets mensaje.gpg"
+   ],
+   "answer": 0,
+   "expl": "Luis descifra con su privada (GPG le pide su frase de contraseña) y a la vez comprueba la firma con la pública de Juan: «Good signature from Juan».",
+   "origin": "practica"
+  },
+  {
+   "id": "m035",
+   "topic": "UF2 · GPG/criptografía",
+   "source": "Práctica GPG",
+   "q": "Escenario: dos empleados (Juan y Luis) deben intercambiar un documento confidencial por un canal no seguro y nunca han compartido una contraseña. ¿Qué debe garantizarse?",
+   "options": [
+    "Solo que el mensaje llegue rápido.",
+    "Que solo el destinatario pueda leerlo (confidencialidad) y que pueda comprobar quién lo envió y que no ha sido modificado (autenticidad e integridad).",
+    "Que el mensaje sea público pero firmado.",
+    "Que ambos usen la misma contraseña."
+   ],
+   "answer": 1,
+   "expl": "Para eso se usa GPG con cifrado híbrido: cifrar para el destinatario y firmar con la privada del emisor.",
+   "origin": "practica"
+  },
+  {
+   "id": "m036",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "Para bastionar el acceso SSH, ¿qué directiva hace que el servicio solo escuche en el puerto 2222?",
+   "options": [
+    "Port 2222",
+    "ListenAddress 2222",
+    "ssh -p 2222",
+    "AllowPort 2222"
+   ],
+   "answer": 0,
+   "expl": "En /etc/ssh/sshd_config se cambia #Port 22 por Port 2222 y no se deja ningún otro Port. ssh -p 2222 es la opción del cliente para conectarse.",
+   "origin": "practica"
+  },
+  {
+   "id": "m037",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "¿Qué directiva de sshd_config impide que root se conecte por SSH?",
+   "options": [
+    "PermitRootLogin no",
+    "PasswordAuthentication no",
+    "AllowGroups remoto",
+    "MaxAuthTries 0"
+   ],
+   "answer": 0,
+   "expl": "PermitRootLogin no cierra el acceso de root. Así se evita la fuerza bruta contra la cuenta más atacada.",
+   "origin": "practica"
+  },
+  {
+   "id": "m038",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "Se quiere que solo los usuarios del grupo «remoto» puedan conectarse por SSH. ¿Qué directiva se añade?",
+   "options": [
+    "AllowUsers remoto",
+    "AllowGroups remoto",
+    "PermitRootLogin no",
+    "DenyGroups invitado"
+   ],
+   "answer": 1,
+   "expl": "AllowGroups remoto se añade al final del fichero, fuera de cualquier bloque Match. En el log, root e invitado aparecen rechazados porque ninguno de sus grupos está en AllowGroups.",
+   "origin": "practica"
+  },
+  {
+   "id": "m039",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "¿Qué combinación de directivas deja la autenticación solo por clave pública?",
+   "options": [
+    "PubkeyAuthentication yes y PasswordAuthentication no",
+    "PubkeyAuthentication no y PasswordAuthentication yes",
+    "PermitRootLogin yes y PasswordAuthentication yes",
+    "MaxAuthTries 3 y Port 2222"
+   ],
+   "answer": 0,
+   "expl": "Se activa la clave pública y se desactiva la contraseña, lo que anula los ataques a contraseñas.",
+   "origin": "practica"
+  },
+  {
+   "id": "m040",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "¿Qué directiva limita a 3 los intentos de autenticación fallidos por conexión?",
+   "options": [
+    "MaxAuthTries 3",
+    "MaxSessions 3",
+    "LoginGraceTime 3",
+    "MaxStartups 3"
+   ],
+   "answer": 0,
+   "expl": "MaxAuthTries 3 corta la conexión tras tres fallos.",
+   "origin": "practica"
+  },
+  {
+   "id": "m041",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "En la práctica SSH, ¿por qué se copia antes la clave pública del cliente al servidor con ssh-copy-id, antes de desactivar las contraseñas?",
+   "options": [
+    "Porque ssh-copy-id solo funciona con contraseña desactivada.",
+    "Porque si se desactivan las contraseñas antes de dejar una clave pública en el servidor, te quedas fuera.",
+    "Porque la clave pública hay que generarla en el servidor.",
+    "No importa el orden."
+   ],
+   "answer": 1,
+   "expl": "El orden afecta: la clave se instala mientras todavía se acepta contraseña (por el puerto 22) y después se desactivan las contraseñas.",
+   "origin": "practica"
+  },
+  {
+   "id": "m042",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "¿Qué fichero del servidor guarda las claves públicas autorizadas de un usuario y con qué fichero del cliente debe coincidir?",
+   "options": [
+    "~/.ssh/known_hosts del servidor, con id_ed25519 del cliente.",
+    "~/.ssh/authorized_keys del usuario en el servidor, con ~/.ssh/id_ed25519.pub del cliente.",
+    "/etc/ssh/sshd_config, con /etc/ssh/ssh_config.",
+    "~/.ssh/id_ed25519 del servidor, con authorized_keys del cliente."
+   ],
+   "answer": 1,
+   "expl": "ssh-copy-id añade la pública del cliente a /home/usuario/.ssh/authorized_keys del servidor.",
+   "origin": "practica"
+  },
+  {
+   "id": "m043",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "Antes de aplicar los cambios en sshd_config, ¿qué comando comprueba la sintaxis y qué se hace después para aplicarlos sin cortar las sesiones abiertas?",
+   "options": [
+    "sshd -t y sudo systemctl reload ssh",
+    "ssh -v y sudo systemctl restart ssh",
+    "systemctl status ssh y reboot",
+    "ss -tlpn y sudo systemctl stop ssh"
+   ],
+   "answer": 0,
+   "expl": "sshd -t valida la sintaxis (no muestra nada si está bien) y reload aplica la configuración sin cortar las sesiones abiertas.",
+   "origin": "practica"
+  },
+  {
+   "id": "m044",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "Tras el bastionado, desde el cliente se ejecuta «ssh -p 22 adminremoto@10.0.2.12». ¿Qué ocurre?",
+   "options": [
+    "Entra con su clave.",
+    "Sale con «Connection refused», porque el puerto 22 queda sin servicio.",
+    "Pide contraseña.",
+    "Entra como root."
+   ],
+   "answer": 1,
+   "expl": "El servicio solo escucha en el 2222. Hay que conectarse con ssh -p 2222.",
+   "origin": "practica"
+  },
+  {
+   "id": "m045",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "¿Cómo se crea el usuario adminremoto dentro del grupo remoto y del grupo sudo?",
+   "options": [
+    "sudo groupadd remoto; sudo adduser adminremoto; sudo usermod -aG remoto adminremoto; sudo usermod -aG sudo adminremoto",
+    "sudo useradd remoto; sudo groupadd adminremoto",
+    "sudo chmod 777 adminremoto",
+    "sudo adduser adminremoto remoto sudo --force"
+   ],
+   "answer": 0,
+   "expl": "Se crea el grupo, se crea el usuario y se añade a los grupos con usermod -aG (la -a añade sin quitarlo de otros grupos). Se comprueba con id adminremoto.",
+   "origin": "practica"
+  },
+  {
+   "id": "m046",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "En Debian 13 no existe /var/log/auth.log. ¿Cómo se consulta la evidencia de los accesos SSH rechazados?",
+   "options": [
+    "sudo journalctl -u ssh --since today --no-pager",
+    "cat /var/log/auth.log",
+    "dmesg | grep ssh",
+    "sudo wg show"
+   ],
+   "answer": 0,
+   "expl": "Los registros de SSH están en el journal de systemd, en el servicio ssh.",
+   "origin": "practica"
+  },
+  {
+   "id": "m047",
+   "topic": "UF2 · SSH",
+   "source": "Práctica SSH",
+   "q": "Para guardar una copia del fichero de configuración original de SSH antes de tocarlo, ¿qué comando se usa?",
+   "options": [
+    "sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.orig",
+    "sudo mv /etc/ssh/sshd_config /etc/ssh/sshd_config.orig",
+    "sudo rm /etc/ssh/sshd_config",
+    "sudo nano /etc/ssh/sshd_config.orig"
+   ],
+   "answer": 0,
+   "expl": "cp copia y deja el original en su sitio; mv lo movería.",
+   "origin": "practica"
+  },
+  {
+   "id": "m048",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "En la VPN site-to-site con WireGuard, ¿qué puerto y protocolo usa el túnel?",
+   "options": [
+    "TCP 51820",
+    "UDP 51820",
+    "UDP 1194",
+    "TCP 443"
+   ],
+   "answer": 1,
+   "expl": "WireGuard escucha en el puerto UDP 51820 en los dos routers.",
+   "origin": "practica"
+  },
+  {
+   "id": "m049",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Qué comando genera la clave privada y la pública de WireGuard en un solo paso?",
+   "options": [
+    "wg genkey | tee privatekey | wg pubkey > publickey",
+    "wg pubkey | tee privatekey | wg genkey > publickey",
+    "gpg --full-generate-key",
+    "ssh-keygen -t wg"
+   ],
+   "answer": 0,
+   "expl": "wg genkey genera la privada; tee la guarda y la pasa a wg pubkey, que calcula la pública. Después chmod 600 privatekey.",
+   "origin": "practica"
+  },
+  {
+   "id": "m050",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "En wg0.conf del router de la sede A (túnel 10.8.0.1/24, sede B 192.168.20.0/24, router B en la WAN 10.0.2.12), ¿qué se pone en la sección [Peer]?",
+   "options": [
+    "PublicKey = <clave pública de B>, Endpoint = 10.0.2.12:51820, AllowedIPs = 10.8.0.2/32, 192.168.20.0/24",
+    "PrivateKey = <clave privada de B>, Endpoint = 10.8.0.2:51820, AllowedIPs = 192.168.10.0/24",
+    "PublicKey = <clave pública de A>, Endpoint = 10.0.2.11:51820, AllowedIPs = 10.8.0.1/32",
+    "PublicKey = <clave privada de A>, ListenPort = 51820"
+   ],
+   "answer": 0,
+   "expl": "En [Peer] va la clave pública del OTRO router, su IP de la WAN y puerto como Endpoint, y como AllowedIPs su IP de túnel y la LAN de su sede.",
+   "origin": "practica"
+  },
+  {
+   "id": "m051",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Qué hace la directiva AllowedIPs de un peer en WireGuard?",
+   "options": [
+    "Indica la IP de este router dentro del túnel.",
+    "Indica las únicas IPs que se aceptan de ese peer y que se envían por el túnel; WireGuard crea con ellas las rutas.",
+    "Indica el puerto UDP de escucha.",
+    "Indica cada cuántos segundos se envía un paquete para mantener el túnel."
+   ],
+   "answer": 1,
+   "expl": "Address es la IP propia del túnel, ListenPort el puerto y PersistentKeepalive el paquete periódico. La ruta hacia la otra sede sale por wg0 gracias a AllowedIPs.",
+   "origin": "practica"
+  },
+  {
+   "id": "m052",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Para qué sirve PersistentKeepalive = 25?",
+   "options": [
+    "Cambia la clave cada 25 segundos.",
+    "Envía un paquete cada 25 segundos para mantener el túnel activo.",
+    "Limita el túnel a 25 clientes.",
+    "Reinicia wg0 cada 25 minutos."
+   ],
+   "answer": 1,
+   "expl": "Mantiene activo el túnel y ayuda a que se reanude sin esperar tráfico.",
+   "origin": "practica"
+  },
+  {
+   "id": "m053",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Qué hay que activar en los routers para que pasen los paquetes de su LAN al túnel y al revés?",
+   "options": [
+    "El reenvío de paquetes IP: net.ipv4.ip_forward=1 en /etc/sysctl.d/wireguard.conf y sudo sysctl -p",
+    "El servicio DNS.",
+    "NAT con MASQUERADE en wg0.",
+    "Un proxy Squid."
+   ],
+   "answer": 0,
+   "expl": "Sin ip_forward el router no reenvía entre interfaces.",
+   "origin": "practica"
+  },
+  {
+   "id": "m054",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Con qué comandos se levanta y se baja el túnel wg0, y con cuál se ve su estado?",
+   "options": [
+    "Levantar: wg-quick up wg0 · Bajar: wg-quick down wg0 · Estado: wg show",
+    "Levantar: wg start · Bajar: wg stop · Estado: wg status",
+    "Levantar: systemctl start wireguard · Bajar: ifconfig wg0 down · Estado: ip a",
+    "Levantar: wg show · Bajar: wg genkey · Estado: wg-quick"
+   ],
+   "answer": 0,
+   "expl": "wg show muestra el peer, su endpoint, allowed ips, el latest handshake y los bytes transferidos. Con el túnel parado, wg show no devuelve nada.",
+   "origin": "practica"
+  },
+  {
+   "id": "m055",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Por qué se deja /etc/wireguard/wg0.conf con chmod 600?",
+   "options": [
+    "Para que se ejecute al arrancar.",
+    "Porque contiene la clave privada y solo debe poder leerlo root.",
+    "Para que WireGuard lo cifre.",
+    "Para que lo lea el peer."
+   ],
+   "answer": 1,
+   "expl": "600 = solo el propietario (root) puede leer y escribir.",
+   "origin": "practica"
+  },
+  {
+   "id": "m056",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "En el traceroute desde el PC de la sede A al PC de la sede B, ¿cuál es el segundo salto?",
+   "options": [
+    "El PC de la sede B.",
+    "El router de la sede B a través de su IP de túnel (10.8.0.2).",
+    "La puerta de enlace de la WAN.",
+    "El router de la sede A por su IP de la LAN."
+   ],
+   "answer": 1,
+   "expl": "Primer salto: el router de la propia sede. Segundo: el router de la otra sede por su IP de túnel, lo que demuestra que el tráfico va por WireGuard. Tercero: el PC destino.",
+   "origin": "practica"
+  },
+  {
+   "id": "m057",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Qué se ve al capturar con tcpdump en la interfaz WAN (enp0s3) mientras se hace ping entre sedes?",
+   "options": [
+    "Los ICMP en claro entre 192.168.10.10 y 192.168.20.10.",
+    "Solo paquetes UDP entre las IPs WAN de los dos routers (10.0.2.11 y 10.0.2.12) por el puerto 51820, con contenido ilegible.",
+    "Paquetes TCP 22 cifrados.",
+    "Nada, porque el túnel no usa la WAN."
+   ],
+   "answer": 1,
+   "expl": "En la WAN el tráfico va cifrado dentro de UDP 51820. Dentro de wg0, antes de cifrarse, sí se ve el ICMP. Comando: sudo tcpdump -i enp0s3 -n -X -c 3 udp port 51820",
+   "origin": "practica"
+  },
+  {
+   "id": "m058",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "En el cortafuegos de los routers, ¿qué regla de INPUT permite que funcione WireGuard?",
+   "options": [
+    "sudo iptables -A INPUT -i enp0s3 -p udp --dport 51820 -j ACCEPT",
+    "sudo iptables -A INPUT -i enp0s8 -p tcp --dport 51820 -j ACCEPT",
+    "sudo iptables -A FORWARD -p udp --sport 22 -j ACCEPT",
+    "sudo iptables -A OUTPUT -i wg0 -p tcp --dport 1194 -j ACCEPT"
+   ],
+   "answer": 0,
+   "expl": "El túnel llega al propio router por la WAN, así que se permite en INPUT el UDP 51820 que entra por enp0s3, además de loopback y ESTABLISHED,RELATED, con política DROP.",
+   "origin": "practica"
+  },
+  {
+   "id": "m059",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "Los cortafuegos deben bloquear FTP (21), Telnet (23) y HTTP (80) entre sedes y permitir ping y SSH (22). ¿Dónde van las reglas de DROP de 21, 23 y 80?",
+   "options": [
+    "En FORWARD, después de las de ACCEPT.",
+    "En FORWARD, antes de las de ACCEPT.",
+    "En INPUT, al final.",
+    "En OUTPUT."
+   ],
+   "answer": 1,
+   "expl": "El tráfico entre sedes atraviesa el router (FORWARD) y las reglas se leen en orden: los DROP de 21, 23 y 80 van antes que los ACCEPT para que no los adelante una regla permisiva.",
+   "origin": "practica"
+  },
+  {
+   "id": "m060",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Qué regla bloquea FTP, Telnet y HTTP que van de la LAN de la sede A (enp0s8) hacia el túnel (wg0)?",
+   "options": [
+    "sudo iptables -A FORWARD -i enp0s8 -o wg0 -p tcp -m multiport --dports 21,23,80 -j DROP",
+    "sudo iptables -A INPUT -i wg0 -p udp -m multiport --dports 21,23,80 -j DROP",
+    "sudo iptables -A FORWARD -i wg0 -o enp0s3 -p tcp --dport 22 -j ACCEPT",
+    "sudo iptables -t nat -A POSTROUTING -o wg0 -j MASQUERADE"
+   ],
+   "answer": 0,
+   "expl": "Se filtra en FORWARD entre la LAN y el túnel, en los dos sentidos (también -i wg0 -o enp0s8), con multiport para los tres puertos.",
+   "origin": "practica"
+  },
+  {
+   "id": "m061",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Cómo se deja un servicio escuchando en los puertos 21, 22, 23 y 80 de un PC y cómo se prueban desde la otra sede?",
+   "options": [
+    "Escuchar: sudo bash -c 'for p in 21 22 23 80; do nc -lk $p & done' · Probar: nc -zv -w 3 192.168.20.10 21 22 23 80",
+    "Escuchar: tcpdump -i wg0 · Probar: ping",
+    "Escuchar: wg show · Probar: traceroute",
+    "Escuchar: nc -zv · Probar: nc -lk"
+   ],
+   "answer": 0,
+   "expl": "nc -l escucha y -k sigue escuchando tras cada conexión; nc -z solo comprueba, -v muestra el resultado y -w 3 espera 3 s como máximo.",
+   "origin": "practica"
+  },
+  {
+   "id": "m062",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "Se para el túnel en el router de la sede B con wg-quick down wg0 mientras hay un ping continuo entre sedes. ¿Qué pasa?",
+   "options": [
+    "El ping sigue funcionando por la WAN en claro.",
+    "El ping deja de recibir respuesta: las dos sedes quedan incomunicadas, porque no hay ruta alternativa.",
+    "El ping cambia a TCP.",
+    "El túnel se levanta solo al instante."
+   ],
+   "answer": 1,
+   "expl": "Con un único enlace, si cae la WAN, un router o el túnel, se pierde la comunicación entre sedes. Al levantarlo vuelven las respuestas; los paquetes perdidos no se recuperan.",
+   "origin": "practica"
+  },
+  {
+   "id": "m063",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Qué comando hace que el túnel WireGuard arranque solo tras reiniciar el router?",
+   "options": [
+    "sudo systemctl enable wg-quick@wg0",
+    "sudo wg-quick up wg0",
+    "sudo systemctl enable wireguard",
+    "sudo iptables-save"
+   ],
+   "answer": 0,
+   "expl": "systemctl enable wg-quick@wg0. Para las reglas del cortafuegos se usa iptables-persistent.",
+   "origin": "practica"
+  },
+  {
+   "id": "m064",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Cómo se detecta rápido que el túnel WireGuard no está funcionando?",
+   "options": [
+    "Si el latest handshake de wg show deja de actualizarse.",
+    "Si cambia la IP de la LAN.",
+    "Si tcpdump muestra UDP 51820.",
+    "Si el ping dentro de la LAN falla."
+   ],
+   "answer": 0,
+   "expl": "Un handshake reciente confirma que los dos extremos se han autenticado. Si deja de actualizarse, el túnel no funciona.",
+   "origin": "practica"
+  },
+  {
+   "id": "m065",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "¿Qué mejora evita que un fallo de un router deje sin servicio a una sede?",
+   "options": [
+    "Dos routers por sede con VRRP (keepalived) y una IP virtual como puerta de enlace.",
+    "Cambiar el puerto 51820.",
+    "Usar MASQUERADE.",
+    "Desactivar PersistentKeepalive."
+   ],
+   "answer": 0,
+   "expl": "Otras mejoras: segundo enlace WAN con un segundo túnel, cambio automático de ruta (métricas u OSPF/BGP), iptables-persistent, monitorización con alertas y SAI.",
+   "origin": "practica"
+  },
+  {
+   "id": "m066",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Práctica VPN WireGuard",
+   "q": "En la topología de la práctica VPN, ¿qué red usa el túnel WireGuard y qué IPs tienen los routers dentro de él?",
+   "options": [
+    "10.0.2.0/24; 10.0.2.11 y 10.0.2.12",
+    "10.8.0.0/24; 10.8.0.1 (sede A) y 10.8.0.2 (sede B)",
+    "192.168.10.0/24; 192.168.10.1 y 192.168.20.1",
+    "172.16.0.0/24; 172.16.0.1 y 172.16.0.2"
+   ],
+   "answer": 1,
+   "expl": "La WAN es 10.0.2.0/24 (Red NAT), las LAN son 192.168.10.0/24 (A) y 192.168.20.0/24 (B) y el túnel es 10.8.0.0/24.",
+   "origin": "practica"
+  },
+  {
+   "id": "m067",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-9 (antes: cuestionario del profesor, 8 dic)",
+   "q": "Indica cuál es la opción FALSA de las siguientes afirmaciones relacionadas con posibles ataques realizados por personas:",
+   "options": [
+    "El basureo se basa en obtener información dejada encima de la mesa.",
+    "El shoulder surfing consiste en espiar físicamente a los usuarios.",
+    "La ingeniería social es un acto tipificado como delito por la ley."
+   ],
+   "answer": 2,
+   "expl": "La ingeniería social en sí es una técnica de engaño para obtener información; no está tipificada como delito. Lo que puede ser delito es lo que se haga después (acceso no autorizado, estafa...). Ojo: no aparece en los apuntes subrayados.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m068",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-8 (antes: cuestionario del profesor, 8 dic)",
+   "q": "¿Cuál es un ejemplo de mecanismo para evitar daños en sistemas informáticos según la seguridad activa?",
+   "options": [
+    "Uso de software de reproducción de datos.",
+    "Diseño y uso adecuado de contraseñas.",
+    "Compartir contraseñas con colegas."
+   ],
+   "answer": 1,
+   "expl": "La seguridad activa protege y evita posibles daños: contraseñas y mecanismos de identificación, software de detección/prevención de intrusiones y encriptación. Recuperar datos es seguridad pasiva.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m069",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-2 (antes: cuestionario del profesor, 8 dic)",
+   "q": "De las siguientes afirmaciones, indica cuál de ellas es la correcta.",
+   "options": [
+    "En un ataque activo el intruso monitoriza.",
+    "Un ataque es la realización de una amenaza.",
+    "Vulnerabilidad es lo mismo que amenaza."
+   ],
+   "answer": 1,
+   "expl": "El temario dice literalmente: «el ataque no es más que la realización de una amenaza con la idea de provocar un impacto». Vulnerabilidad (debilidad) y amenaza no son lo mismo. Ojo: en el cuestionario de la uni aparece rodeada c «Vulnerabilidad es lo mismo que amenaza»; según el temario la correcta es b «Un ataque es la realización de una amenaza».",
+   "origin": "profesor",
+   "flag": "corregida-segun-temario"
+  },
+  {
+   "id": "m070",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-5 (antes: cuestionario del profesor, 8 dic)",
+   "q": "De las siguientes afirmaciones, indica cuál de ellas es correcta.",
+   "options": [
+    "Un ataque de denegación de servicio (DoS) exitoso no involucra un acceso al sistema.",
+    "Mantener el sistema operativo actualizado no es una prioridad.",
+    "Aunque no haya vulnerabilidades sigue habiendo amenazas."
+   ],
+   "answer": 0,
+   "expl": "Un DoS exitoso no necesita entrar en el sistema: solo lo deja sin servicio. Mantener el sistema operativo actualizado sí es una prioridad de seguridad. Ojo: en el cuestionario de la uni aparece rodeada b «Mantener el sistema operativo actualizado no es una prioridad»; según el temario la correcta es a «Un ataque de denegación de servicio (DoS) exitoso no involucra un acceso al sistema».",
+   "origin": "profesor",
+   "flag": "corregida-segun-temario"
+  },
+  {
+   "id": "m071",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-15 (antes: cuestionario del profesor, 8 dic)",
+   "q": "De las siguientes afirmaciones, indica cuál de ellas es correcta.",
+   "options": [
+    "Para un sistema informático riesgo es lo mismo que amenaza.",
+    "En el sistema debe existir y utilizarse un perfil de usuario con privilegios restringidos.",
+    "En redes sociales es indiferente publicar información sensible y confidencial."
+   ],
+   "answer": 1,
+   "expl": "Principio de mínimo privilegio: trabajar con un usuario restringido y usar el admin solo cuando haga falta. Riesgo y amenaza no son lo mismo.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m072",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-4 (antes: cuestionario del profesor, 8 dic)",
+   "q": "De las siguientes definiciones, indica cuál de ellas se ajusta a un IDS (sistema de detección de intrusiones).",
+   "options": [
+    "Recoge y analiza información procedente de distintas áreas de un equipo o red con el objetivo de identificar posibles fallos de seguridad.",
+    "Analiza las conexiones y los protocolos en tiempo real para determinar si se va a producir o si se está produciendo algún incidente.",
+    "Identifica anomalías en un estado de protocolo comparando eventos actuales con actividades aceptadas predefinidas."
+   ],
+   "answer": 0,
+   "expl": "Es la definición literal del IDS en el temario (6.1). La opción «Analiza las conexiones y los protocolos en tiempo real…» es la definición del IPS. Ojo: en el cuestionario de la uni aparece rodeada a «Analiza las conexiones y los protocolos en tiempo real…»; según el temario la correcta es b «Recoge y analiza información procedente de distintas áreas…».",
+   "origin": "profesor",
+   "flag": "corregida-segun-temario"
+  },
+  {
+   "id": "m073",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-1 (antes: cuestionario del profesor, 8 dic)",
+   "q": "¿Cuál es la función principal de las «puertas traseras» (backdoors) en el contexto del malware?",
+   "options": [
+    "Modificar la configuración del navegador web.",
+    "Permitir el acceso remoto al equipo víctima de manera no autorizada.",
+    "Facilitar la replicación del malware."
+   ],
+   "answer": 1,
+   "expl": "Una puerta trasera abre un acceso remoto oculto sin autorización. Modificar el navegador es propio de un hijacker y replicarse, de virus y gusanos.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m074",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-3 (antes: cuestionario del profesor, 8 dic)",
+   "q": "De las siguientes afirmaciones, indica cuál se ajusta al concepto de «degradación fraudulenta del servicio».",
+   "options": [
+    "Los recursos del sistema no se alteran.",
+    "Los mensajes dirigidos a una determinada entidad son suprimidos.",
+    "Los mensajes son retardados o reordenados."
+   ],
+   "answer": 1,
+   "expl": "La degradación fraudulenta del servicio impide o inhibe el uso normal de los recursos (p. ej. suprimiendo mensajes). Retardar o reordenar mensajes es modificación de mensajes, y no alterar recursos es propio de un ataque pasivo.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m075",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-14 (antes: cuestionario del profesor, 8 dic)",
+   "q": "En relación con el ataque activo, indica cuál de las siguientes afirmaciones NO es correcta.",
+   "options": [
+    "La atención se centra en la detección.",
+    "Es una amenaza para la integridad y la disponibilidad.",
+    "No hay daño en el sistema."
+   ],
+   "answer": 2,
+   "expl": "En un ataque activo hay modificación y el sistema se daña; el que no tiene daño es el pasivo, donde la atención se centra en la prevención.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m076",
+   "topic": "UF3 · Malware y buenas prácticas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-6 (antes: cuestionario del profesor, 8 dic)",
+   "q": "En relación con la protección del entorno de la información, indica cuál NO es una buena práctica general.",
+   "options": [
+    "Deshabilitar las carpetas compartidas.",
+    "Realizar la instalación de complementos extras como barras de tareas.",
+    "Mantener la privacidad del perfil."
+   ],
+   "answer": 1,
+   "expl": "Instalar complementos extra (barras de herramientas) abre la puerta a adware e hijackers.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m077",
+   "topic": "UF3 · Malware y buenas prácticas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-10 (antes: cuestionario del profesor, 8 dic)",
+   "q": "¿Qué característica principal comparten los programas de tipo «fantasmas» (drive-by downloads)?",
+   "options": [
+    "Descargan malware sin el conocimiento del usuario.",
+    "Se utilizan para realizar ataques de denegación de servicio (DDoS).",
+    "Requieren la intervención activa del usuario."
+   ],
+   "answer": 0,
+   "expl": "Un drive-by download descarga malware sin que el usuario lo sepa, por ejemplo al visitar una web.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m078",
+   "topic": "UF3 · Malware y buenas prácticas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-11 (antes: cuestionario del profesor, 8 dic)",
+   "q": "¿Cuál es el propósito de los programas anti-malware en tiempo real?",
+   "options": [
+    "Escanear datos para encontrar amenazas.",
+    "Proteger contra instalaciones futuras de malware.",
+    "Eliminar malware ya instalado."
+   ],
+   "answer": 1,
+   "expl": "El tiempo real previene; el análisis bajo demanda escanea y elimina lo ya instalado.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m079",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-1",
+   "q": "Un hacker:",
+   "options": [
+    "La mayoría de las veces tiene una finalidad maliciosa.",
+    "A veces posee una finalidad maliciosa, y entonces se le denomina cracker.",
+    "Siempre tiene una finalidad maliciosa.",
+    "Es un curioso con una finalidad conocida."
+   ],
+   "answer": 1,
+   "expl": "Marcada b en el cuestionario de la universidad. Cuando el hacker actúa con finalidad maliciosa se le llama cracker.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m080",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-2",
+   "q": "La autenticación no puede realizarse por lo que:",
+   "options": [
+    "Uno sabe.",
+    "Uno tiene.",
+    "Uno hace.",
+    "Uno es."
+   ],
+   "answer": 2,
+   "expl": "La autenticación se hace por lo que uno sabe (contraseña), lo que uno tiene (token, certificado) o lo que uno es (biometría). «Uno hace» no es un factor.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m081",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-3",
+   "q": "Los sistemas de alimentación ininterrumpida son:",
+   "options": [
+    "Solamente los SAI.",
+    "Grupos electrógenos.",
+    "SAI y grupos electrógenos.",
+    "Pilas y baterías."
+   ],
+   "answer": 2,
+   "expl": "Marcada c: los sistemas de alimentación ininterrumpida incluyen SAI y grupos electrógenos.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m082",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-4",
+   "q": "Marca la respuesta falsa. Un CPD se puede inundar:",
+   "options": [
+    "Por no tener un techo impermeable.",
+    "Por no tener un suelo impermeable.",
+    "Al intentar apagar un incendio en una sala ubicada en el piso superior.",
+    "Por causas naturales."
+   ],
+   "answer": 1,
+   "expl": "La falsa es la b: un CPD no se inunda «por no tener un suelo impermeable»; las causas típicas son el techo, el agua de extinción de un piso superior o causas naturales.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m083",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-5",
+   "q": "Indica qué sentencia es falsa:",
+   "options": [
+    "La confidencialidad es desvelar datos a usuarios no autorizados; comprende también la privacidad (la protección de datos personales).",
+    "La integridad permite asegurar que los datos no se han falseado.",
+    "La disponibilidad supone que la información se encuentre accesible en todo momento a los distintos usuarios autorizados."
+   ],
+   "answer": 0,
+   "expl": "La a es falsa: la confidencialidad es PREVENIR que se desvelen datos a usuarios no autorizados, no «desvelar».",
+   "origin": "universidad"
+  },
+  {
+   "id": "m084",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-6",
+   "q": "Una de las siguientes medidas no pertenece a la seguridad lógica:",
+   "options": [
+    "Contraseñas.",
+    "Copia de seguridad.",
+    "SAI.",
+    "SW antimalware."
+   ],
+   "answer": 2,
+   "expl": "El SAI es una medida de seguridad física (alimentación eléctrica); las demás son lógicas.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m085",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-7",
+   "q": "De las siguientes afirmaciones, indica cuál identifica una botnet:",
+   "options": [
+    "Acelera nuestro sistema.",
+    "Es un tipo de malware.",
+    "Todas las afirmaciones son correctas.",
+    "Es un grupo de ordenadores infectados que funcionan como una red."
+   ],
+   "answer": 3,
+   "expl": "Una botnet es un grupo de equipos infectados controlados de forma remota que funcionan como una red.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m086",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-8",
+   "q": "Si un CPD situado en un casco urbano tiene problemas eléctricos relacionados con variaciones de la red (bajadas), indica qué SAI sería recomendable.",
+   "options": [
+    "ON-LINE + Estabilizador.",
+    "ON-LINE + Boost.",
+    "OFF-LINE + Boost.",
+    "OFF-LINE + Estabilizador."
+   ],
+   "answer": 1,
+   "expl": "Marcada b en el cuestionario de la universidad (la pregunta puntúa 0 en el intento). Para bajadas de tensión se usa un SAI con boost (eleva la tensión), y el ON-LINE da la mejor protección.",
+   "origin": "universidad",
+   "flag": "dudosa-leve"
+  },
+  {
+   "id": "m087",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-9",
+   "q": "Los organismos que se dedican a gestionar todo tipo de incidencias producidas por el software se denominan:",
+   "options": [
+    "CSIT.",
+    "CERT.",
+    "GERT.",
+    "CGI."
+   ],
+   "answer": 1,
+   "expl": "CERT: Computer Emergency Response Team, equipos de respuesta ante incidencias de seguridad.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m088",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-10",
+   "q": "La probabilidad de que un sistema se comporte tal y como se espera de él define el concepto de:",
+   "options": [
+    "Confidencialidad.",
+    "Disponibilidad.",
+    "Seguridad.",
+    "Integridad."
+   ],
+   "answer": 2,
+   "expl": "En el temario, esa frase define la fiabilidad, que no está entre las opciones. La más cercana es Seguridad: el temario dice «un sistema será seguro o fiable si podemos garantizar tres aspectos» (confidencialidad, integridad y disponibilidad). Confidencialidad, integridad y disponibilidad son solo partes de esa fiabilidad. Ojo: en el cuestionario de la uni aparece rodeada b «Disponibilidad»; según el temario la correcta es c «Seguridad» (la más cercana; la definición es de fiabilidad).",
+   "origin": "universidad",
+   "flag": "corregida-segun-temario"
+  },
+  {
+   "id": "m089",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-11",
+   "q": "¿Qué elemento de un sistema informático se considera más crítico a la hora de protegerlo?",
+   "options": [
+    "Las comunicaciones.",
+    "El software.",
+    "Los datos.",
+    "El hardware."
+   ],
+   "answer": 2,
+   "expl": "Los datos son el activo más crítico: el hardware y el software se pueden reponer, los datos no.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m090",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-12",
+   "q": "La primera característica a garantizar en un sistema seguro es:",
+   "options": [
+    "La disponibilidad.",
+    "La integridad.",
+    "El no repudio.",
+    "La confidencialidad."
+   ],
+   "answer": 0,
+   "expl": "Marcada a (disponibilidad) en el cuestionario de la universidad.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m091",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-13",
+   "q": "Un sistema es seguro si tiene las cualidades:",
+   "options": [
+    "De fiabilidad, disponibilidad y confidencialidad.",
+    "De fiabilidad e integridad.",
+    "De integridad, disponibilidad y confidencialidad.",
+    "Definidas en la regla ISO 170002."
+   ],
+   "answer": 2,
+   "expl": "Las tres bases de la seguridad: confidencialidad, integridad y disponibilidad.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m092",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-14",
+   "q": "Un mecanismo de seguridad es:",
+   "options": [
+    "La detección.",
+    "La política.",
+    "La interceptación.",
+    "El diseño."
+   ],
+   "answer": 0,
+   "expl": "Marcada a (la detección) en el cuestionario de la universidad. La interceptación es un tipo de amenaza, no un mecanismo.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m093",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF1-15",
+   "q": "Un análisis de las vulnerabilidades del sistema:",
+   "options": [
+    "Solamente se hace si se ha producido un ataque sobre el sistema.",
+    "No tiene sentido si el sistema no es vulnerable.",
+    "Valora el impacto que un ataque causaría.",
+    "Valora los activos de un sistema."
+   ],
+   "answer": 3,
+   "expl": "Marcada d en el cuestionario de la universidad (la pregunta puntúa 0 en el intento). El análisis de vulnerabilidades parte de valorar los activos del sistema.",
+   "origin": "universidad",
+   "flag": "dudosa-leve"
+  },
+  {
+   "id": "m094",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-1",
+   "q": "Selecciona la opción válida:",
+   "options": [
+    "El cifrado en bloque se hace forma independiente.",
+    "IDEA es un algoritmo de criptografía asimétrica muy conocido.",
+    "En cada mensaje la clave simétrica utilizada es diferente.",
+    "En general, en un criptosistema, cuanto más grande es la clave más segura será."
+   ],
+   "answer": 2,
+   "expl": "Marcada c: en los sistemas híbridos se genera una clave simétrica (de sesión) nueva para cada mensaje. IDEA es simétrico y una clave más grande no siempre es más segura por sí sola.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m095",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-2",
+   "q": "¿Para qué se emplea este comando gpg -b?",
+   "options": [
+    "Cifrado asimétrico.",
+    "Publicación de clave pública.",
+    "Cifrado simétrico.",
+    "Firma digital."
+   ],
+   "answer": 3,
+   "expl": "gpg -b (--detach-sign) crea una firma digital separada del fichero.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m096",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-3",
+   "q": "La estenografía permite:",
+   "options": [
+    "Cifrar una imagen.",
+    "Transmitir información por canal subliminal.",
+    "Cifrar la imagen por píxel.",
+    "Firmar una imagen."
+   ],
+   "answer": 1,
+   "expl": "La esteganografía oculta la existencia del mensaje (canal subliminal), a diferencia de la criptografía, que oculta su contenido.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m097",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-4",
+   "q": "La firma manuscrita de la persona se considera que pertenece a la llamada:",
+   "options": [
+    "Biometría posicional.",
+    "Biometría analítica.",
+    "Biometría conductual.",
+    "Biometría fisiológica."
+   ],
+   "answer": 2,
+   "expl": "La firma manuscrita depende del comportamiento (cómo se firma), por eso es biometría conductual.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m098",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-5",
+   "q": "La función hash:",
+   "options": [
+    "No se utiliza en la firma digital.",
+    "Genera un resumen o huella digital.",
+    "Cifra todo el mensaje.",
+    "Tiene una longitud que depende del tamaño del mensaje."
+   ],
+   "answer": 1,
+   "expl": "El hash genera un resumen de longitud fija; en la firma digital se firma ese resumen.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m099",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-6",
+   "q": "De las siguientes afirmaciones, selecciona la válida:",
+   "options": [
+    "El criptoanálisis compromete la seguridad de un criptosistema.",
+    "IDEA es un algoritmo de criptografía asimétrica muy conocido.",
+    "El cifrado en bloque se hace forma independiente.",
+    "En general, en un criptosistema, cuanto más grande es la clave más segura será."
+   ],
+   "answer": 0,
+   "expl": "El criptoanálisis busca romper el cifrado, y por tanto compromete la seguridad del criptosistema.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m100",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-7",
+   "q": "En criptografía, la confusión consiste en:",
+   "options": [
+    "Ocultar la relación entre el texto cifrado y la clave secreta.",
+    "Mezclar las letras entre sí para confundirlas.",
+    "Eliminar cualquier relación estadística entre el mensaje original y su texto cifrado.",
+    "Enviar al atacante falsos textos para confundirlo."
+   ],
+   "answer": 0,
+   "expl": "Confusión (Shannon): ocultar la relación entre texto cifrado y clave. La c es la difusión.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m101",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-8",
+   "q": "¿Cuál es una desventaja común de los sistemas biométricos, según se describe en los apuntes?",
+   "options": [
+    "La mayoría de las técnicas biométricas no son seguras.",
+    "Su funcionamiento es independiente de factores externos.",
+    "Son sistemas de bajo coste y fácil implementación.",
+    "Presentan problemas de aceptación entre los usuarios."
+   ],
+   "answer": 3,
+   "expl": "Una desventaja habitual es el rechazo o los problemas de aceptación por parte de los usuarios (privacidad).",
+   "origin": "universidad"
+  },
+  {
+   "id": "m102",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-9",
+   "q": "En una ACL, los permisos por defecto sobre un directorio:",
+   "options": [
+    "Afectan a los archivos que se creen en el directorio.",
+    "No se pueden establecer.",
+    "Afectan a los archivos de un directorio.",
+    "Se establecen con la opción -r."
+   ],
+   "answer": 0,
+   "expl": "La ACL por defecto (-d) solo afecta a lo que se cree después dentro del directorio, no a lo que ya existe.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m103",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-10",
+   "q": "De las siguientes afirmaciones, indica cuál de ellas define la propiedad «difusión» en el cifrado de bloque:",
+   "options": [
+    "Un pequeño cambio en el texto en claro debería producir un cambio del 50 % del texto cifrado resultante.",
+    "Cada bit del texto cifrado dependerá de cada bit de la clave.",
+    "Un pequeño cambio en la clave debería producir un cambio del 50 % del texto cifrado resultante.",
+    "Utiliza la técnica ‘divide y vencerás’."
+   ],
+   "answer": 0,
+   "expl": "Difusión: un pequeño cambio en el texto en claro debe cambiar aproximadamente el 50 % del texto cifrado, eliminando la relación estadística entre original y cifrado. Ojo: en el cuestionario de la uni aparece rodeada c (cambio en la clave); según el temario la correcta es a (cambio en el texto en claro).",
+   "origin": "universidad",
+   "flag": "corregida-segun-temario"
+  },
+  {
+   "id": "m104",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-11",
+   "q": "En términos de identidad digital, indica la opción falsa:",
+   "options": [
+    "Existe normativa en España.",
+    "Incluye certificado digital y firma electrónica.",
+    "No presenta problemas de seguridad física y lógica.",
+    "Garantiza la confidencialidad."
+   ],
+   "answer": 2,
+   "expl": "La falsa es la c: la identidad digital sí presenta problemas de seguridad física y lógica.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m105",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-12",
+   "q": "La firma digital y el certificado digital se caracterizan porque:",
+   "options": [
+    "El certificado digital tiene funciones similares a las de la firma autógrafa.",
+    "La firma verifica la identidad del firmante.",
+    "El certificado digital contiene alguna firma digital.",
+    "Son iguales."
+   ],
+   "answer": 2,
+   "expl": "El certificado digital contiene la firma digital de la autoridad de certificación que lo emite.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m106",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-13",
+   "q": "¿Cuál es una de las principales desventajas de la criptografía asimétrica?",
+   "options": [
+    "No garantiza la autenticidad de las claves públicas.",
+    "Utiliza números primos de tamaño pequeño en sus algoritmos.",
+    "Es menos eficiente debido a la lentitud de los algoritmos de clave pública.",
+    "Requiere la transmisión de claves secretas entre los interlocutores."
+   ],
+   "answer": 2,
+   "expl": "La criptografía asimétrica es mucho más lenta que la simétrica; por eso los sistemas híbridos cifran el mensaje en simétrico.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m107",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-14",
+   "q": "El certificado digital:",
+   "options": [
+    "Es lo mismo que la firma electrónica del usuario.",
+    "Contiene la clave privada del usuario.",
+    "Es, sin más, un medio de identificación del usuario.",
+    "Necesita del uso de la clave privada del usuario."
+   ],
+   "answer": 3,
+   "expl": "El certificado contiene la clave pública; la clave privada la guarda el usuario y la necesita para firmar o descifrar.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m108",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF2-15",
+   "q": "¿Cuál de las siguientes afirmaciones describe correctamente una función hash en criptografía?",
+   "options": [
+    "Son funciones unidireccionales y se utilizan para resolver problemas de integridad y autenticidad en los mensajes.",
+    "Las funciones hash se basan en el uso de claves públicas y privadas para el cifrado y descifrado de datos.",
+    "Su principal objetivo es garantizar la confidencialidad de los mensajes mediante la encriptación.",
+    "Las funciones hash son bidireccionales, permitiendo la obtención del texto plano a partir del hash."
+   ],
+   "answer": 0,
+   "expl": "El hash es unidireccional (no se puede recuperar el mensaje) y sirve para integridad y autenticidad.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m109",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-7",
+   "q": "De las siguientes herramientas, indica cuál de ellas es un IPS (sistema de prevención de intrusiones).",
+   "options": [
+    "Tripwire.",
+    "OSSEC.",
+    "Snort."
+   ],
+   "answer": 2,
+   "expl": "Marcada c (Snort) en el cuestionario de la universidad (la pregunta puntúa 0 en el intento). Snort es un IDS/IPS de red; Tripwire y OSSEC son HIDS.",
+   "origin": "universidad",
+   "flag": "dudosa-leve"
+  },
+  {
+   "id": "m110",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-12",
+   "q": "En la fase de reconocimiento de un ataque, indica qué herramientas se suelen utilizar.",
+   "options": [
+    "Herramientas de eliminación de la caché y las cookies.",
+    "Herramientas de monitorización de logs.",
+    "Herramientas capturadoras de paquetes de red."
+   ],
+   "answer": 2,
+   "expl": "En el reconocimiento se recopila información, por ejemplo capturando paquetes de red.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m111",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF3-13",
+   "q": "¿Cuál es una contramedida específica para la fase de reconocimiento y exploración?",
+   "options": [
+    "Realizar un estudio del objetivo y obtener información de la empresa objetivo.",
+    "Mantener un sistema de detección de intrusos (IDS) para detectar escaneos de puertos.",
+    "Filtrar paquetes para evitar la detección de la plataforma y los servicios."
+   ],
+   "answer": 1,
+   "expl": "Marcada b en el cuestionario de la universidad (la pregunta puntúa 0 en el intento). Un IDS permite detectar los escaneos de puertos propios de la fase de reconocimiento.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m112",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-1",
+   "q": "Indica cuál de las siguientes combinaciones para la autenticación Wi-Fi es la más segura:",
+   "options": [
+    "WPA + AES.",
+    "WPA2 + AES.",
+    "WPA2 + TKIP."
+   ],
+   "answer": 1,
+   "expl": "WPA2 con AES (CCMP) es la combinación más segura de las tres; TKIP es más débil.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m113",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-2",
+   "q": "De las siguientes afirmaciones, indica cuál se corresponde con el concepto de red corporativa:",
+   "options": [
+    "Utiliza siempre Internet.",
+    "Es una red local.",
+    "Puede utilizar varias tecnologías de comunicación."
+   ],
+   "answer": 2,
+   "expl": "Una red corporativa puede unir sedes con distintas tecnologías de comunicación, no es solo una red local.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m114",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-3",
+   "q": "Si se falsifica el origen de los mensajes de correo electrónico, se ha producido un:",
+   "options": [
+    "DNS Spoofing.",
+    "SMTP Spoofing.",
+    "DHCP Spoofing."
+   ],
+   "answer": 1,
+   "expl": "Falsificar el origen del correo es SMTP spoofing (el protocolo del correo).",
+   "origin": "universidad"
+  },
+  {
+   "id": "m115",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-4",
+   "q": "La defensa en profundidad:",
+   "options": [
+    "Intensifica la seguridad en la DMZ del perímetro de red.",
+    "Establece medidas de seguridad para reducir la probabilidad de éxito de un ataque.",
+    "Solamente protege el rúter frontera con medidas de seguridad más fuertes."
+   ],
+   "answer": 1,
+   "expl": "La defensa en profundidad pone varias capas de medidas para reducir la probabilidad de éxito de un ataque.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m116",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-5",
+   "q": "¿Cuál de los siguientes no es un ataque sobre los servicios en seguridad de redes?",
+   "options": [
+    "Interceptación de identidades.",
+    "Negación del servicio.",
+    "Revelación de datos."
+   ],
+   "answer": 0,
+   "expl": "Marcada a en el cuestionario de la universidad (la pregunta puntúa 0 en el intento). OJO: la negación (denegación) de servicio y la revelación de datos son ataques clásicos sobre servicios; la interceptación de identidades no figura como tal.",
+   "origin": "universidad",
+   "flag": "dudosa-leve"
+  },
+  {
+   "id": "m117",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-6",
+   "q": "En relación con las políticas de seguridad, indica la respuesta correcta:",
+   "options": [
+    "Deben ser conocidas por todos los usuarios del sistema.",
+    "Son normas generales que van más allá de la organización en la que se van a utilizar.",
+    "Son lo mismo que un plan de contingencia."
+   ],
+   "answer": 0,
+   "expl": "La política de seguridad debe ser conocida por todos los usuarios del sistema.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m118",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-7",
+   "q": "Indica cuál de los siguientes protocolos no transmite los datos en texto plano:",
+   "options": [
+    "FTP.",
+    "SSH.",
+    "SMTP."
+   ],
+   "answer": 1,
+   "expl": "SSH cifra la comunicación; FTP y SMTP clásicos transmiten en texto plano.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m119",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-8",
+   "q": "Para proteger las redes contra ataques de suplantación de la identidad de los usuarios, deben usarse:",
+   "options": [
+    "Servicios de autenticación.",
+    "Servicios de integridad de los datos.",
+    "Servicios de control de acceso."
+   ],
+   "answer": 0,
+   "expl": "Contra la suplantación de identidad se usan servicios de autenticación.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m120",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-9",
+   "q": "¿Cuál de los siguientes no es un estándar de seguridad para redes inalámbricas?",
+   "options": [
+    "RC4 (Rivest Cipher 4).",
+    "WEP (Wired Equivalent Privacy).",
+    "WPA3 (Wi-Fi Protected Access 3)."
+   ],
+   "answer": 0,
+   "expl": "RC4 es un algoritmo de cifrado; los estándares de seguridad inalámbrica son WEP, WPA, WPA2 y WPA3.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m121",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-10",
+   "q": "Indica cuál de los siguientes métodos se utiliza para asegurar la integridad en WPA2:",
+   "options": [
+    "AES.",
+    "CCMP.",
+    "RC4."
+   ],
+   "answer": 1,
+   "expl": "WPA2 usa CCMP (basado en AES) para la integridad; AES por sí solo cifra.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m122",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-11",
+   "q": "¿Qué servicio de red es vulnerable a ataques de Spoofing DNS?",
+   "options": [
+    "Servicio de nombres de dominio (DNS).",
+    "Telnet.",
+    "File Transfer Protocol (FTP)."
+   ],
+   "answer": 0,
+   "expl": "El DNS spoofing falsifica las respuestas del servicio de nombres de dominio, así que el servicio vulnerable es el propio DNS. Ojo: en el cuestionario de la uni aparece rodeada c «File Transfer Protocol (FTP)»; según el temario la correcta es a «Servicio de nombres de dominio (DNS)».",
+   "origin": "universidad",
+   "flag": "corregida-segun-temario"
+  },
+  {
+   "id": "m123",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-12",
+   "q": "El ARP spoofing es un ataque de seguridad en:",
+   "options": [
+    "La capa de enlace de datos.",
+    "La capa de red.",
+    "La capa de transporte."
+   ],
+   "answer": 0,
+   "expl": "ARP trabaja en la capa de enlace (nivel 2) y resuelve IP a MAC.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m124",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-13",
+   "q": "Ante el riesgo de recibir determinados ataques dentro de una red telemática:",
+   "options": [
+    "Se pueden establecer protecciones que proporcionen una seguridad total de la información, aunque no de los sistemas (que pueden fallar).",
+    "No se pueden establecer protecciones que proporcionen una seguridad total, pero se pueden establecer servicios totalmente seguros.",
+    "No se pueden establecer protecciones que proporcionen una seguridad total, pero sí establecer medidas que protejan de forma suficientemente satisfactoria frente a los riesgos existentes."
+   ],
+   "answer": 2,
+   "expl": "La seguridad total no existe; se pueden poner medidas que protejan de forma suficientemente satisfactoria frente a los riesgos.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m125",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-14",
+   "q": "¿Qué no hace Wireshark?",
+   "options": [
+    "Avisa cuando alguien hace «cosas extrañas» en la red.",
+    "Manipula activamente la red.",
+    "Envía paquetes en la red."
+   ],
+   "answer": 2,
+   "expl": "Marcada c en el cuestionario de la universidad (la pregunta puntúa 0 en el intento). Wireshark captura y analiza tráfico (pasivo); no envía paquetes.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m126",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF4-15",
+   "q": "¿Cuál de los siguientes es un riesgo asociado a la capa de transporte (nivel 4) en la pila de protocolo TCP/IP?",
+   "options": [
+    "Desvío de cables de conexión.",
+    "Ataques basados en la denegación de servicio de los protocolos de transporte.",
+    "ARP Spoofing."
+   ],
+   "answer": 1,
+   "expl": "En la capa de transporte el riesgo típico son los ataques de denegación de servicio sobre TCP/UDP. ARP es de enlace y los cables de la física.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m127",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-1",
+   "q": "En relación con una VPN, indica cuál de las siguientes afirmaciones es correcta:",
+   "options": [
+    "Cifra y firma la información transmitida.",
+    "Crea dominios dentro de una LAN de manera virtual.",
+    "Es la manera de acceder al escritorio remoto."
+   ],
+   "answer": 0,
+   "expl": "Una VPN crea un túnel que cifra (y autentica/firma) la información transmitida. La misma pregunta aparece repetida como UF5-13 en el documento; aquí solo se incluye una vez.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m128",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-2",
+   "q": "¿Qué es una zona desmilitarizada (DMZ) y cuál es su función principal?",
+   "options": [
+    "Una red local ubicada entre la red interna y la red externa, utilizada para servicios expuestos al exterior.",
+    "Un sistema autónomo de seguridad independiente de la red interna.",
+    "Una red interna protegida por dos cortafuegos."
+   ],
+   "answer": 0,
+   "expl": "La DMZ es la red entre la interna y la externa donde se colocan los servicios públicos (web, correo, DNS).",
+   "origin": "universidad"
+  },
+  {
+   "id": "m129",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-3",
+   "q": "¿Cuál es la función principal de un cortafuegos de filtrado de paquetes?",
+   "options": [
+    "Controlar el tráfico entre dos o más redes y garantizar la seguridad.",
+    "Proteger contra amenazas provenientes de la propia red.",
+    "Supervisar la velocidad de la red interna."
+   ],
+   "answer": 0,
+   "expl": "El cortafuegos controla el tráfico entre redes según unas reglas.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m130",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-4",
+   "q": "En relación con el protocolo L2TP, indica cuál de las siguientes afirmaciones es la correcta:",
+   "options": [
+    "Crea conexiones multipunto como MPLS.",
+    "Crea conexiones punto a punto.",
+    "Crea conexiones como VPLS."
+   ],
+   "answer": 1,
+   "expl": "L2TP (Layer 2 Tunneling Protocol) crea túneles punto a punto.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m131",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-5",
+   "q": "Crear una red privada sobre una red pública es:",
+   "options": [
+    "Una VLAN.",
+    "Solo se puede hacer de manera inalámbrica.",
+    "Una VPN."
+   ],
+   "answer": 2,
+   "expl": "VPN = red privada virtual, una red privada creada sobre una red pública como Internet.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m132",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-6",
+   "q": "Selecciona la frase correcta:",
+   "options": [
+    "La seguridad perimetral no depende de la política de seguridad.",
+    "La política de seguridad determina la seguridad perimetral.",
+    "La seguridad perimetral la establecen los ISP."
+   ],
+   "answer": 1,
+   "expl": "La política de seguridad de la organización determina cómo se configura la seguridad perimetral.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m133",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-7",
+   "q": "Indica cómo se puede acceder vía SSH.",
+   "options": [
+    "A cualquier equipo GNU/Linux con la cuenta root.",
+    "A un servidor SSH en el que tengamos autorización.",
+    "A cualquier equipo utilizando PuTTY."
+   ],
+   "answer": 1,
+   "expl": "Solo se puede acceder por SSH a un servidor SSH donde tengamos una cuenta autorizada.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m134",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-8",
+   "q": "¿Qué protocolo se utiliza comúnmente para establecer conexiones VPN a nivel de red?",
+   "options": [
+    "SSH.",
+    "SSL/TLS.",
+    "IPSec."
+   ],
+   "answer": 2,
+   "expl": "IPSec trabaja en la capa de red (nivel 3); SSL/TLS en la de transporte/aplicación y SSH es de aplicación.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m135",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-9",
+   "q": "¿Cuál es una desventaja común de las VPN que utilizan la red pública de Internet?",
+   "options": [
+    "Menor riesgo de ataques cibernéticos.",
+    "Dependencia del proveedor de servicios de Internet (ISP).",
+    "Mayor velocidad y rendimiento."
+   ],
+   "answer": 1,
+   "expl": "Al usar Internet, la calidad, el rendimiento y la disponibilidad dependen del ISP.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m136",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-10",
+   "q": "¿Cuál de los siguientes es el mejor protocolo a nivel 3 para el acceso remoto?",
+   "options": [
+    "SSL.",
+    "SSH, porque encripta la información.",
+    "IPSec.",
+    "L2TP."
+   ],
+   "answer": 2,
+   "expl": "IPSec trabaja en la capa de red (nivel 3) y es el protocolo habitual de VPN a ese nivel, como marca la propia UF5-8. SSL/TLS trabaja por encima del nivel de transporte. Ojo: en el cuestionario de la uni aparece rodeada a «SSL»; según el temario la correcta es c «IPSec».",
+   "origin": "universidad",
+   "flag": "corregida-segun-temario"
+  },
+  {
+   "id": "m137",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-11",
+   "q": "¿Cuál de las siguientes afirmaciones define una subred protegida débil?",
+   "options": [
+    "Sitúa a la DMZ detrás de un cortafuegos.",
+    "Sitúa a la DMZ entre dos cortafuegos.",
+    "No tiene equipo bastión."
+   ],
+   "answer": 0,
+   "expl": "La subred protegida débil coloca la DMZ detrás de un único cortafuegos; entre dos cortafuegos sería la fuerte.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m138",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-12",
+   "q": "¿Cuál es una aplicación práctica de SNAT (Source NAT)?",
+   "options": [
+    "Acceder a servicios internos desde clientes externos.",
+    "Cambiar la dirección de destino de los paquetes.",
+    "Comunicar máquinas internas con otras redes o Internet."
+   ],
+   "answer": 2,
+   "expl": "SNAT cambia la IP de origen para que los equipos internos salgan a otras redes o Internet. Acceder desde fuera a servicios internos es DNAT.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m139",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-14",
+   "q": "¿Cuál es el componente de la tabla NAT de IPtables que se utiliza para cambiar la dirección de destino de los paquetes?",
+   "options": [
+    "SNAT en la cadena PREROUTING.",
+    "DNAT en la cadena POSTROUTING.",
+    "DNAT en la cadena PREROUTING."
+   ],
+   "answer": 2,
+   "expl": "DNAT cambia el destino y se aplica en PREROUTING, antes de decidir el enrutado; SNAT va en POSTROUTING.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m140",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF5-15",
+   "q": "En relación con la instalación de un servidor web público, indica cuál de las siguientes afirmaciones es la correcta:",
+   "options": [
+    "En la zona desmilitarizada del perímetro de red.",
+    "Fuera del perímetro de red.",
+    "En la LAN."
+   ],
+   "answer": 0,
+   "expl": "Un servidor público se coloca en la DMZ, separada de la LAN interna.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m141",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-1",
+   "q": "En relación con Squid, indica cuál de las siguientes afirmaciones es correcta:",
+   "options": [
+    "Es un software que permite instalar un servidor proxy.",
+    "Es el único software libre disponible para instalar un proxy.",
+    "Es un software gratuito, pero no libre."
+   ],
+   "answer": 0,
+   "expl": "Squid es el software de servidor proxy más usado; es libre y hay alternativas.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m142",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-2",
+   "q": "¿Cuál es la sintaxis utilizada para especificar una ACL que comprueba el nombre del dominio en Squid?",
+   "options": [
+    "Acl nombre_lista tipo_de_filtrado parámetros.",
+    "Acl prohibidas dstdomain nombre_de_dominio.",
+    "Acl redlocal src dirección_de_red/máscara_de_red."
+   ],
+   "answer": 1,
+   "expl": "Una ACL por dominio de destino se escribe: acl prohibidas dstdomain nombre_de_dominio.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m143",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-3",
+   "q": "De las siguientes afirmaciones con relación a las ACL, indica cuál es la correcta:",
+   "options": [
+    "Se utilizan para definir un objetivo y poder filtrar conexiones a él.",
+    "Se utilizan solamente para permitir conexiones.",
+    "Evitan las conexiones."
+   ],
+   "answer": 0,
+   "expl": "Las ACL definen un conjunto de peticiones (objetivo) para después permitirlas o denegarlas con http_access.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m144",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-4",
+   "q": "De las siguientes, indica cuál es una función de http_access:",
+   "options": [
+    "Crea una lista de acceso.",
+    "Se utiliza para habilitar una ACL.",
+    "Permite el almacenamiento de una web en la caché."
+   ],
+   "answer": 1,
+   "expl": "http_access allow/deny nombre_acl aplica (habilita) una ACL ya definida.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m145",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-5",
+   "q": "¿Qué tipo de proxy enmascara la dirección IP del cliente?",
+   "options": [
+    "Proxy transparente.",
+    "Proxy anónimo.",
+    "Proxy de alta disponibilidad."
+   ],
+   "answer": 1,
+   "expl": "El proxy anónimo oculta la IP del cliente al servidor de destino.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m146",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-6",
+   "q": "El host virtual:",
+   "options": [
+    "Son equipos de la red interna.",
+    "Es un equipo que forma parte del proxy.",
+    "Es la configuración requerida en los proxies inversos."
+   ],
+   "answer": 2,
+   "expl": "El proxy inverso necesita la configuración de host virtual (virtual host) para atender a varios servidores.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m147",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-7",
+   "q": "De las siguientes afirmaciones, indica cuál de ellas es verdadera:",
+   "options": [
+    "Un proxy deniega una URL.",
+    "Un proxy detecta un virus.",
+    "El proxy abierto es más seguro que el anónimo."
+   ],
+   "answer": 0,
+   "expl": "El proxy puede filtrar y denegar el acceso a una URL mediante ACL.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m148",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-8",
+   "q": "De las siguientes afirmaciones, con relación al proxy, indica cuál de ellas es verdadera:",
+   "options": [
+    "Solo trabaja con protocolos de nivel 5.",
+    "Puede trabajar con protocolos de nivel 7.",
+    "Trabaja con los mismos protocolos que un Gateway."
+   ],
+   "answer": 1,
+   "expl": "El proxy trabaja a nivel de aplicación (nivel 7): HTTP, FTP...",
+   "origin": "universidad"
+  },
+  {
+   "id": "m149",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-9",
+   "q": "Con relación al proxy, indica cuál de las siguientes afirmaciones es la correcta:",
+   "options": [
+    "En el archivo log de Squid debo fijarme en los mensajes que comienzan por TCP.",
+    "Ninguna de las anteriores es correcta.",
+    "La ubicación de un cortafuegos es independiente del resto de servicios proporcionados por la red."
+   ],
+   "answer": 0,
+   "expl": "En access.log de Squid las entradas de las peticiones empiezan por TCP_ (TCP_HIT, TCP_MISS, TCP_DENIED...).",
+   "origin": "universidad"
+  },
+  {
+   "id": "m150",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-10",
+   "q": "Indica cuál de las siguientes no es una función del proxy:",
+   "options": [
+    "Autenticar usuarios.",
+    "Cerrar puertos.",
+    "Crear ficheros log."
+   ],
+   "answer": 1,
+   "expl": "Cerrar puertos es tarea del cortafuegos, no del proxy.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m151",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-11",
+   "q": "De las siguientes afirmaciones, indica cuál es la correcta:",
+   "options": [
+    "En el archivo log de Squid, solamente debo fijarme en los mensajes que comiencen por TCP_DENIED.",
+    "El archivo /var/log/squid/access.log refleja todas las incidencias en el arranque del servicio.",
+    "El proxy inverso se sitúa entre un grupo de servidores internos y los clientes web externos que quieren utilizarlos."
+   ],
+   "answer": 2,
+   "expl": "El proxy inverso está delante de los servidores internos y recibe las peticiones de los clientes externos.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m152",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-12",
+   "q": "¿Qué herramienta se utiliza para generar informes de actividad de Squid a partir de los archivos de registro?",
+   "options": [
+    "Lightsquid.",
+    "Calamaris.",
+    "SARG."
+   ],
+   "answer": 2,
+   "expl": "Marcada c (SARG) en el cuestionario de la universidad. Lightsquid y Calamaris también generan informes, pero la respuesta marcada es SARG (Squid Analysis Report Generator).",
+   "origin": "universidad"
+  },
+  {
+   "id": "m153",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-13",
+   "q": "Un cliente que utiliza Squid como proxy transparente, normalmente envía peticiones al puerto:",
+   "options": [
+    "52.",
+    "80.",
+    "3128."
+   ],
+   "answer": 1,
+   "expl": "Con proxy transparente el cliente cree hablar con el servidor web, así que usa el puerto 80; el 3128 es el puerto propio de Squid para proxy explícito.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m154",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-14",
+   "q": "Una ACL para controlar una URL:",
+   "options": [
+    "Contiene el parámetro dstdomain.",
+    "Sustituye acl por dstdomain.",
+    "No es posible."
+   ],
+   "answer": 0,
+   "expl": "Para controlar URLs/dominios la ACL usa el tipo dstdomain (dominio de destino).",
+   "origin": "universidad"
+  },
+  {
+   "id": "m155",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de la universidad (respuestas marcadas) · UF6-15",
+   "q": "¿Qué comando se puede utilizar para visualizar las últimas entradas del archivo /var/log/squid/cache.log en tiempo real?",
+   "options": [
+    "tail /var/log/squid/cache.log",
+    "tail -f /var/log/squid/cache.log",
+    "more /var/log/squid/cache.log"
+   ],
+   "answer": 1,
+   "expl": "tail -f muestra el final del fichero y sigue mostrando las nuevas líneas en tiempo real.",
+   "origin": "universidad"
+  },
+  {
+   "id": "m156",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de repaso (profesor) · pregunta 1",
+   "q": "¿En qué consiste un ataque de diccionario para averiguar una contraseña?",
+   "options": [
+    "En probar todas las combinaciones posibles de letras, números y caracteres especiales",
+    "En interceptar la contraseña cuando viaja sin cifrar por la red",
+    "En probar una lista de palabras y de contraseñas ya utilizadas"
+   ],
+   "answer": 2,
+   "expl": "El ataque de diccionario prueba una lista de palabras y contraseñas conocidas. Probar todas las combinaciones es la fuerza bruta.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m157",
+   "topic": "UF2 · Seguridad lógica",
+   "source": "Cuestionario de repaso (profesor) · pregunta 2",
+   "q": "En criptografía asimétrica, ¿qué clave se utiliza normalmente para cifrar un mensaje dirigido a un destinatario?",
+   "options": [
+    "La clave pública del destinatario",
+    "La clave privada de cualquier usuario",
+    "La contraseña del sistema operativo"
+   ],
+   "answer": 0,
+   "expl": "Para que solo el destinatario pueda leerlo, se cifra con su clave pública; solo él lo descifra con su clave privada.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m158",
+   "topic": "UF4 · Seguridad en redes",
+   "source": "Cuestionario de repaso (profesor) · pregunta 3",
+   "q": "En el protocolo SNMP, ¿para qué se utiliza el comando trap?",
+   "options": [
+    "Para que el gestor pida información a los agentes de los dispositivos",
+    "Para que un agente envíe datos al gestor sin que se los haya solicitado",
+    "Para guardar la información de los dispositivos en la MIB"
+   ],
+   "answer": 1,
+   "expl": "Mediante SNMP trap el agente envía al gestor un aviso sin que este lo haya pedido (por ejemplo, una incidencia).",
+   "origin": "profesor"
+  },
+  {
+   "id": "m159",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario de repaso (profesor) · pregunta 4",
+   "q": "¿Qué modificador de iptables se usa para generar log?",
+   "options": [
+    "-j ACCEPT",
+    "-j LOG",
+    "-j DROP"
+   ],
+   "answer": 1,
+   "expl": "-j LOG registra el paquete en el log del sistema y deja que siga evaluándose la cadena.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m160",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de repaso (profesor) · pregunta 5",
+   "q": "¿Qué caracteriza a un troyano?",
+   "options": [
+    "Se replica por la red por sí mismo, sin intervención del usuario",
+    "Muestra publicidad intrusiva mediante ventanas emergentes",
+    "Se hace pasar por un programa inofensivo y oculta código malicioso"
+   ],
+   "answer": 2,
+   "expl": "El troyano se disfraza de programa útil o inofensivo y lleva código malicioso oculto. Replicarse solo es propio del gusano y la publicidad del adware.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m161",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de repaso (profesor) · pregunta 6",
+   "q": "Si un atacante modifica un mensaje durante su transmisión, ¿qué propiedad de seguridad queda afectada principalmente?",
+   "options": [
+    "Integridad",
+    "Disponibilidad",
+    "Redundancia"
+   ],
+   "answer": 0,
+   "expl": "La integridad garantiza que la información no se ha modificado.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m162",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Cuestionario de repaso (profesor) · pregunta 7",
+   "q": "¿Cómo se define la fiabilidad de un sistema?",
+   "options": [
+    "Como la capacidad de que los datos estén accesibles cuando se necesitan",
+    "Como la probabilidad de que se comporte como se espera de él",
+    "Como la garantía de que la información no se modifica con el tiempo"
+   ],
+   "answer": 1,
+   "expl": "En el temario: «Fiabilidad se define como la probabilidad de que un sistema se comporte tal y como se espera de él». La a describe la disponibilidad y la c la integridad.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m163",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de repaso (profesor) · pregunta 8",
+   "q": "En una regla de acceso de un proxy, ¿qué permite establecer una ACL?",
+   "options": [
+    "Condiciones para permitir o denegar determinadas peticiones",
+    "La velocidad máxima del procesador del servidor",
+    "El tipo de disco duro utilizado por el cliente"
+   ],
+   "answer": 0,
+   "expl": "Una ACL define condiciones (origen, destino, dominio, puerto...) sobre las que luego se permite o deniega con http_access.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m164",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de repaso (profesor) · pregunta 9",
+   "q": "¿Qué se sitúa normalmente en la DMZ de una red?",
+   "options": [
+    "Los equipos de los usuarios de la red interna",
+    "Las bases de datos con la información interna de la empresa",
+    "Los servicios que se ofrecen al exterior, como correo, DNS o web"
+   ],
+   "answer": 2,
+   "expl": "En la DMZ se colocan los servidores expuestos al exterior (web, correo, DNS), separados de la red interna.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m165",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de repaso (profesor) · pregunta 10",
+   "q": "En un cortafuegos, ¿en qué consiste la política restrictiva (lista blanca)?",
+   "options": [
+    "En aceptar todo el tráfico salvo el que se deniega explícitamente",
+    "En denegar todo el tráfico salvo el que se acepta explícitamente",
+    "En registrar todo el tráfico que pasa sin bloquear ninguno"
+   ],
+   "answer": 1,
+   "expl": "Política restrictiva (lista blanca): se deniega todo por defecto y solo se permite lo autorizado explícitamente.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m166",
+   "topic": "UF5 · Seguridad perimetral",
+   "source": "Cuestionario de repaso (profesor) · pregunta 11",
+   "q": "¿Cuál es una ventaja de utilizar una VPN en comunicaciones remotas?",
+   "options": [
+    "Permite establecer comunicaciones más seguras a través de redes no confiables",
+    "Elimina cualquier necesidad de autenticación",
+    "Garantiza que nunca habrá cortes de conexión"
+   ],
+   "answer": 0,
+   "expl": "La VPN cifra y autentica el tráfico, así se puede comunicar de forma segura a través de redes públicas no confiables.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m167",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Cuestionario de repaso (profesor) · pregunta 12",
+   "q": "¿Para qué se utiliza una caja de arena (sandbox) en el análisis de malware?",
+   "options": [
+    "Para cifrar los archivos infectados antes de eliminarlos",
+    "Para bloquear el malware en el cortafuegos perimetral",
+    "Para ejecutarlo y observarlo en un entorno aislado del exterior"
+   ],
+   "answer": 2,
+   "expl": "El temario habla del análisis del malware «siempre en entornos aislados, llamados cajas de arena (sandbox)».",
+   "origin": "profesor"
+  },
+  {
+   "id": "m168",
+   "topic": "UF6 · Proxy",
+   "source": "Cuestionario de repaso (profesor) · pregunta 13",
+   "q": "¿Para qué resulta muy útil un proxy NAT?",
+   "options": [
+    "Para que varios equipos compartan una misma dirección IP al acceder a Internet",
+    "Para que los usuarios de Internet accedan a determinados servidores internos",
+    "Para ocultar la IP y navegar de forma anónima saltándose los filtros"
+   ],
+   "answer": 0,
+   "expl": "Un proxy con NAT permite que varios equipos de la red interna salgan a Internet compartiendo una misma IP pública.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m169",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Cuestionario de repaso (profesor) · pregunta 14",
+   "q": "En iptables, ¿qué hace el objetivo REJECT con un paquete?",
+   "options": [
+    "Lo descarta sin enviar ninguna respuesta a la máquina de origen",
+    "Lo acepta y deja constancia del paquete en el registro del sistema",
+    "Lo rechaza y envía un mensaje ICMP de destino inaccesible"
+   ],
+   "answer": 2,
+   "expl": "REJECT descarta el paquete y avisa al origen con un ICMP de destino inaccesible; DROP lo descarta sin avisar.",
+   "origin": "profesor"
+  },
+  {
+   "id": "m170",
+   "topic": "UF2 · SSH",
+   "source": "Cuestionario de repaso (profesor) · pregunta 15",
+   "q": "¿Por qué se considera inseguro el servicio Telnet?",
+   "options": [
+    "Porque no solicita ningún usuario ni contraseña al conectarse",
+    "Porque envía el usuario y la contraseña sin cifrar por la red",
+    "Porque solo permite conexiones desde el equipo local"
+   ],
+   "answer": 1,
+   "expl": "Telnet transmite todo, incluidas las credenciales, en texto plano; por eso se sustituye por SSH, que cifra.",
+   "origin": "profesor"
+  }
+ ],
+ "essay": [
+  {
+   "id": "e01",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF1.1",
+   "q": "Explica cinco mecanismos de seguridad.",
+   "model": "Los mecanismos de seguridad son medidas concretas. Cinco de ellos:\n1. Autenticación: verificación de la identidad del usuario, normalmente al entrar en el sistema o la red. Se puede autenticar por lo que uno sabe (contraseña, PIN), lo que uno tiene (token, certificado, OTP SMS) o lo que uno es (huella, reconocimiento facial).\n2. Autorización: proceso que determina qué, cómo y cuándo un usuario autenticado puede usar los recursos.\n3. Administración: define, mantiene y elimina las autorizaciones de los usuarios, los recursos y las relaciones usuario-recurso.\n4. Auditoría: vigilancia continua de los servicios en producción; se recaba información (logs) y se analiza.\n5. Registro: cualquier intento de violar las reglas de seguridad queda almacenado en una base de eventos para analizarlo después.\n(Hay un sexto: mantenimiento de la integridad de la información, con antivirus, encriptación y funciones hash.)",
+   "checklist": [
+    "Autenticación + las 3 formas (sabe / tiene / es)",
+    "Autorización",
+    "Administración",
+    "Auditoría (recabar y analizar logs)",
+    "Registro (base de eventos)",
+    "(Extra) Mantenimiento de la integridad"
+   ]
+  },
+  {
+   "id": "e02",
+   "topic": "UF1 · Conceptos y amenazas",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF1.2",
+   "q": "Define vulnerabilidad, amenaza y ataque. Describe los cuatro tipos de amenazas.",
+   "model": "Vulnerabilidad: debilidad de cualquier tipo que compromete la seguridad del sistema informático.\nAmenaza: según el INCIBE, toda acción que aprovecha una vulnerabilidad para atentar contra la seguridad de un sistema de información. Si hay vulnerabilidad y amenaza asociada, el suceso puede producirse y el sistema está en riesgo.\nAtaque: la realización de una amenaza con la idea de provocar un impacto.\nCuatro tipos de amenazas (según el factor de seguridad que comprometen):\n- Interceptación: acceso no autorizado a la información. Difícil de detectar porque no deja huellas. No garantiza la confidencialidad.\n- Modificación: el intruso accede y realiza cambios. No garantiza integridad ni confidencialidad.\n- Interrupción: un objeto del sistema se pierde, queda inutilizable o no disponible. Detección inmediata.\n- Fabricación: el intruso inserta objetos falsificados. Detección difícil; delitos de falsificación. No garantiza la autenticidad/integridad del origen.\nGancho: «lo lee, lo cambia, lo corta, lo inventa».",
+   "checklist": [
+    "Vulnerabilidad = debilidad",
+    "Amenaza = acción que aprovecha una vulnerabilidad (INCIBE)",
+    "Ataque = realización de una amenaza",
+    "Interceptación",
+    "Modificación",
+    "Interrupción",
+    "Fabricación"
+   ]
+  },
+  {
+   "id": "e03",
+   "topic": "UF2 · Contraseñas",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF2.1",
+   "q": "Explica por qué la contraseña es el primer mecanismo de control de acceso y qué características debe tener una contraseña robusta. Diferencia el ataque por diccionario del de fuerza bruta.",
+   "model": "La seguridad del sistema utiliza las contraseñas como primer mecanismo de control de acceso a procesos, archivos, datos o recursos: es la puerta de entrada del usuario al sistema. Una vez dentro, el intruso puede escalar privilegios y poner en riesgo todo el sistema.\nContraseña robusta: mezcla de letras mayúsculas y minúsculas, números (en la parte central) y caracteres especiales (&, <, #); al menos 8 caracteres, preferible 12; sin relación con el usuario; que no aparezca en ningún diccionario. Además, las políticas piden caducidad, límite de intentos e histórico que impida repetirla, y mantenerla en secreto.\nDiccionario: probar una lista de palabras de un diccionario, a menudo complementada con contraseñas filtradas. No suele funcionar con contraseñas que mezclan mayúsculas, minúsculas, números y símbolos. Herramienta: John the Ripper.\nFuerza bruta: probar todas las combinaciones posibles de letras, números y caracteres especiales hasta dar con la buena. Es muy costoso en tiempo de cómputo; cuanto mayor sea el juego de caracteres, más difícil (solo dígitos es más fácil).",
+   "checklist": [
+    "Primer mecanismo de control de acceso / puerta de entrada",
+    "Riesgo de escalada de privilegios",
+    "Robusta: mezcla, longitud ≥8 (mejor 12), no personal, no de diccionario",
+    "Políticas: caducidad, intentos, histórico",
+    "Diccionario = lista de palabras",
+    "Fuerza bruta = todas las combinaciones, costoso"
+   ]
+  },
+  {
+   "id": "e04",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF3.1",
+   "q": "Define seguridad activa y cita tres de sus mecanismos. Especifica 4 diferencias entre ataques pasivos y activos.",
+   "model": "Seguridad activa: tiene como objetivo proteger y evitar posibles daños en los sistemas informáticos. Tres mecanismos: el diseño y uso adecuado de contraseñas u otros mecanismos de identificación; el uso de software de seguridad, como herramientas de detección y prevención de intrusiones; y la encriptación de los datos.\nDiferencias:\n1. Activo: hay modificación de la información. Pasivo: no hay modificación.\n2. Activo: amenaza para la integridad y la disponibilidad. Pasivo: amenaza para la confidencialidad.\n3. Activo: el sistema se daña. Pasivo: no hay daño al sistema.\n4. Activo: tiene impacto en los servicios; la atención se centra en la detección. Pasivo: recopila información (contraseñas, mensajes, análisis de tráfico); es muy difícil de detectar y la atención se centra en la prevención.",
+   "checklist": [
+    "Seguridad activa = proteger y evitar daños",
+    "Contraseñas",
+    "Software IDS/IPS",
+    "Encriptación",
+    "Modificación sí/no",
+    "Integridad y disponibilidad vs confidencialidad",
+    "Daño sí/no",
+    "Impacto en servicios / recopila información"
+   ]
+  },
+  {
+   "id": "e05",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF3.2",
+   "q": "Define un IDS y explica la diferencia entre HIDS y NIDS. Identifica qué implementa un IPS sobre un IDS.",
+   "model": "IDS (sistema de detección de intrusos): recoge y analiza información procedente de distintas áreas de un equipo o red para identificar posibles fallos de seguridad.\nHIDS (Host IDS): supervisa dispositivos independientes (hosts); monitoriza archivos sensibles de forma periódica e informa si observa alteraciones. Cuando avisa, a menudo el intruso ya está dentro.\nNIDS (Network IDS): detecta anomalías analizando todos los paquetes y buscando patrones sospechosos; monitoriza el tráfico entrante, saliente o local, e intenta detectar el tráfico del ataque en curso y notificarlo.\nIPS (sistema de prevención de intrusos): analiza las conexiones y los protocolos en tiempo real; emite alarmas y además puede descartar paquetes y desconectar conexiones. IPS = IDS + cortafuegos. Tipos de detección: firmas, análisis de protocolo con estado y anomalías.",
+   "checklist": [
+    "IDS: definición literal",
+    "HIDS: host, archivos sensibles, instantáneas",
+    "NIDS: red, paquetes, patrones, ataque en curso",
+    "IPS = IDS + cortafuegos, actúa (descarta/desconecta)"
+   ]
+  },
+  {
+   "id": "e06",
+   "topic": "UF4 · Redes inalámbricas",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF4.1",
+   "q": "Explica por qué el canal de una red inalámbrica debe considerarse inseguro y qué ataques activos son posibles.",
+   "model": "Para acceder a una red cableada hace falta una conexión física al cableado; en una inalámbrica no. El canal de las redes inalámbricas debe considerarse inseguro al ser compartido: los datos circulan libremente por el aire y cualquiera puede escucharlos. Además se pueden inyectar nuevos paquetes o modificar los ya existentes, que son ataques activos.\nPara mejorar la seguridad: mecanismos de autenticación red-cliente y cifrado de la información transmitida. Opciones: filtrado MAC, VPN, 802.1X y RADIUS, WPA/WPA2, portal cautivo. WEP se considera no seguro.",
+   "checklist": [
+    "Canal compartido",
+    "Datos por el aire → cualquiera puede escucharlos (pasivo)",
+    "Inyectar nuevos paquetes (activo)",
+    "Modificar paquetes existentes (activo)",
+    "Medidas: autenticación y cifrado"
+   ]
+  },
+  {
+   "id": "e07",
+   "topic": "UF5 · VPN WireGuard",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF5.1",
+   "q": "Define una VPN, los mecanismos que utiliza y cuál es su objetivo. Identifica ventajas y desventajas.",
+   "model": "Una VPN (red privada virtual) es una tecnología que permite establecer una conexión similar a la de una red LAN sobre una red pública como Internet. Utiliza mecanismos de encapsulación o tunelización y encriptación. Su objetivo es transportar datos privados sobre una infraestructura de red pública.\nVentajas frente a abrir puertos o alquilar líneas dedicadas: coste (no hay que alquilar líneas específicas), movilidad de los clientes y escalabilidad (es sencillo crear nuevos túneles para nuevas oficinas o usuarios).\nDesventajas (usa la red pública): calidad del servicio (rendimiento y fiabilidad dependen del ISP), sobrecarga por la encapsulación y el cifrado, y escalabilidad más costosa (un túnel por cada punto que se agrega).\nModos: acceso remoto (cliente-servidor) e interconexión de redes o site-to-site (servidor-servidor, transparente para los clientes).",
+   "checklist": [
+    "Definición: LAN sobre red pública",
+    "Mecanismos: encapsulación/tunelización y encriptación",
+    "Objetivo: datos privados sobre red pública",
+    "Ventajas: coste, movilidad, escalabilidad",
+    "Desventajas: QoS depende del ISP, sobrecarga, escalabilidad costosa"
+   ]
+  },
+  {
+   "id": "e08",
+   "topic": "UF6 · Proxy",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF6.1",
+   "q": "Explica el objetivo de un servidor proxy y qué tipos existen.",
+   "model": "Objetivo: centralizar el tráfico entre Internet y una red local, de forma que los ordenadores de la red local no necesiten conexión directa a Internet; también controlar los accesos no permitidos desde Internet hacia la red local y viceversa. Suele tener al menos dos interfaces de red (LAN e Internet).\nTipos según quién implementa la política: proxy local (en la misma máquina que el cliente) y proxy de red o externo (equipo externo; caché, bloqueo, control de tráfico, compartir IP).\nOtros tipos: proxy NAT (enmascara IPs, compartir una IP para salir a Internet), proxy web o caché (barrera y caché de páginas), proxy inverso (entre Internet y los servidores web; permite a usuarios externos acceder a servidores internos) y proxy transparente (combinación de proxy con NAT; el cliente no configura nada).\nFunciones: filtro de contenidos, caché, cortafuegos, autenticación de usuarios, registro de logs.",
+   "checklist": [
+    "Centralizar el tráfico LAN–Internet",
+    "Controlar accesos en ambos sentidos",
+    "Local vs externo",
+    "NAT",
+    "Web/caché",
+    "Inverso",
+    "Transparente"
+   ]
+  },
+  {
+   "id": "e09",
+   "topic": "UF6 · Proxy",
+   "source": "Preguntas de desarrollo (profesor)",
+   "num": "UF6.2",
+   "q": "Define el proxy transparente: qué combina, qué ventaja tiene para el cliente y quién lo suele utilizar. Define el proxy inverso: entre qué elementos se sitúa y cómo oculta varios servidores tras un mismo nombre y dirección IP.",
+   "model": "Proxy transparente: es una combinación de un proxy con NAT, para que las conexiones se enruten dentro del proxy y el cliente no tenga que hacer ninguna configuración. El objetivo es que el usuario desconozca que se está utilizando un proxy. Las máquinas de la red interna utilizan como puerta de enlace la máquina que actúa como proxy. Lo suelen utilizar organizaciones con redes locales que quieren filtrar o controlar el tráfico sin configurar cada cliente.\nProxy inverso: se sitúa entre Internet y los servidores web internos. En lugar de dar acceso a Internet a los usuarios internos, permite a los usuarios de Internet acceder a determinados servidores internos. Hace que distintos servidores y servicios se muestren como una sola unidad, ocultando varios servidores detrás del mismo nombre y la misma dirección IP. Sus dos funciones principales son la seguridad (solo reenvía las solicitudes que se quieren atender, p. ej. solo puertos 80 y 443) y el equilibrado de carga (reparte el tráfico entre varios servidores).",
+   "checklist": [
+    "Transparente = proxy + NAT",
+    "Cliente no configura nada / no lo sabe",
+    "Clientes usan el proxy como puerta de enlace",
+    "Inverso: entre Internet y servidores internos",
+    "Varios servidores tras mismo nombre e IP",
+    "Seguridad y equilibrado de carga"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "c001",
+   "topic": "UF2 · ACL",
+   "q": "¿Qué hacen getfacl y setfacl?",
+   "a": "getfacl devuelve la ACL de un archivo o directorio; setfacl asigna, modifica o elimina una ACL.",
+   "source": "Temario"
+  },
+  {
+   "id": "c002",
+   "topic": "UF2 · ACL",
+   "q": "¿Qué diferencia hay entre ACL estándar/mínima y ACL extendida?",
+   "a": "La mínima solo tiene entradas de propietario, grupo propietario y otros. La extendida añade una máscara y entradas de usuario nombrado y grupo nombrado.",
+   "source": "Temario"
+  },
+  {
+   "id": "c003",
+   "topic": "UF2 · ACL",
+   "q": "¿Qué hace la opción -d de setfacl?",
+   "a": "Establece una ACL por defecto en un directorio: la heredan los ficheros y subdirectorios que se creen después, no los que ya existen.",
+   "source": "Temario"
+  },
+  {
+   "id": "c004",
+   "topic": "UF2 · ACL",
+   "q": "setfacl: ¿qué hacen -m, -x, -b, -k y -R?",
+   "a": "-m modifica/añade una entrada · -x elimina una entrada concreta · -b borra todas las entradas ACL extendidas · -k borra las ACL por defecto · -R recursivo.",
+   "source": "Cuestionario ACL (profesor)"
+  },
+  {
+   "id": "c005",
+   "topic": "UF2 · ACL",
+   "q": "¿A quién limita la máscara (mask) de una ACL?",
+   "a": "A los usuarios nombrados y a los grupos (nombrados y propietario). No afecta al propietario (user::) ni a otros (other::).",
+   "source": "Cuestionario ACL (profesor)"
+  },
+  {
+   "id": "c006",
+   "topic": "UF2 · ACL",
+   "q": "¿Diferencia entre x y X en los permisos de setfacl/chmod?",
+   "a": "x pone ejecución a todo. X solo a directorios y a ficheros que ya eran ejecutables.",
+   "source": "Cuestionario ACL (profesor)"
+  },
+  {
+   "id": "c007",
+   "topic": "UF2 · ACL",
+   "q": "¿Qué indica el + al final de los permisos en ls -l?",
+   "a": "Que el fichero tiene entradas ACL extendidas; se ven con getfacl.",
+   "source": "Cuestionario ACL (profesor)"
+  },
+  {
+   "id": "c008",
+   "topic": "UF2 · ACL",
+   "q": "¿Cómo copias la ACL de un fichero a otro sin tocar su contenido?",
+   "a": "getfacl origen | setfacl --set-file=- destino",
+   "source": "Cuestionario ACL (profesor)"
+  },
+  {
+   "id": "c009",
+   "topic": "UF5 · iptables/NAT",
+   "q": "¿Qué filtran las cadenas INPUT, OUTPUT y FORWARD?",
+   "a": "INPUT: paquetes entrantes cuyo destino es el propio cortafuegos · OUTPUT: paquetes generados por el propio host · FORWARD: paquetes que atraviesan el cortafuegos.",
+   "source": "Temario"
+  },
+  {
+   "id": "c010",
+   "topic": "UF5 · iptables/NAT",
+   "q": "¿En qué cadena van SNAT/MASQUERADE y DNAT?",
+   "a": "SNAT y MASQUERADE: POSTROUTING con -o (cambian el origen). DNAT: PREROUTING con -i (cambia el destino).",
+   "source": "Temario"
+  },
+  {
+   "id": "c011",
+   "topic": "UF5 · iptables/NAT",
+   "q": "Diferencia entre DROP y REJECT.",
+   "a": "DROP descarta el paquete sin avisar. REJECT lo rechaza y envía un mensaje ICMP de «destino inalcanzable».",
+   "source": "Temario"
+  },
+  {
+   "id": "c012",
+   "topic": "UF5 · iptables/NAT",
+   "q": "iptables: ¿qué hacen -P, -A, -I?",
+   "a": "-P fija la política por defecto de una cadena · -A añade una regla al final · -I inserta una regla en una posición (p. ej. -I FORWARD 1).",
+   "source": "Temario"
+  },
+  {
+   "id": "c013",
+   "topic": "UF5 · iptables/NAT",
+   "q": "¿Qué significa política restrictiva (lista blanca) y permisiva (lista negra)?",
+   "a": "Restrictiva: denegación predeterminada, se bloquea todo y solo se permite lo necesario. Permisiva: permiso predeterminado, se permite todo y solo se bloquea lo prohibido.",
+   "source": "Temario"
+  },
+  {
+   "id": "c014",
+   "topic": "UF5 · iptables/NAT",
+   "q": "¿Para qué sirve -m conntrack --ctstate ESTABLISHED,RELATED?",
+   "a": "Permite las respuestas de conexiones ya establecidas o relacionadas, sin abrir nuevas conexiones entrantes.",
+   "source": "Cuestionario iptables (profesor)"
+  },
+  {
+   "id": "c015",
+   "topic": "UF5 · iptables/NAT",
+   "q": "¿Cómo abres varios puertos en una sola regla?",
+   "a": "-p tcp -m multiport --dports 80,443",
+   "source": "Cuestionario iptables (profesor)"
+  },
+  {
+   "id": "c016",
+   "topic": "UF5 · iptables/NAT",
+   "q": "Port forwarding: llega al puerto público 8080 y se envía al 80 interno. ¿Por qué puerto filtras en FORWARD?",
+   "a": "Por el 80: FORWARD se evalúa después de PREROUTING, cuando el DNAT ya ha cambiado el destino a IP:80.",
+   "source": "Cuestionario iptables (profesor)"
+  },
+  {
+   "id": "c017",
+   "topic": "UF2 · GPG/criptografía",
+   "q": "¿Qué es el cifrado híbrido?",
+   "a": "El mensaje se cifra con una clave simétrica de sesión (rápida) y esa clave se cifra con la pública del destinatario (para pasarla sin compartir contraseña).",
+   "source": "Práctica GPG"
+  },
+  {
+   "id": "c018",
+   "topic": "UF2 · GPG/criptografía",
+   "q": "GPG: comandos para exportar, importar y ver la huella de una clave.",
+   "a": "Exportar: gpg --armor --output clave.asc --export correo · Importar: gpg --import clave.asc · Huella: gpg --fingerprint correo",
+   "source": "Práctica GPG"
+  },
+  {
+   "id": "c019",
+   "topic": "UF2 · GPG/criptografía",
+   "q": "GPG: ¿qué hace --lsign-key?",
+   "a": "Firma en local la clave de otra persona tras comprobar su huella; la validez pasa a [full]. La firma local no se exporta.",
+   "source": "Práctica GPG"
+  },
+  {
+   "id": "c020",
+   "topic": "UF2 · GPG/criptografía",
+   "q": "GPG: ¿qué paquetes muestra --list-packets de un mensaje híbrido?",
+   "a": "pubkey enc packet (clave de sesión cifrada con la pública del destinatario, RSA) y encrypted data packet (mensaje cifrado en simétrico).",
+   "source": "Práctica GPG"
+  },
+  {
+   "id": "c021",
+   "topic": "UF2 · GPG/criptografía",
+   "q": "GPG: ¿qué orden se sigue al firmar y cifrar?",
+   "a": "Primero firmar y después cifrar, así la firma queda dentro del cifrado.",
+   "source": "Práctica GPG"
+  },
+  {
+   "id": "c022",
+   "topic": "UF2 · GPG/criptografía",
+   "q": "GPG: ¿qué garantiza la firma digital?",
+   "a": "Autenticidad (quién lo envió), integridad (no se ha modificado) y no repudio (el emisor no puede negar que lo envió).",
+   "source": "Práctica GPG"
+  },
+  {
+   "id": "c023",
+   "topic": "UF2 · GPG/criptografía",
+   "q": "¿Por qué se verifica la huella por otro canal?",
+   "a": "Porque la clave pública viaja por un canal no seguro y alguien podría haberla cambiado (man in the middle).",
+   "source": "Práctica GPG"
+  },
+  {
+   "id": "c024",
+   "topic": "UF2 · SSH",
+   "q": "SSH: las 6 directivas de bastionado de la práctica.",
+   "a": "Port 2222 · PermitRootLogin no · PubkeyAuthentication yes · PasswordAuthentication no · MaxAuthTries 3 · AllowGroups remoto",
+   "source": "Práctica SSH"
+  },
+  {
+   "id": "c025",
+   "topic": "UF2 · SSH",
+   "q": "SSH: ¿cómo generas y copias tu clave pública al servidor?",
+   "a": "ssh-keygen (en el cliente) y ssh-copy-id usuario@servidor (añade la pública a ~/.ssh/authorized_keys del servidor).",
+   "source": "Práctica SSH"
+  },
+  {
+   "id": "c026",
+   "topic": "UF2 · SSH",
+   "q": "SSH: comandos para validar la configuración y aplicarla sin cortar sesiones.",
+   "a": "sudo sshd -t (sintaxis) y sudo systemctl reload ssh",
+   "source": "Práctica SSH"
+  },
+  {
+   "id": "c027",
+   "topic": "UF2 · SSH",
+   "q": "SSH: ¿por qué se instala la clave pública antes de desactivar las contraseñas?",
+   "a": "Porque si desactivas las contraseñas antes de tener una clave en el servidor, te quedas fuera.",
+   "source": "Práctica SSH"
+  },
+  {
+   "id": "c028",
+   "topic": "UF5 · VPN WireGuard",
+   "q": "VPN: definición, mecanismos y objetivo.",
+   "a": "Tecnología que permite una conexión similar a una LAN sobre una red pública como Internet; usa encapsulación/tunelización y encriptación; objetivo: transportar datos privados sobre una infraestructura pública.",
+   "source": "Temario"
+  },
+  {
+   "id": "c029",
+   "topic": "UF5 · VPN WireGuard",
+   "q": "WireGuard: secciones y directivas de wg0.conf.",
+   "a": "[Interface]: Address, ListenPort, PrivateKey · [Peer]: PublicKey (del otro), Endpoint (IP WAN:puerto), AllowedIPs, PersistentKeepalive.",
+   "source": "Práctica VPN WireGuard"
+  },
+  {
+   "id": "c030",
+   "topic": "UF5 · VPN WireGuard",
+   "q": "WireGuard: comandos de claves, levantar/bajar y estado.",
+   "a": "wg genkey | tee privatekey | wg pubkey > publickey · wg-quick up/down wg0 · wg show",
+   "source": "Práctica VPN WireGuard"
+  },
+  {
+   "id": "c031",
+   "topic": "UF5 · VPN WireGuard",
+   "q": "WireGuard: ¿qué hay que activar en los routers para reenviar entre LAN y túnel?",
+   "a": "net.ipv4.ip_forward=1 (en /etc/sysctl.d/wireguard.conf) y sudo sysctl -p.",
+   "source": "Práctica VPN WireGuard"
+  },
+  {
+   "id": "c032",
+   "topic": "UF5 · VPN WireGuard",
+   "q": "VPN site-to-site: ¿qué tipo de conexión es?",
+   "a": "Servidor-servidor; une dos LAN por Internet para que parezcan una sola y es transparente para los clientes. La de acceso remoto es cliente-servidor.",
+   "source": "Temario"
+  },
+  {
+   "id": "c033",
+   "topic": "UF5 · VPN WireGuard",
+   "q": "VPN site-to-site con un solo enlace: ¿qué pasa si se corta el túnel y qué mejoras hay?",
+   "a": "Las sedes quedan incomunicadas (no hay ruta alternativa). Mejoras: segundo enlace WAN y segundo túnel, rutas con métricas u OSPF/BGP, dos routers con VRRP, iptables-persistent, monitorización y SAI.",
+   "source": "Práctica VPN WireGuard"
+  },
+  {
+   "id": "c034",
+   "topic": "UF6 · Proxy",
+   "q": "Squid: ¿cómo se crea una ACL por dominio y otra por puertos, y cómo se activa?",
+   "a": "acl prohibidas dstdomain google.com · acl puertos_seguros port 80 21 443 ... · se activa con http_access (p. ej. http_access deny prohibidas).",
+   "source": "Temario"
+  },
+  {
+   "id": "c035",
+   "topic": "UF6 · Proxy",
+   "q": "Squid: ¿qué hace http_access deny all y por qué importa el orden?",
+   "a": "Deniega por defecto lo que no cumpla ninguna regla anterior. El orden es determinante, como -A en iptables: si antes hay un allow de toda la red local, un deny posterior no hace nada.",
+   "source": "Temario"
+  },
+  {
+   "id": "c036",
+   "topic": "UF6 · Proxy",
+   "q": "Proxy transparente: ¿qué combina y qué ventaja tiene?",
+   "a": "Combina proxy con NAT; el cliente no configura nada y no sabe que hay proxy. Las máquinas internas usan el proxy como puerta de enlace.",
+   "source": "Temario"
+  },
+  {
+   "id": "c037",
+   "topic": "UF6 · Proxy",
+   "q": "Proxy inverso: ¿dónde se sitúa y cuáles son sus 2 funciones principales?",
+   "a": "Entre Internet y los servidores internos; muestra varios servidores como una sola unidad tras el mismo nombre e IP. Funciones: seguridad y equilibrado de carga.",
+   "source": "Temario"
+  },
+  {
+   "id": "c038",
+   "topic": "UF1 · Conceptos y amenazas",
+   "q": "Bases de la seguridad: ¿cuáles son los tres aspectos?",
+   "a": "Confidencialidad, integridad y disponibilidad (tríada CIA). La seguridad es el equilibrio entre ellos.",
+   "source": "Temario"
+  },
+  {
+   "id": "c039",
+   "topic": "UF1 · Conceptos y amenazas",
+   "q": "¿Cuáles son los cuatro tipos de amenazas?",
+   "a": "Interceptación, modificación, interrupción y fabricación. Gancho: «lo lee, lo cambia, lo corta, lo inventa».",
+   "source": "Temario"
+  },
+  {
+   "id": "c040",
+   "topic": "UF1 · Conceptos y amenazas",
+   "q": "Autenticación: ¿de qué tres maneras es posible?",
+   "a": "Por lo que uno sabe (contraseña, PIN), lo que uno tiene (token, certificado, OTP) y lo que uno es (huella, cara).",
+   "source": "Temario"
+  },
+  {
+   "id": "c041",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "q": "Diferencias clave entre ataque activo y pasivo.",
+   "a": "Activo: modifica, amenaza integridad y disponibilidad, daña el sistema, se centra en detectar. Pasivo: no modifica, amenaza la confidencialidad, no daña, se centra en prevenir.",
+   "source": "Temario"
+  },
+  {
+   "id": "c042",
+   "topic": "UF3 · Seguridad activa/pasiva e IDS",
+   "q": "IDS vs IPS.",
+   "a": "IDS: recoge y analiza información para identificar fallos de seguridad (detecta y avisa). IPS = IDS + cortafuegos: además descarta paquetes y desconecta conexiones.",
+   "source": "Temario"
+  }
+ ]
+};
+const EXAM = new Date(2026,11,19);
+const KEY='sadEstudio.v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LET='abcdefgh';
+const MCQ=BANK.mcq, ESS=BANK.essay, CARDS=BANK.cards;
+const ALL=[...MCQ,...CARDS];
+const byId=Object.fromEntries([...ALL,...ESS].map(x=>[x.id,x]));
+const topics=[...new Set([...ALL,...ESS].map(x=>x.topic))];
+
+let P={v:1,srs:{},stats:{},failed:[],essays:{},mocks:[],theme:null};
+// ---- almacenamiento: localStorage → IndexedDB → cookies; si nada funciona, código de progreso ----
+const Store={mode:'memoria',ok:[]};
+function lsTest(){try{const k='__sad_t';localStorage.setItem(k,'1');localStorage.removeItem(k);return true;}catch(e){return false;}}
+function cookieTest(){try{document.cookie='__sad_t=1; path=/; SameSite=Lax';const ok=document.cookie.indexOf('__sad_t=1')>=0;document.cookie='__sad_t=; path=/; Max-Age=0';return ok;}catch(e){return false;}}
+function idbOpen(){return new Promise((res,rej)=>{try{const r=indexedDB.open('sadEstudio',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'));}catch(e){rej(e);}});}
+function idbGet(){return idbOpen().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv','readonly').objectStore('kv').get(KEY);t.onsuccess=()=>res(t.result||null);t.onerror=()=>rej(t.error);}));}
+function idbSet(v){return idbOpen().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv','readwrite').objectStore('kv').put(v,KEY);t.onsuccess=()=>res();t.onerror=()=>rej(t.error);}));}
+function cookieGet(){try{const m=document.cookie.split('; ').find(c=>c.indexOf(KEY+'=')===0);return m?decodeURIComponent(m.slice(KEY.length+1)):null;}catch(e){return null;}}
+function cookieSet(v){try{const e=encodeURIComponent(v);if(e.length>3800)return false;document.cookie=KEY+'='+e+'; path=/; Max-Age=31536000; SameSite=Lax';return true;}catch(e){return false;}}
+function readLS(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function writeLS(v){try{localStorage.setItem(KEY,v);return true;}catch(e){return false;}}
+function parseP(s){try{const p=JSON.parse(s);return p&&p.v===1?p:null;}catch(e){return null;}}
+// Carga: elige la copia guardada más reciente entre los medios disponibles
+async function loadAll(){
+  const cands=[];
+  if(lsTest()){Store.ok.push('localStorage');const p=parseP(readLS());if(p)cands.push(p);}
+  try{const p=parseP(await idbGet());Store.ok.push('IndexedDB');if(p)cands.push(p);}catch(e){}
+  if(cookieTest()){Store.ok.push('cookies');const p=parseP(cookieGet());if(p)cands.push(p);}
+  Store.mode=Store.ok[0]||'ninguno';
+  cands.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  return cands[0]||{v:1,srs:{},stats:{},failed:[],essays:{},mocks:[],theme:null};
+}
+let saveTimer=null;
+function save(){
+  P.savedAt=Date.now();
+  const v=JSON.stringify(P);
+  let any=false;
+  if(Store.ok.includes('localStorage')&&writeLS(v))any=true;
+  if(Store.ok.includes('cookies')&&cookieSet(v))any=true;
+  if(Store.ok.includes('IndexedDB')){any=true;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{idbSet(v).catch(()=>{});},150);}
+  const w=document.getElementById('storewarn');
+  if(w)w.hidden=any;
+}
+// código de progreso: base64 (comprimido con gzip si el navegador puede)
+function b64enc(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s);}
+function b64dec(b){const s=atob(b.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
+async function packProgress(){
+  const raw=new TextEncoder().encode(JSON.stringify(P));
+  if(typeof CompressionStream==='function'){
+    try{const buf=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return 'SADZ1.'+b64enc(new Uint8Array(buf));}catch(e){}
+  }
+  return 'SAD1.'+b64enc(raw);
+}
+async function unpackProgress(code){
+  code=String(code||'').trim().replace(/\s+/g,'');
+  let u;
+  if(code.indexOf('SADZ1.')===0){const buf=await new Response(new Blob([b64dec(code.slice(6))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();u=new Uint8Array(buf);}
+  else if(code.indexOf('SAD1.')===0)u=b64dec(code.slice(5));
+  else u=new TextEncoder().encode(code);   // por si pegan el JSON directamente
+  const p=JSON.parse(new TextDecoder().decode(u));
+  if(!p||p.v!==1)throw new Error('formato');
+  return p;
+}
+
+const MIN=60000,dayMs=864e5;
+let NOW=()=>Date.now();
+const CAP_DAY=new Date(2026,11,18).getTime();          // todo debe volver antes del 19 dic (como tarde el 18)
+const GNAME=['Mal','Difícil','Bien','Fácil'];
+function today(){const d=new Date(NOW());return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function daysToExam(){return Math.round((EXAM-today())/dayMs);}
+function dayKey(ms){const d=new Date(ms);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function srs(id){
+  let s=P.srs[id];
+  if(!s)s=P.srs[id]={due:NOW(),iv:0,ease:2.5,reps:0,phase:'learning',streak:0,good:0,days:[],mastered:false,v:2};
+  if(s.v!==2){ // migración del formato antiguo (due = medianoche del día, iv en días)
+    s.phase=(s.reps>0&&s.iv>=1)?'review':'learning';
+    s.streak=0;s.good=0;s.days=[];s.mastered=false;s.v=2;
+  }
+  if(!Array.isArray(s.days))s.days=[];
+  return s;
+}
+function isDue(id,horizon){return srs(id).due<=NOW()+(horizon||0);}
+function dueItems(pool,horizon){return pool.filter(x=>isDue(x.id,horizon)).sort((a,b)=>srs(a.id).due-srs(b.id).due);}
+
+function words(t){return String(t||'').split(/\s+/).filter(w=>/[0-9A-Za-zÀ-ÿ]/.test(w)).length;}
+function expectedMs(text){return Math.max(6000,(words(text)/3.5+3)*1000);}
+function mcqText(q){return q.q+' '+q.options.join(' ');}
+// g: 0 Mal, 1 Difícil, 2 Bien, 3 Fácil.  correct = respuesta correcta (o «Acerté»)
+function autoGrade(correct,elapsed,expected){
+  if(!correct)return 0;
+  if(elapsed>5*MIN)return 2;            // estuvo fuera: no penalizar
+  if(elapsed<=expected)return 3;
+  if(elapsed<=2*expected)return 2;
+  return 1;
+}
+function essayGrade(pct){return pct<50?0:pct<75?1:pct<90?2:3;}
+
+function capDue(now,due){
+  if(now>=CAP_DAY)return Math.min(due,now+dayMs);   // después del 18 dic: como mucho 1 día
+  return Math.min(due,CAP_DAY);
+}
+// Aplica la nota automática. Devuelve {g, due, requeue:true si hay que volver a meterlo en la sesión}
+function schedule(id,g){
+  const s=srs(id);const now=NOW();
+  s.reps=(s.reps||0)+1;s.lastG=g;s.lastAt=now;
+  let requeue=false;
+  if(g===0){
+    s.phase='learning';s.ease=Math.max(1.3,s.ease-0.2);
+    s.iv=10/1440;s.streak=0;s.good=0;s.days=[];s.mastered=false;requeue=true;
+  }else{
+    s.streak=(s.streak||0)+1;if(g>=2)s.good=(s.good||0)+1;
+    const dk=dayKey(now);if(!s.days.includes(dk))s.days.push(dk);
+    if(g===1){
+      s.ease=Math.max(1.3,s.ease-0.15);s.iv=10/1440;requeue=true;   // la fase no cambia: el siguiente acierto bueno da 1 día si estaba aprendiendo
+    }else if(g===2){
+      if(s.phase!=='review'){s.iv=1;}
+      else{s.iv=Math.max(1,s.iv*(s.lastGoodHard?1.2:s.ease));}
+      s.phase='review';
+    }else{
+      if(s.phase!=='review'){s.iv=3;}
+      else{s.iv=Math.max(3,s.iv*s.ease*1.3);}
+      s.phase='review';s.ease=Math.min(3,s.ease+0.15);
+    }
+  }
+  if(g===1)s.lastGoodHard=true;else if(g>=2)s.lastGoodHard=false;
+  let due=now+s.iv*dayMs;
+  due=capDue(now,due);
+  s.iv=Math.max(0,(due-now)/dayMs);
+  s.due=due;
+  if(g!==0&&s.streak>=3&&s.good>=2&&s.days.length>=2&&s.iv>=3)s.mastered=true;
+  save();
+  return {g,due,requeue};
+}
+function fmtIn(ms){
+  if(ms<=30000)return 'ahora';
+  const m=Math.round(ms/MIN);
+  if(m<60)return 'en '+m+' min';
+  const h=ms/3600000;
+  if(h<36)return 'en '+Math.round(h)+' h';
+  const d=Math.round(ms/dayMs);
+  return 'en '+d+(d===1?' día':' días');
+}
+function resultBox(res,extra){
+  const cls=['bad','warn','ok','ok'][res.g];
+  return '<div class="expl auto '+cls+'"><b>'+GNAME[res.g]+'</b>'+(extra?' · '+extra:'')+'<br>Próximo repaso: '+fmtIn(res.due-NOW())+'</div>';
+}
+
+function stat(id){return P.stats[id]||(P.stats[id]={ok:0,bad:0});}
+function record(id,ok){const s=stat(id);ok?s.ok++:s.bad++;
+  if(!ok){if(!P.failed.includes(id))P.failed.push(id);} else P.failed=P.failed.filter(x=>x!==id);save();}
+
+// ---- navegación ----
+const VIEWS=[['inicio','Inicio'],['repaso','Repaso espaciado'],['test','Test'],['tarjetas','Tarjetas'],['desarrollo','Desarrollo'],['simulacro','Simulacro'],['falladas','Falladas'],['ajustes','Ajustes']];
+let view='inicio';
+function go(v){view=v;render();}
+function renderNav(){$('#nav').innerHTML=VIEWS.map(([v,n])=>'<button data-v="'+v+'" class="'+(v===view?'on':'')+'">'+n+'</button>').join('');
+  $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v);};}
+function render(){renderNav();const f={inicio,repaso,test,tarjetas,desarrollo,simulacro,falladas,ajustes}[view];$('#app').innerHTML='';f();window.scrollTo(0,0);}
+const app=()=>$('#app');
+
+function topicChecks(name,list,pool){
+  return '<div class="row">'+list.map(t=>'<label class="chip" style="border:1px solid var(--line)"><input type="checkbox" name="'+name+'" value="'+esc(t)+'" checked> '+esc(t)+' <span class="mut">('+pool.filter(q=>q.topic===t).length+')</span></label>').join('')+'</div>';
+}
+function selected(name){return [...document.querySelectorAll('input[name='+name+']:checked')].map(x=>x.value);}
+
+// ---- INICIO ----
+function inicio(){
+  const d=daysToExam();
+  const due=dueItems([...ALL,...ESS],SOON).length;
+  let ok=0,bad=0;Object.values(P.stats).forEach(s=>{ok+=s.ok;bad+=s.bad;});
+  const seen=ALL.filter(x=>P.srs[x.id]&&P.srs[x.id].reps>0).length;
+  let h='<div class="grid">'
+   +'<div class="stat"><span class="mut">Examen SAD · sáb 19 dic</span><b>'+(d>0?d+' días':d===0?'¡Hoy!':'pasado')+'</b></div>'
+   +'<div class="stat"><span class="mut">Pendientes hoy (repaso)</span><b>'+due+'</b></div>'
+   +'<div class="stat"><span class="mut">Aciertos globales</span><b>'+(ok+bad?Math.round(100*ok/(ok+bad))+'%':'–')+'</b><span class="mut">'+ok+' bien · '+bad+' mal</span></div>'
+   +'<div class="stat"><span class="mut">Falladas pendientes</span><b>'+P.failed.length+'</b></div>'
+   +'<div class="stat"><span class="mut">Ítems repasados ≥1 vez</span><b>'+seen+'/'+ALL.length+'</b></div>'
+   +'</div>';
+  h+='<div class="card"><h3>Banco</h3><div class="mut">'+MCQ.length+' preguntas tipo test · '+ESS.length+' preguntas de desarrollo · '+CARDS.length+' tarjetas</div></div>';
+  const allIt=[...ALL,...ESS];const isM=x=>!!(P.srs[x.id]&&P.srs[x.id].mastered);
+  h+='<div class="card"><h3>🏅 Dominadas</h3><p>Total: <b>'+Math.round(100*allIt.filter(isM).length/allIt.length)+' %</b> <span class="mut">('+allIt.filter(isM).length+'/'+allIt.length+' ítems)</span></p>'
+   +topics.map(t=>{const it=allIt.filter(x=>x.topic===t);if(!it.length)return '';const m=it.filter(isM).length;return '<div class="row" style="margin:6px 0"><span style="flex:2;min-width:170px">'+esc(t)+'</span><div class="bar"><i style="width:'+Math.round(100*m/it.length)+'%"></i></div><span class="mut" style="min-width:90px;text-align:right">'+Math.round(100*m/it.length)+' % ('+m+'/'+it.length+')</span></div>';}).join('')
+   +'<p class="mut">Dominada = ≥3 aciertos seguidos, al menos 2 de ellos Bien o Fácil, en ≥2 días distintos, y con intervalo actual ≥3 días. Un Mal la quita.</p></div>';
+  h+='<div class="card"><h3>Precisión por tema</h3>';
+  const rows=topics.map(t=>{let o=0,b=0;ALL.filter(x=>x.topic===t).forEach(x=>{const s=P.stats[x.id];if(s){o+=s.ok;b+=s.bad;}});return {t,o,b,p:(o+b)?o/(o+b):null};});
+  rows.sort((a,b)=>(a.p??2)-(b.p??2));
+  h+=rows.map(r=>'<div class="row" style="margin:6px 0"><span style="flex:2;min-width:170px">'+esc(r.t)+'</span><div class="bar"><i style="width:'+(r.p===null?0:Math.round(r.p*100))+'%"></i></div><span class="mut" style="min-width:90px;text-align:right">'+(r.p===null?'sin datos':Math.round(r.p*100)+'% ('+r.o+'/'+(r.o+r.b)+')')+'</span></div>').join('');
+  const weak=rows.filter(r=>r.p!==null).slice(0,2);
+  if(weak.length)h+='<p class="mut">Temas más flojos: <b>'+weak.map(r=>esc(r.t)).join('</b>, <b>')+'</b></p>';
+  h+='</div>';
+  if(P.mocks.length){h+='<div class="card"><h3>Simulacros</h3>'+P.mocks.slice(-5).reverse().map(m=>'<div>'+esc(m.date)+' · <b>'+m.score.toFixed(1)+'/10</b> <span class="mut">('+m.ok+'/'+m.n+' test'+(m.ess?' · desarrollo '+m.ess:'')+')</span></div>').join('')+'</div>';}
+  h+=`<div class="row"><button class="pri" onclick="go('repaso')">Empezar repaso de hoy</button><button onclick="go('test')">Hacer un test</button><button onclick="go('simulacro')">Simulacro</button></div>`;
+  app().innerHTML=h;
+}
+
+// ---- TEST ----
+let T=null;
+function test(){
+  if(T&&!T.done)return renderTestQ();
+  const mt=topics.filter(t=>MCQ.some(q=>q.topic===t));
+  app().innerHTML='<div class="card"><h2>Test</h2>'+topicChecks('tt',mt,MCQ)
+   +'<div class="row" style="margin-top:10px"><label>Nº de preguntas <input type="number" id="tn" min="1" max="'+MCQ.length+'" value="20"></label>'
+   +'<label><input type="checkbox" id="tf"> Solo las falladas ('+P.failed.filter(id=>id[0]==='m').length+')</label></div>'
+   +'<div class="row" style="margin-top:10px"><button class="pri" id="tstart">Empezar</button></div>'
+   +'<p class="mut">Preguntas y opciones barajadas. Corrección al momento con explicación. Teclas: 1–'+'4 para elegir, Enter para seguir.</p></div>';
+  $('#tstart').onclick=()=>{
+    let pool=MCQ.filter(q=>selected('tt').includes(q.topic));
+    if($('#tf').checked)pool=pool.filter(q=>P.failed.includes(q.id));
+    const n=Math.max(1,Math.min(pool.length,+$('#tn').value||20));
+    if(!pool.length){alert('No hay preguntas con esos filtros.');return;}
+    T={list:shuffle(pool).slice(0,n),i:0,ok:0,wrong:[],answered:false,order:null,done:false};
+    renderTestQ();
+  };
+}
+function qBlock(q,order,picked,reveal){
+  let h='<div><span class="tag">'+esc(q.topic)+'</span><span class="tag">'+esc(q.source)+'</span></div><div class="q" style="margin-top:6px">'+esc(q.q)+'</div><div class="opts">';
+  order.forEach((oi,k)=>{let cls='';if(reveal){if(oi===q.answer)cls='ok';else if(oi===picked)cls='bad';}else if(oi===picked)cls='on';
+    h+='<button class="opt '+cls+'" data-k="'+k+'"><span class="l">'+LET[k]+')</span><span class="mono">'+esc(q.options[oi])+'</span></button>';});
+  return h+'</div>';
+}
+function renderTestQ(){
+  if(T.i>=T.list.length)return testEnd();
+  const q=T.list[T.i];
+  if(!T.order)T.order=shuffle(q.options.map((_,i)=>i));
+  if(!T.shownAt)T.shownAt=NOW();
+  app().innerHTML='<div class="card"><div class="mut">Pregunta '+(T.i+1)+' de '+T.list.length+' · Aciertos: '+T.ok+'</div>'
+   +qBlock(q,T.order,T.picked,T.answered)
+   +(T.answered?resultBox(T.res,T.correct?'correcta':'incorrecta')+'<div class="expl"><b>'+(T.correct?'✅ Correcto':'❌ Incorrecto')+'.</b> '+esc(q.expl)+'</div><div class="row" style="margin-top:10px"><button class="pri" id="tnext">Siguiente ⏎</button></div>':'')
+   +'</div>';
+  app().querySelectorAll('.opt').forEach(b=>b.onclick=()=>testPick(+b.dataset.k));
+  if(T.answered)$('#tnext').onclick=testNext;
+}
+function testPick(k){if(T.answered)return;const q=T.list[T.i];T.picked=T.order[k];T.correct=T.picked===q.answer;T.answered=true;
+  record(q.id,T.correct);if(T.correct)T.ok++;else T.wrong.push(q.id);
+  T.res=schedule(q.id,autoGrade(T.correct,NOW()-T.shownAt,expectedMs(mcqText(q))));
+  renderTestQ();}
+function testNext(){T.i++;T.answered=false;T.order=null;T.picked=null;T.shownAt=null;T.res=null;renderTestQ();}
+function testEnd(){
+  T.done=true;const n=T.list.length;
+  let h='<div class="card"><h2>Resultado: '+T.ok+'/'+n+' ('+(10*T.ok/n).toFixed(1)+'/10)</h2>';
+  if(T.wrong.length)h+='<h3>Falladas</h3>'+T.wrong.map(id=>{const q=byId[id];return '<div style="margin:8px 0"><div class="q">'+esc(q.q)+'</div><div class="expl">✔ '+esc(q.options[q.answer])+'<br>'+esc(q.expl)+'</div></div>';}).join('');
+  h+=`<div class="row"><button class="pri" onclick="T=null;test()">Otro test</button>${T.wrong.length?'<button id="trep">Repetir las falladas</button>':''}<button onclick="go('inicio')">Inicio</button></div></div>`;
+  app().innerHTML=h;
+  const r=$('#trep');if(r)r.onclick=()=>{const l=T.wrong.map(id=>byId[id]);T={list:shuffle(l),i:0,ok:0,wrong:[],answered:false,order:null,done:false};renderTestQ();};
+}
+
+// ---- REPASO ESPACIADO ----
+let R=null,Rpool='todo';
+const SOON=10*MIN;
+const POOLS={test:()=>MCQ,desarrollo:()=>ESS,tarjetas:()=>CARDS,todo:()=>[...MCQ,...ESS,...CARDS]};
+const POOLNAMES={test:'Test',desarrollo:'Desarrollo',tarjetas:'Tarjetas',todo:'Todo'};
+function nextDueIn(pool){const f=pool.map(x=>srs(x.id).due).filter(d=>d>NOW()).sort((a,b)=>a-b);return f.length?f[0]-NOW():null;}
+function repaso(){
+  if(!R){
+    const btns=Object.keys(POOLS).map(k=>{const p=POOLS[k]();const d=dueItems(p,SOON).length;
+      return '<button type="button" class="poolbtn'+(k===Rpool?' on':'')+'" data-pool="'+k+'"><span>'+POOLNAMES[k]+'</span><b>'+d+'</b><span class="mut">pendientes · '+p.length+' ítems</span></button>';}).join('');
+    const pool=POOLS[Rpool]();const due=dueItems(pool);const soon=dueItems(pool,SOON);const nw=pool.filter(x=>!P.srs[x.id]||!P.srs[x.id].reps).length;
+    let h='<div class="card"><h2>Repaso espaciado</h2><p class="mut">Elige qué quieres repasar:</p><div class="row">'+btns+'</div>'
+    +'<p style="margin-top:12px">'+POOLNAMES[Rpool]+': pendientes ahora <b>'+due.length+'</b>'+(soon.length>due.length?' <span class="mut">(+'+(soon.length-due.length)+' en los próximos 10 min)</span>':'')+' <span class="mut">· '+nw+' sin ver todavía</span></p>'
+    +'<p class="mut">La app calcula sola si ha sido Fácil, Bien, Difícil o Mal según si aciertas y lo que tardas (comparado con lo que se tarda en leer la pregunta). En tarjetas solo marcas «Acerté» o «Fallé»; en desarrollo marcas los puntos clave que incluiste. Los intervalos se limitan para que todo vuelva antes del 19 de diciembre.</p>';
+    if(due.length)h+='<button type="button" class="pri" id="rstart">Empezar '+POOLNAMES[Rpool]+' ('+due.length+')</button>';
+    else if(soon.length){const nx=nextDueIn(pool);h+='<p>Nada pendiente ahora. Lo siguiente vuelve '+fmtIn(nx)+'.</p><button type="button" id="rcheck">Comprobar</button>';}
+    else h+='<p>¡Nada pendiente hoy en '+POOLNAMES[Rpool]+'! 🎉</p>';
+    app().innerHTML=h+'</div>';
+    app().querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>{Rpool=b.dataset.pool;repaso();});
+    const b=$('#rstart');if(b)b.onclick=()=>{R={pool:pool,list:shuffle(due),i:0,rev:false,order:null,picked:null,shownAt:null,res:null,checks:null};renderR();};
+    const c=$('#rcheck');if(c)c.onclick=()=>repaso();
+    return;}
+  renderR();
+}
+function requeueInSession(x){
+  const ahead=R.list.slice(R.i+1);
+  if(ahead.some(y=>y.id===x.id))return;
+  const gap=3+Math.floor(Math.random()*3);
+  R.list.splice(Math.min(R.list.length,R.i+1+gap),0,x);
+}
+function rNext(){R.i++;R.rev=false;R.order=null;R.picked=null;R.shownAt=null;R.res=null;R.checks=null;R.elapsed=null;renderR();}
+function rApply(x,g){
+  const res=schedule(x.id,g);
+  if(res.requeue)requeueInSession(x);
+  R.res=res;R.rev=true;
+  renderR();
+}
+function renderR(){
+  if(R.i>=R.list.length){
+    const ready=dueItems(R.pool);
+    if(ready.length){R.list=R.list.concat(shuffle(ready));return renderR();}
+    const soon=dueItems(R.pool,SOON);
+    if(soon.length){const nx=nextDueIn(R.pool);
+      app().innerHTML='<div class="card"><h2>Pausa corta ⏳</h2><p>Lo siguiente vuelve '+fmtIn(nx)+' ('+soon.length+' ítem'+(soon.length>1?'s':'')+' en los próximos 10 min).</p><div class="row"><button type="button" class="pri" id="ragain">Comprobar</button><button type="button" onclick="R=null;go(\'inicio\')">Inicio</button></div></div>';
+      $('#ragain').onclick=()=>renderR();return;}
+    R=null;app().innerHTML='<div class="card"><h2>Repaso terminado 💪</h2><button type="button" class="pri" onclick="R=null;go(\'inicio\')">Inicio</button></div>';return;}
+  const x=R.list[R.i];const kind=x.id[0];const isM=kind==='m';
+  if(!R.shownAt)R.shownAt=NOW();
+  let h='<div class="card"><div class="mut">'+(R.i+1)+' / '+R.list.length+' · <span class="tag">'+esc(x.topic)+'</span><span class="tag">'+(isM?'test':kind==='e'?'desarrollo':'tarjeta')+'</span>'+(srs(x.id).mastered?'<span class="tag">🏅 dominada</span>':'')+'</div>';
+  if(isM){
+    if(!R.order)R.order=shuffle(x.options.map((_,i)=>i));
+    h+=qBlock(x,R.order,R.picked,R.rev);
+    if(R.rev){h+=resultBox(R.res,R.picked===x.answer?'correcta':'incorrecta · respuesta: '+LET[R.order.indexOf(x.answer)]+')');h+='<div class="expl">'+esc(x.expl)+'</div>';}
+  }else if(kind==='e'){
+    h+='<div class="mut" style="margin-top:6px">'+esc(x.num)+'</div><div class="q">'+esc(x.q)+'</div>';
+    if(!R.rev)h+='<textarea id="rta" placeholder="Escribe o piensa tu respuesta…"></textarea><div class="row" style="margin-top:12px"><button type="button" class="pri" id="rshow">Ver respuesta modelo (Espacio)</button></div>';
+    else{
+      h+='<div class="expl">'+esc(x.model)+'</div><h3>Puntos clave: marca los que incluiste</h3>'+checklistHtml(x,R.checks,!!R.res);
+      if(R.res)h+=resultBox(R.res,essayPct(x,R.checks)+' % de los puntos clave');
+      else h+='<div class="row" style="margin-top:10px"><button type="button" class="pri" id="rcalc">Calcular nota</button></div>';
+    }
+  }else{
+    h+='<div class="q" style="margin-top:8px">'+esc(x.q)+'</div>';
+    if(!R.rev)h+='<div class="row" style="margin-top:12px"><button type="button" class="pri" id="rshow">Mostrar respuesta (Espacio)</button></div>';
+    else{h+='<div class="expl">'+esc(x.a)+'</div>';
+      if(R.res)h+=resultBox(R.res);
+      else h+='<div class="row twob" style="margin-top:12px"><button type="button" class="okbtn" id="rhit">Acerté</button><button type="button" class="badbtn" id="rmiss">Fallé</button></div>';}
+  }
+  if(R.res)h+='<div class="row" style="margin-top:10px"><button type="button" class="pri" id="rnext">Siguiente ⏎</button></div>';
+  h+='</div>';app().innerHTML=h;
+  app().querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(R.rev)return;
+    const el=NOW()-R.shownAt;R.elapsed=el;
+    R.picked=R.order[+b.dataset.k];const ok=R.picked===x.answer;record(x.id,ok);
+    rApply(x,autoGrade(ok,el,expectedMs(mcqText(x))));});
+  const s=$('#rshow');if(s)s.onclick=()=>{R.elapsed=NOW()-R.shownAt;R.rev=true;renderR();};
+  const hit=$('#rhit');if(hit)hit.onclick=()=>{record(x.id,true);rApply(x,autoGrade(true,R.elapsed,expectedMs(x.q)));};
+  const miss=$('#rmiss');if(miss)miss.onclick=()=>{record(x.id,false);rApply(x,0);};
+  R.checks=R.checks||{};
+  bindChecklist(R.checks);
+  const calc=$('#rcalc');if(calc)calc.onclick=()=>{const pct=essayPct(x,R.checks);record(x.id,pct>=75);rApply(x,essayGrade(pct));};
+  const nx=$('#rnext');if(nx)nx.onclick=rNext;
+}
+function checklistHtml(e,checks,locked){
+  return '<div class="chk">'+e.checklist.map((k,i)=>'<label class="chip"><input type="checkbox" data-ck="'+i+'" '+(checks&&checks[i]?'checked ':'')+(locked?'disabled ':'')+'> '+esc(k)+'</label>').join('')+'</div>';
+}
+function bindChecklist(checks){app().querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{checks[+c.dataset.ck]=c.checked;});}
+function essayPct(e,checks){const n=e.checklist.length||1;let k=0;for(let i=0;i<e.checklist.length;i++)if(checks&&checks[i])k++;return Math.round(100*k/n);}
+
+// ---- TARJETAS ----
+let C=null;
+function tarjetas(){
+  if(!C){const ts=[...new Set(CARDS.map(c=>c.topic))];
+    app().innerHTML='<div class="card"><h2>Tarjetas (active recall)</h2>'+topicChecks('ct',ts,CARDS)+'<div class="row" style="margin-top:10px"><button type="button" class="pri" id="cstart">Empezar</button></div><p class="mut">Piensa la respuesta antes de voltear. Toca la tarjeta o pulsa Espacio. Después marca «Acerté» o «Fallé»: la app calcula la nota con el tiempo que tardaste.</p></div>';
+    $('#cstart').onclick=()=>{const l=CARDS.filter(c=>selected('ct').includes(c.topic));if(!l.length)return;C={list:shuffle(l),i:0,rev:false,shownAt:null,elapsed:null,res:null};renderC();};return;}
+  renderC();
+}
+function renderC(){
+  if(C.i>=C.list.length){C=null;app().innerHTML='<div class="card"><h2>Tarjetas terminadas</h2><button type="button" class="pri" onclick="C=null;tarjetas()">Otra vuelta</button></div>';return;}
+  const c=C.list[C.i];
+  if(!C.shownAt)C.shownAt=NOW();
+  let h='<div class="card"><div class="mut">'+(C.i+1)+' / '+C.list.length+' · <span class="tag">'+esc(c.topic)+'</span></div>'
+   +'<button type="button" class="flip" id="cflip">'+(C.rev?'<div><div class="mut">Respuesta</div>'+esc(c.a)+'</div>':'<div><div class="mut">Pregunta</div><b>'+esc(c.q)+'</b></div>')+'</button>';
+  if(!C.rev)h+='<div class="mut" style="text-align:center">Toca para voltear</div>';
+  else if(C.res)h+=resultBox(C.res)+'<div class="row" style="margin-top:10px"><button type="button" class="pri" id="cnext">Siguiente ⏎</button></div>';
+  else h+='<div class="row twob" style="margin-top:12px"><button type="button" class="okbtn" id="chit">Acerté</button><button type="button" class="badbtn" id="cmiss">Fallé</button></div>';
+  app().innerHTML=h+'</div>';
+  $('#cflip').onclick=()=>{if(C.rev)return;C.elapsed=NOW()-C.shownAt;C.rev=true;renderC();};
+  const hit=$('#chit');if(hit)hit.onclick=()=>{record(c.id,true);C.res=schedule(c.id,autoGrade(true,C.elapsed,expectedMs(c.q)));renderC();};
+  const miss=$('#cmiss');if(miss)miss.onclick=()=>{record(c.id,false);C.res=schedule(c.id,0);renderC();};
+  const nx=$('#cnext');if(nx)nx.onclick=()=>{C.i++;C.rev=false;C.shownAt=null;C.elapsed=null;C.res=null;renderC();};
+}
+
+// ---- DESARROLLO ----
+function desarrollo(){
+  let h='<h2>Preguntas de desarrollo</h2><p class="mut">Escribe o piensa tu respuesta, pulsa «Ver respuesta modelo» y márcala con la lista de puntos clave.</p>';
+  ESS.forEach(e=>{const st=P.essays[e.id]||{};
+    h+='<div class="card"><div><span class="tag">'+esc(e.num)+'</span><span class="tag">'+esc(e.topic)+'</span>'+(st.mark?'<span class="tag">'+esc(st.mark)+'</span>':'')+'</div><div class="q" style="margin-top:6px">'+esc(e.q)+'</div>'
+    +'<textarea id="ta_'+e.id+'" placeholder="Tu respuesta…">'+esc(st.txt||'')+'</textarea>'
+    +'<div class="row"><button data-show="'+e.id+'">Ver respuesta modelo</button></div>'
+    +'<div id="md_'+e.id+'" style="display:none"><div class="expl">'+esc(e.model)+'</div><h3>Puntos clave: marca los que incluiste</h3><div class="chk">'+e.checklist.map((k,i)=>'<label class="chip"><input type="checkbox" data-eid="'+e.id+'" data-ck="'+i+'"> '+esc(k)+'</label>').join('')+'</div>'
+    +'<div class="row" style="margin-top:10px"><button type="button" class="pri" data-ecalc="'+e.id+'">Calcular nota</button></div><div id="er_'+e.id+'"></div></div></div>';});
+  app().innerHTML=h;
+  ESS.forEach(e=>{$('#ta_'+e.id).oninput=ev=>{P.essays[e.id]=P.essays[e.id]||{};P.essays[e.id].txt=ev.target.value;save();};});
+  app().querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const d=$('#md_'+b.dataset.show);d.style.display=d.style.display==='none'?'block':'none';});
+  app().querySelectorAll('[data-ecalc]').forEach(b=>b.onclick=()=>{const e=byId[b.dataset.ecalc];const boxes=[...app().querySelectorAll('input[data-eid="'+e.id+'"]')];
+    const checks={};boxes.forEach((c,i)=>checks[i]=c.checked);const pct=essayPct(e,checks);const g=essayGrade(pct);
+    record(e.id,pct>=75);const res=schedule(e.id,g);
+    P.essays[e.id]=P.essays[e.id]||{};P.essays[e.id].mark=GNAME[g]+' ('+pct+' %)';save();
+    $('#er_'+e.id).innerHTML=resultBox(res,pct+' % de los puntos clave');});
+}
+
+// ---- SIMULACRO ----
+let M=null,timer=null;
+function simulacro(){
+  if(M)return renderMock();
+  app().innerHTML='<div class="card"><h2>Simulacro de examen</h2>'
+   +'<div class="row"><label>Preguntas test <input type="number" id="mn" min="1" max="'+MCQ.length+'" value="30"></label><label>Desarrollo <input type="number" id="me" min="0" max="'+ESS.length+'" value="2"></label><label>Minutos <input type="number" id="mt" min="5" value="60"></label></div>'
+   +'<p class="mut">Sin corrección hasta el final. Al terminar verás la nota sobre 10 (sin penalización por fallo) y la lista de fallos. En desarrollo te autoevalúas.</p>'
+   +'<button class="pri" id="mstart">Empezar simulacro</button></div>';
+  $('#mstart').onclick=()=>{
+    const n=Math.max(1,Math.min(MCQ.length,+$('#mn').value||30)),ne=Math.max(0,Math.min(ESS.length,+$('#me').value||0));
+    M={qs:shuffle(MCQ).slice(0,n).map(q=>({q,order:shuffle(q.options.map((_,i)=>i)),pick:null})),es:shuffle(ESS).slice(0,ne),i:0,end:Date.now()+((+$('#mt').value)||60)*60000,phase:'run',essMarks:[]};
+    clearInterval(timer);timer=setInterval(tick,1000);renderMock();
+  };
+}
+function tick(){if(!M||M.phase!=='run'){clearInterval(timer);return;}const el=$('#mclock');const left=M.end-Date.now();
+  if(left<=0){finishMock();return;}
+  if(el){const s=Math.floor(left/1000);el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}}
+function mockVisit(){ // acumula el tiempo que cada pregunta ha estado en pantalla
+  const now=NOW();
+  if(M.visitIdx!=null&&M.visitIdx<M.qs.length&&M.visitStart){const prev=M.qs[M.visitIdx];prev.spent=(prev.spent||0)+(now-M.visitStart);}
+  M.visitIdx=M.i;M.visitStart=now;
+}
+function renderMock(){
+  if(M.phase==='done')return mockResult();
+  mockVisit();
+  const total=M.qs.length;
+  if(M.i<total){const it=M.qs[M.i];
+    let h='<div class="card"><div class="row" style="justify-content:space-between"><span class="mut">Test '+(M.i+1)+' / '+total+'</span><span class="timer" id="mclock">--:--</span></div>'
+     +qBlock(it.q,it.order,it.pick,false)+'<div class="row" style="margin-top:10px"><button id="mprev" '+(M.i===0?'disabled':'')+'>← Anterior</button><button class="pri" id="mnext">'+(M.i===total-1&&!M.es.length?'Terminar':'Siguiente →')+'</button></div>'
+     +'<div class="nav2">'+M.qs.map((x,k)=>'<button data-j="'+k+'" class="'+(x.pick!==null?'a':'')+(k===M.i?' on':'')+'">'+(k+1)+'</button>').join('')+'</div></div>';
+    app().innerHTML=h;tick();
+    app().querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.pick=it.order[+b.dataset.k];renderMock();});
+    $('#mprev').onclick=()=>{M.i--;renderMock();};
+    $('#mnext').onclick=()=>{M.i++;if(M.i>=total&&!M.es.length)finishMock();else renderMock();};
+    app().querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{M.i=+b.dataset.j;renderMock();});
+  }else{const e=M.es[M.i-total];
+    app().innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><span class="mut">Desarrollo '+(M.i-total+1)+' / '+M.es.length+'</span><span class="timer" id="mclock">--:--</span></div><div class="q">'+esc(e.q)+'</div><textarea id="mea" placeholder="Escribe tu respuesta (o hazla en papel)…"></textarea>'
+     +'<div class="row"><button id="mprev">← Anterior</button><button class="pri" id="mfin">Terminar y corregir</button></div></div>';
+    tick();$('#mprev').onclick=()=>{M.i--;renderMock();};$('#mfin').onclick=finishMock;
+  }
+}
+function finishMock(){if(!M||M.phase==='done')return;clearInterval(timer);M.phase='done';
+  mockVisit();
+  M.qs.forEach(it=>{if(it.pick===null)return;const ok=it.pick===it.q.answer;record(it.q.id,ok);
+    it.srsRes=schedule(it.q.id,autoGrade(ok,it.spent||0,expectedMs(mcqText(it.q))));});
+  mockResult();}
+function mockResult(){
+  const n=M.qs.length,ok=M.qs.filter(it=>it.pick===it.q.answer).length;
+  const ne=M.es.length;const essPts=M.essMarks.reduce((a,b)=>a+b,0);
+  const wT=ne?n:n, tot=n+ne;   // todas las preguntas pesan igual
+  const score=10*(ok+essPts)/tot;
+  let h='<div class="card"><h2>Nota: '+score.toFixed(2)+' / 10</h2><p>Test: <b>'+ok+'/'+n+'</b>'+(ne?' · Desarrollo (autoevaluado): <b>'+essPts.toFixed(1)+'/'+ne+'</b>':'')+'</p>';
+  if(ne)h+='<p class="mut">Todas las preguntas (test y desarrollo) pesan igual. Marca cada desarrollo:</p>'+M.es.map((e,k)=>'<div class="row" style="margin:6px 0"><span style="flex:1">'+esc(e.num)+' '+esc(e.q.slice(0,80))+'…</span><button data-e="'+k+'" data-p="0">Mal (0)</button><button data-e="'+k+'" data-p="0.5">Regular (0,5)</button><button data-e="'+k+'" data-p="1">Bien (1)</button></div><details><summary>Respuesta modelo</summary><div class="expl">'+esc(e.model)+'</div><ul>'+e.checklist.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul></details>').join('');
+  const wrong=M.qs.filter(it=>it.pick!==it.q.answer);
+  if(wrong.length)h+='<h3>Fallos ('+wrong.length+')</h3>'+wrong.map(it=>'<div style="margin:10px 0"><span class="tag">'+esc(it.q.topic)+'</span><div class="q">'+esc(it.q.q)+'</div><div class="mono mut">Tu respuesta: '+(it.pick===null?'(en blanco)':esc(it.q.options[it.pick]))+'</div><div class="expl">✔ '+esc(it.q.options[it.q.answer])+'<br>'+esc(it.q.expl)+'</div></div>').join('');
+  h+=`<div class="row"><button class="pri" id="msave">Guardar resultado</button><button onclick="M=null;simulacro()">Nuevo simulacro</button></div></div>`;
+  app().innerHTML=h;
+  app().querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{M.essMarks[+b.dataset.e]=+b.dataset.p;mockResult();});
+  $('#msave').onclick=()=>{P.mocks.push({date:new Date().toLocaleDateString('es-ES'),score,ok,n,ess:ne?essPts.toFixed(1)+'/'+ne:''});save();alert('Guardado');};
+}
+
+// ---- FALLADAS ----
+function falladas(){
+  const l=P.failed.map(id=>byId[id]).filter(Boolean);
+  let h='<div class="card"><h2>Falladas ('+l.length+')</h2><p class="mut">Una pregunta sale de esta lista cuando la vuelves a acertar en Test o Repaso.</p>';
+  if(l.length)h+='<button class="pri" id="fgo">Practicarlas en modo test</button>';
+  h+='</div>';
+  l.forEach(x=>{h+='<div class="card"><span class="tag">'+esc(x.topic)+'</span>'+(x.id[0]==='m'?'<div class="q">'+esc(x.q)+'</div><div class="expl">✔ '+esc(x.options[x.answer])+'<br>'+esc(x.expl)+'</div>':'<div class="q">'+esc(x.q)+'</div><div class="expl">'+esc(x.a)+'</div>')+'</div>';});
+  app().innerHTML=h;const b=$('#fgo');if(b)b.onclick=()=>{const qs=l.filter(x=>x.id[0]==='m');if(!qs.length)return;T={list:shuffle(qs),i:0,ok:0,wrong:[],answered:false,order:null,done:false};go('test');};
+}
+
+// ---- AJUSTES ----
+function ajustes(){
+  app().innerHTML='<div class="card"><h2>Ajustes</h2><h3>Progreso</h3><div class="row"><button id="exp">Exportar progreso (JSON)</button><label class="chip" style="border:1px solid var(--line)">Importar progreso <input type="file" id="imp" accept="application/json"></label><button id="reset">Borrar progreso</button></div>'
+   +'<h3>Atajos de teclado</h3><ul><li>1–4: elegir opción</li><li>Enter: siguiente</li><li>Espacio: voltear tarjeta / mostrar respuesta</li></ul>'
+   +'<h3>Fuentes del banco</h3><ul>'+[...new Set([...MCQ,...ESS,...CARDS].map(x=>x.source))].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>';
+  $('#exp').onclick=()=>{const b=new Blob([JSON.stringify(P)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sad-progreso-'+new Date().toISOString().slice(0,10)+'.json';a.click();};
+  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p&&p.v===1){P=p;save();applyTheme();alert('Progreso importado');go('inicio');}else alert('Fichero no válido');}catch(x){alert('Fichero no válido');}};r.readAsText(f);};
+  $('#reset').onclick=()=>{if(confirm('¿Borrar todo el progreso?')){P={v:1,srs:{},stats:{},failed:[],essays:{},mocks:[],theme:P.theme};save();go('inicio');}};
+}
+
+// ---- teclado ----
+document.addEventListener('keydown',e=>{
+  if(['TEXTAREA','INPUT'].includes(document.activeElement.tagName))return;
+  const num='1234'.indexOf(e.key);
+  if(view==='test'&&T&&!T.done){
+    if(!T.answered&&num>=0&&num<T.list[T.i].options.length)testPick(num);
+    else if(T.answered&&e.key==='Enter')testNext();
+  }else if(view==='repaso'&&R){
+    const x=R.list[R.i];
+    if(!R.rev&&x.id[0]==='m'&&num>=0&&num<x.options.length){const b=app().querySelector('.opt[data-k="'+num+'"]');if(b)b.click();}
+    else if(!R.rev&&x.id[0]!=='m'&&(e.key===' '||e.key==='Enter')){e.preventDefault();R.elapsed=NOW()-R.shownAt;R.rev=true;renderR();}
+    else if(R.res&&e.key==='Enter'){rNext();}
+  }else if(view==='tarjetas'&&C){
+    if(e.key===' '&&!C.rev){e.preventDefault();C.elapsed=NOW()-C.shownAt;C.rev=true;renderC();}
+    else if(C.res&&e.key==='Enter'){const b=$('#cnext');if(b)b.click();}
+  }else if(view==='simulacro'&&M&&M.phase==='run'&&M.i<M.qs.length){
+    const it=M.qs[M.i];
+    if(num>=0&&num<it.q.options.length){it.pick=it.order[num];renderMock();}
+    else if(e.key==='Enter'){M.i++;if(M.i>=M.qs.length&&!M.es.length)finishMock();else renderMock();}
+  }
+});
+
+// ---- tema ----
+function applyTheme(){const dark=P.theme?P.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.body.classList.toggle('dark',dark);$('#theme').textContent=dark?'☀️':'🌙';}
+$('#theme').onclick=()=>{P.theme=document.body.classList.contains('dark')?'light':'dark';save();applyTheme();};
+// botones del aviso de almacenamiento
+(function(){
+  const cp=$('#cpProg'),ps=$('#psProg'),ta=$('#progCode'),go=$('#psGo');
+  if(cp)cp.onclick=async()=>{const code=await packProgress();ta.style.display='block';ta.value=code;
+    try{await navigator.clipboard.writeText(code);cp.textContent='Copiado ✓';}catch(e){ta.focus();ta.select();cp.textContent='Copia el texto de abajo';}};
+  if(ps)ps.onclick=()=>{ta.style.display='block';go.style.display='inline-block';ta.value='';ta.focus();};
+  if(go)go.onclick=async()=>{try{P=await unpackProgress(ta.value);migrateAll();save();applyTheme();go('inicio');alert('Progreso cargado');}catch(e){alert('Código no válido');}};
+})();
+function migrateAll(){Object.keys(P.srs||{}).forEach(id=>srs(id));}
+async function boot(){
+  try{P=await loadAll();}catch(e){}
+  migrateAll();
+  applyTheme();render();
+  const w=document.getElementById('storewarn');if(w)w.hidden=Store.ok.length>0;
+  const b=document.getElementById('jsbanner');if(b)b.remove();
+  if(location.protocol==='https:'&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+}
+boot();
+</script>
+</body>
+</html>
