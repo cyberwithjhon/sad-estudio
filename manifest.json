@@ -1,6 +1,6 @@
 {
-  "name": "SAD · Estudio para el examen",
-  "short_name": "SAD Estudio",
+  "name": "Estudio ASIR",
+  "short_name": "Estudio ASIR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
