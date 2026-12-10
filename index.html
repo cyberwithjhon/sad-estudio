@@ -60,6 +60,8 @@ h2{margin:8px 0}h3{margin:10px 0 4px}
 ul{padding-left:20px}
 label{cursor:pointer}
 input[type=number]{width:70px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.pts{display:flex;flex-direction:column;gap:6px}.pt{padding:7px 9px;border-left:4px solid var(--line);border-radius:6px;background:var(--bg)}.pt.ok{border-left-color:var(--ok)}.pt.mid{border-left-color:var(--warn)}.pt.no{border-left-color:var(--bad)}.pt.ex{opacity:.75}.pt div{margin-top:3px;font-size:.92em}
+details.rev{margin-top:10px}details.rev summary{cursor:pointer;font-weight:600}
 .expl.auto.bad{border-left-color:var(--bad)} .expl.auto.ok{border-left-color:var(--ok)} .expl.auto.warn{border-left-color:var(--warn)}
 .okbtn{background:var(--okbg);border-color:var(--ok)} .badbtn{background:var(--badbg);border-color:var(--bad)}
 .twob{display:grid;grid-template-columns:1fr 1fr}
@@ -1438,13 +1440,159 @@ const BANK = {
    "num": "UF1.1",
    "q": "Explica cinco mecanismos de seguridad.",
    "model": "Los mecanismos de seguridad son medidas concretas. Cinco de ellos:\n1. Autenticación: verificación de la identidad del usuario, normalmente al entrar en el sistema o la red. Se puede autenticar por lo que uno sabe (contraseña, PIN), lo que uno tiene (token, certificado, OTP SMS) o lo que uno es (huella, reconocimiento facial).\n2. Autorización: proceso que determina qué, cómo y cuándo un usuario autenticado puede usar los recursos.\n3. Administración: define, mantiene y elimina las autorizaciones de los usuarios, los recursos y las relaciones usuario-recurso.\n4. Auditoría: vigilancia continua de los servicios en producción; se recaba información (logs) y se analiza.\n5. Registro: cualquier intento de violar las reglas de seguridad queda almacenado en una base de eventos para analizarlo después.\n(Hay un sexto: mantenimiento de la integridad de la información, con antivirus, encriptación y funciones hash.)",
-   "checklist": [
-    "Autenticación + las 3 formas (sabe / tiene / es)",
-    "Autorización",
-    "Administración",
-    "Auditoría (recabar y analizar logs)",
-    "Registro (base de eventos)",
-    "(Extra) Mantenimiento de la integridad"
+   "rubric": [
+    {
+     "s": "Autenticación",
+     "t": "Autenticación: verificar la identidad del usuario al entrar en el sistema o la red.",
+     "w": 2,
+     "g": [
+      [
+       "autentic",
+       "identific",
+       "verific identid",
+       "comprob identid",
+       "acredit",
+       "login",
+       "inicio sesion"
+      ]
+     ]
+    },
+    {
+     "s": "Formas de autenticar",
+     "t": "Se autentica por lo que se sabe (contraseña, PIN), lo que se tiene (token, tarjeta, certificado, OTP/SMS) o lo que se es (huella, cara: biometría).",
+     "w": 1.2,
+     "g": [
+      [
+       "sab",
+       "contrasen",
+       "pin$",
+       "password",
+       "clave"
+      ],
+      [
+       "tien",
+       "token",
+       "certificad",
+       "tarjeta",
+       "otp$",
+       "sms$",
+       "llave",
+       "movil"
+      ],
+      [
+       "huella",
+       "biometr",
+       "facial",
+       "retina",
+       "iris",
+       "cara$",
+       "voz$"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Autorización",
+     "t": "Autorización: determina qué, cómo y cuándo puede usar los recursos un usuario ya autenticado (permisos).",
+     "w": 1.8,
+     "g": [
+      [
+       "autoriz",
+       "permis",
+       "privilegi",
+       "pued usar",
+       "pued acced",
+       "pued hacer",
+       "nivel acceso",
+       "derecho"
+      ]
+     ]
+    },
+    {
+     "s": "Administración",
+     "t": "Administración: define, mantiene y elimina las autorizaciones de usuarios, recursos y la relación entre ellos.",
+     "w": 1.8,
+     "g": [
+      [
+       "administr",
+       "gestion usuari",
+       "gestion permis",
+       "gestion autoriz",
+       "alta usuari",
+       "baja usuari",
+       "mantien autoriz",
+       "elimin autoriz",
+       "defin autoriz",
+       "gestion cuenta"
+      ]
+     ]
+    },
+    {
+     "s": "Auditoría",
+     "t": "Auditoría: vigilancia continua de los servicios en producción; se recaba información (logs) y se analiza.",
+     "w": 1.8,
+     "g": [
+      [
+       "auditor",
+       "vigilanc",
+       "monitoriz",
+       "supervis",
+       "revis log",
+       "analiz log",
+       "analiz registr",
+       "recab informacion",
+       "recog informacion",
+       "control continu"
+      ]
+     ]
+    },
+    {
+     "s": "Registro",
+     "t": "Registro: cualquier intento de violar las reglas de seguridad queda almacenado en una base de eventos para analizarlo después.",
+     "w": 1.8,
+     "g": [
+      [
+       "registr",
+       "logs$",
+       "log$",
+       "bitacor",
+       "event",
+       "historial",
+       "almacen intent",
+       "guard intent",
+       "queda guardad",
+       "apunt",
+       "constanci",
+       "anot",
+       "guard",
+       "document intent",
+       "dejar rastro"
+      ]
+     ]
+    },
+    {
+     "s": "Extra: integridad (sexto mecanismo)",
+     "t": "(Extra) Mantenimiento de la integridad de la información: antivirus, encriptación, funciones hash.",
+     "w": 1.8,
+     "g": [
+      [
+       "integridad",
+       "antivirus",
+       "encript",
+       "cifrad",
+       "cifr",
+       "hash",
+       "firma digital",
+       "cortafuego",
+       "firewall",
+       "copia seguridad",
+       "backup",
+       "no repudio",
+       "copias seguridad"
+      ]
+     ],
+     "o": 1
+    }
    ]
   },
   {
@@ -1453,15 +1601,165 @@ const BANK = {
    "source": "Preguntas de desarrollo (profesor)",
    "num": "UF1.2",
    "q": "Define vulnerabilidad, amenaza y ataque. Describe los cuatro tipos de amenazas.",
-   "model": "Vulnerabilidad: debilidad de cualquier tipo que compromete la seguridad del sistema informático.\nAmenaza: según el INCIBE, toda acción que aprovecha una vulnerabilidad para atentar contra la seguridad de un sistema de información. Si hay vulnerabilidad y amenaza asociada, el suceso puede producirse y el sistema está en riesgo.\nAtaque: la realización de una amenaza con la idea de provocar un impacto.\nCuatro tipos de amenazas (según el factor de seguridad que comprometen):\n- Interceptación: acceso no autorizado a la información. Difícil de detectar porque no deja huellas. No garantiza la confidencialidad.\n- Modificación: el intruso accede y realiza cambios. No garantiza integridad ni confidencialidad.\n- Interrupción: un objeto del sistema se pierde, queda inutilizable o no disponible. Detección inmediata.\n- Fabricación: el intruso inserta objetos falsificados. Detección difícil; delitos de falsificación. No garantiza la autenticidad/integridad del origen.\nGancho: «lo lee, lo cambia, lo corta, lo inventa».",
-   "checklist": [
-    "Vulnerabilidad = debilidad",
-    "Amenaza = acción que aprovecha una vulnerabilidad (INCIBE)",
-    "Ataque = realización de una amenaza",
-    "Interceptación",
-    "Modificación",
-    "Interrupción",
-    "Fabricación"
+   "model": "Vulnerabilidad: debilidad de cualquier tipo que compromete la seguridad del sistema informático.\nAmenaza: según el INCIBE, toda acción que aprovecha una vulnerabilidad para atentar contra la seguridad de un sistema de información. Si hay vulnerabilidad y amenaza asociada, el suceso puede producirse y el sistema está en riesgo.\nAtaque: la realización de una amenaza con la idea de provocar un impacto.\nCuatro tipos de amenazas (según el factor de seguridad que comprometen):\n- Interceptación: acceso no autorizado a la información. Detección difícil mientras se produce, porque no deja huellas. Se garantiza la integridad y la disponibilidad. No se garantiza la confidencialidad: es posible que alguien no autorizado acceda a la información.\n- Modificación: el intruso accede y realiza cambios. Se garantiza la disponibilidad (la recepción es correcta). No se garantiza la integridad (los datos pueden ser modificados en el camino) ni la confidencialidad.\n- Interrupción: un objeto del sistema se pierde, queda inutilizable o no disponible. Detección inmediata. No se garantiza la confidencialidad, ni la integridad (los datos enviados puede que no lleguen al destino), ni la disponibilidad (puede que la recepción, si se da, no sea correcta).\n- Fabricación: el intruso inserta objetos falsificados en el sistema, sin autorización. Detección difícil. Delitos de falsificación. Se garantiza la confidencialidad y la disponibilidad. No se garantiza la autenticidad ni la integridad del origen.\nGancho: «lo lee, lo cambia, lo corta, lo inventa».",
+   "rubric": [
+    {
+     "s": "Vulnerabilidad",
+     "t": "Vulnerabilidad: debilidad de cualquier tipo que compromete la seguridad del sistema informático.",
+     "w": 1.2,
+     "g": [
+      [
+       "debilidad",
+       "punto debil",
+       "fallo",
+       "agujero",
+       "brecha",
+       "flaqueza",
+       "defecto",
+       "deficien",
+       "falta proteccion",
+       "error",
+       "fisura",
+       "hueco",
+       "carencia"
+      ]
+     ]
+    },
+    {
+     "s": "Amenaza",
+     "t": "Amenaza (INCIBE): acción que aprovecha una vulnerabilidad para atentar contra la seguridad de un sistema; con vulnerabilidad + amenaza el sistema está en riesgo.",
+     "w": 1.5,
+     "g": [
+      [
+       "aprovech",
+       "explot",
+       "accion atent",
+       "atent seguridad",
+       "atent contra",
+       "pued provoc",
+       "pued dan",
+       "pued caus",
+       "pued ocasion",
+       "peligro",
+       "posible evento",
+       "posible suceso",
+       "sacar partido",
+       "partido",
+       "provech",
+       "valerse",
+       "se vale",
+       "riesgo",
+       "suceso",
+       "evento",
+       "circunstancia"
+      ]
+     ]
+    },
+    {
+     "s": "Ataque",
+     "t": "Ataque: la realización (materialización) de una amenaza con la idea de provocar un impacto.",
+     "w": 1.2,
+     "g": [
+      [
+       "realiz",
+       "ejecuc",
+       "ejecut",
+       "concret",
+       "materializ",
+       "impacto",
+       "llev cabo",
+       "efectu",
+       "perpetr",
+       "intencion",
+       "lanz"
+      ]
+     ]
+    },
+    {
+     "s": "Interceptación",
+     "t": "Interceptación: acceso no autorizado a la información («lo lee»); detección difícil porque no deja huellas. Se garantiza integridad y disponibilidad; no se garantiza la confidencialidad.",
+     "w": 1.6,
+     "g": [
+      [
+       "intercept",
+       "escuch",
+       "espi",
+       "acceso no autoriz",
+       "acced no autoriz",
+       "leer",
+       "lee$",
+       "lector",
+       "sniff",
+       "captur",
+       "confidencialidad",
+       "huellas"
+      ]
+     ]
+    },
+    {
+     "s": "Modificación",
+     "t": "Modificación: el intruso accede y realiza cambios («lo cambia»). Se garantiza la disponibilidad (la recepción es correcta); no se garantiza la integridad ni la confidencialidad.",
+     "w": 1.6,
+     "g": [
+      [
+       "modific",
+       "alter",
+       "cambi",
+       "manipul",
+       "tamper",
+       "integridad"
+      ]
+     ]
+    },
+    {
+     "s": "Interrupción",
+     "t": "Interrupción: un objeto del sistema se pierde, queda inutilizable o no disponible («lo corta»); detección inmediata. No se garantiza la confidencialidad, ni la integridad, ni la disponibilidad.",
+     "w": 1.6,
+     "g": [
+      [
+       "interrupc",
+       "interrump",
+       "no disponible",
+       "indisponib",
+       "inutiliz",
+       "corta$",
+       "cortan$",
+       "cortar",
+       "corte$",
+       "denegacion",
+       "perdid",
+       "destru",
+       "disponibilidad",
+       "caida",
+       "deja funcionar",
+       "borr",
+       "inaccesib"
+      ]
+     ]
+    },
+    {
+     "s": "Fabricación",
+     "t": "Fabricación: el intruso inserta objetos falsificados («lo inventa»); detección difícil; delitos de falsificación. Se garantiza confidencialidad y disponibilidad; no se garantiza la autenticidad/integridad del origen.",
+     "w": 1.6,
+     "g": [
+      [
+       "fabric",
+       "falsific",
+       "invent",
+       "insert",
+       "suplant",
+       "objetos falso",
+       "falso",
+       "falsa",
+       "crea$",
+       "crear",
+       "creac",
+       "anad",
+       "autenticidad",
+       "impostor"
+      ]
+     ]
+    }
    ]
   },
   {
@@ -1471,13 +1769,192 @@ const BANK = {
    "num": "UF2.1",
    "q": "Explica por qué la contraseña es el primer mecanismo de control de acceso y qué características debe tener una contraseña robusta. Diferencia el ataque por diccionario del de fuerza bruta.",
    "model": "La seguridad del sistema utiliza las contraseñas como primer mecanismo de control de acceso a procesos, archivos, datos o recursos: es la puerta de entrada del usuario al sistema. Una vez dentro, el intruso puede escalar privilegios y poner en riesgo todo el sistema.\nContraseña robusta: mezcla de letras mayúsculas y minúsculas, números (en la parte central) y caracteres especiales (&, <, #); al menos 8 caracteres, preferible 12; sin relación con el usuario; que no aparezca en ningún diccionario. Además, las políticas piden caducidad, límite de intentos e histórico que impida repetirla, y mantenerla en secreto.\nDiccionario: probar una lista de palabras de un diccionario, a menudo complementada con contraseñas filtradas. No suele funcionar con contraseñas que mezclan mayúsculas, minúsculas, números y símbolos. Herramienta: John the Ripper.\nFuerza bruta: probar todas las combinaciones posibles de letras, números y caracteres especiales hasta dar con la buena. Es muy costoso en tiempo de cómputo; cuanto mayor sea el juego de caracteres, más difícil (solo dígitos es más fácil).",
-   "checklist": [
-    "Primer mecanismo de control de acceso / puerta de entrada",
-    "Riesgo de escalada de privilegios",
-    "Robusta: mezcla, longitud ≥8 (mejor 12), no personal, no de diccionario",
-    "Políticas: caducidad, intentos, histórico",
-    "Diccionario = lista de palabras",
-    "Fuerza bruta = todas las combinaciones, costoso"
+   "rubric": [
+    {
+     "s": "Primer mecanismo de control de acceso",
+     "t": "La contraseña es el primer mecanismo de control de acceso a procesos, archivos, datos o recursos: la puerta de entrada del usuario al sistema.",
+     "w": 1.5,
+     "g": [
+      [
+       "primer",
+       "primer mecanism",
+       "primera barrera",
+       "primera linea",
+       "puerta entrada",
+       "puerta$",
+       "puerta sistema",
+       "control acceso",
+       "acceso recursos",
+       "entrada sistema",
+       "primer filtro",
+       "primera defensa",
+       "acceder sistema",
+       "unica barrera"
+      ]
+     ]
+    },
+    {
+     "s": "Escalada de privilegios",
+     "t": "Si el intruso entra, puede escalar privilegios y poner en riesgo todo el sistema.",
+     "w": 1.2,
+     "g": [
+      [
+       "escal",
+       "privilegi",
+       "control total",
+       "tomar control",
+       "comprometer sistema",
+       "compromet",
+       "todo sistema",
+       "riesgo",
+       "poner riesgo",
+       "administrador"
+      ]
+     ]
+    },
+    {
+     "s": "Robusta: mezcla de caracteres",
+     "t": "Contraseña robusta: mezcla de mayúsculas y minúsculas, números y caracteres especiales (&, <, #).",
+     "w": 1.6,
+     "g": [
+      [
+       "mayuscul",
+       "minuscul"
+      ],
+      [
+       "numero",
+       "digit",
+       "cifras$"
+      ],
+      [
+       "simbol",
+       "especial",
+       "caracteres especial",
+       "signo"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Robusta: longitud",
+     "t": "Longitud: al menos 8 caracteres, preferible 12.",
+     "w": 1.2,
+     "g": [
+      [
+       "longitud",
+       "larg",
+       "8$",
+       "12$",
+       "ocho",
+       "doce",
+       "minimo caracter",
+       "caracteres minimo"
+      ]
+     ]
+    },
+    {
+     "s": "Robusta: no personal / no de diccionario",
+     "t": "No debe tener relación con el usuario (nombre, fechas…) ni aparecer en ningún diccionario; mantenerla en secreto.",
+     "w": 1.2,
+     "g": [
+      [
+       "relacion usuari",
+       "dato personal",
+       "datos personal",
+       "personal",
+       "nombre",
+       "fecha nacimiento",
+       "predecible",
+       "adivin",
+       "obvi",
+       "no diccion",
+       "no aparec diccion",
+       "ningun diccion",
+       "secret",
+       "no compart",
+       "facil recordar"
+      ]
+     ]
+    },
+    {
+     "s": "Políticas",
+     "t": "Políticas de contraseñas: caducidad, límite de intentos e histórico que impida repetirlas.",
+     "w": 1.1,
+     "g": [
+      [
+       "caduc",
+       "limite intento",
+       "intentos$",
+       "intento$",
+       "historic",
+       "repetir",
+       "cambi periodic",
+       "periodic",
+       "bloque",
+       "politic",
+       "expira",
+       "renov",
+       "cambi cada",
+       "cambi tiempo",
+       "cambi vez",
+       "cambia$",
+       "frecuen"
+      ]
+     ]
+    },
+    {
+     "s": "Ataque por diccionario",
+     "t": "Diccionario: probar una lista de palabras de diccionario (a menudo con contraseñas filtradas); no funciona con contraseñas que mezclan mayúsculas, minúsculas, números y símbolos (herramienta: John the Ripper).",
+     "w": 1.8,
+     "g": [
+      [
+       "diccion"
+      ],
+      [
+       "palabr",
+       "lista",
+       "listado",
+       "filtrad",
+       "comun",
+       "john",
+       "ripper",
+       "conocid",
+       "texto"
+      ]
+     ]
+    },
+    {
+     "s": "Ataque de fuerza bruta",
+     "t": "Fuerza bruta: probar todas las combinaciones posibles de letras, números y caracteres especiales hasta dar con la buena; muy costoso en tiempo de cómputo (más aún con mayor juego de caracteres).",
+     "w": 1.8,
+     "g": [
+      [
+       "fuerza brut",
+       "brut"
+      ],
+      [
+       "todas combinacion",
+       "toda combinacion",
+       "combinacion",
+       "posibles",
+       "cada combinacion",
+       "prueb tod",
+       "prob tod",
+       "una una",
+       "todas contrasen"
+      ],
+      [
+       "costos",
+       "tiempo",
+       "lent",
+       "comput",
+       "recursos",
+       "dificil",
+       "tard"
+      ]
+     ],
+     "n": 2
+    }
    ]
   },
   {
@@ -1487,15 +1964,142 @@ const BANK = {
    "num": "UF3.1",
    "q": "Define seguridad activa y cita tres de sus mecanismos. Especifica 4 diferencias entre ataques pasivos y activos.",
    "model": "Seguridad activa: tiene como objetivo proteger y evitar posibles daños en los sistemas informáticos. Tres mecanismos: el diseño y uso adecuado de contraseñas u otros mecanismos de identificación; el uso de software de seguridad, como herramientas de detección y prevención de intrusiones; y la encriptación de los datos.\nDiferencias:\n1. Activo: hay modificación de la información. Pasivo: no hay modificación.\n2. Activo: amenaza para la integridad y la disponibilidad. Pasivo: amenaza para la confidencialidad.\n3. Activo: el sistema se daña. Pasivo: no hay daño al sistema.\n4. Activo: tiene impacto en los servicios; la atención se centra en la detección. Pasivo: recopila información (contraseñas, mensajes, análisis de tráfico); es muy difícil de detectar y la atención se centra en la prevención.",
-   "checklist": [
-    "Seguridad activa = proteger y evitar daños",
-    "Contraseñas",
-    "Software IDS/IPS",
-    "Encriptación",
-    "Modificación sí/no",
-    "Integridad y disponibilidad vs confidencialidad",
-    "Daño sí/no",
-    "Impacto en servicios / recopila información"
+   "rubric": [
+    {
+     "s": "Seguridad activa: definición",
+     "t": "Seguridad activa: tiene como objetivo proteger y evitar posibles daños en los sistemas informáticos.",
+     "w": 1.6,
+     "g": [
+      [
+       "proteg",
+       "evit",
+       "prevenir",
+       "prevenc",
+       "anticip",
+       "minimiz",
+       "reduc riesgo",
+       "impid"
+      ]
+     ]
+    },
+    {
+     "s": "Mecanismo: contraseñas / identificación",
+     "t": "Mecanismo: diseño y uso adecuado de contraseñas u otros mecanismos de identificación.",
+     "w": 1.1,
+     "g": [
+      [
+       "contrasen",
+       "identific",
+       "autentic",
+       "password",
+       "biometr",
+       "clave$"
+      ]
+     ]
+    },
+    {
+     "s": "Mecanismo: software de seguridad",
+     "t": "Mecanismo: software de seguridad, como herramientas de detección y prevención de intrusiones (IDS/IPS), antivirus, cortafuegos.",
+     "w": 1.1,
+     "g": [
+      [
+       "antivirus",
+       "ids$",
+       "ips$",
+       "cortafuego",
+       "firewall",
+       "software segur",
+       "herramienta",
+       "deteccion",
+       "intrus",
+       "antimalware",
+       "antispyware",
+       "actualiz"
+      ]
+     ]
+    },
+    {
+     "s": "Mecanismo: encriptación",
+     "t": "Mecanismo: encriptación (cifrado) de los datos.",
+     "w": 1.1,
+     "g": [
+      [
+       "encript",
+       "cifr",
+       "cripto",
+       "criptograf"
+      ]
+     ]
+    },
+    {
+     "s": "Diferencia: modificación",
+     "t": "Activo: hay modificación de la información. Pasivo: no hay modificación.",
+     "w": 1.3,
+     "g": [
+      [
+       "modific",
+       "alter",
+       "cambi",
+       "manipul"
+      ]
+     ]
+    },
+    {
+     "s": "Diferencia: qué se amenaza",
+     "t": "Activo: amenaza la integridad y la disponibilidad. Pasivo: amenaza la confidencialidad.",
+     "w": 1.3,
+     "g": [
+      [
+       "integridad",
+       "disponibilidad"
+      ],
+      [
+       "confidencialidad",
+       "privacidad",
+       "secreto"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Diferencia: daño al sistema",
+     "t": "Activo: el sistema se daña. Pasivo: no hay daño al sistema.",
+     "w": 1.3,
+     "g": [
+      [
+       "dan",
+       "danar",
+       "dano",
+       "perjudic",
+       "afect sistema",
+       "afect servicio",
+       "destru",
+       "perjuicio"
+      ]
+     ]
+    },
+    {
+     "s": "Diferencia: impacto / detección y prevención",
+     "t": "Activo: impacto en los servicios; la atención se centra en la detección. Pasivo: solo recopila información (contraseñas, mensajes, análisis de tráfico), muy difícil de detectar; la atención se centra en la prevención.",
+     "w": 1.3,
+     "g": [
+      [
+       "impacto",
+       "recopil",
+       "detect",
+       "prevenc",
+       "trafic",
+       "escuch",
+       "espi",
+       "captur",
+       "servicio",
+       "observ",
+       "sin que",
+       "no se nota",
+       "inadvert"
+      ]
+     ]
+    }
    ]
   },
   {
@@ -1505,11 +2109,243 @@ const BANK = {
    "num": "UF3.2",
    "q": "Define un IDS y explica la diferencia entre HIDS y NIDS. Identifica qué implementa un IPS sobre un IDS.",
    "model": "IDS (sistema de detección de intrusos): recoge y analiza información procedente de distintas áreas de un equipo o red para identificar posibles fallos de seguridad.\nHIDS (Host IDS): supervisa dispositivos independientes (hosts); monitoriza archivos sensibles de forma periódica e informa si observa alteraciones. Cuando avisa, a menudo el intruso ya está dentro.\nNIDS (Network IDS): detecta anomalías analizando todos los paquetes y buscando patrones sospechosos; monitoriza el tráfico entrante, saliente o local, e intenta detectar el tráfico del ataque en curso y notificarlo.\nIPS (sistema de prevención de intrusos): analiza las conexiones y los protocolos en tiempo real; emite alarmas y además puede descartar paquetes y desconectar conexiones. IPS = IDS + cortafuegos. Tipos de detección: firmas, análisis de protocolo con estado y anomalías.",
-   "checklist": [
-    "IDS: definición literal",
-    "HIDS: host, archivos sensibles, instantáneas",
-    "NIDS: red, paquetes, patrones, ataque en curso",
-    "IPS = IDS + cortafuegos, actúa (descarta/desconecta)"
+   "rubric": [
+    {
+     "s": "IDS: definición",
+     "t": "IDS (sistema de detección de intrusos): recoge y analiza información de distintas áreas de un equipo o red para identificar posibles fallos de seguridad.",
+     "w": 2,
+     "g": [
+      [
+       "ids$",
+       "intrus",
+       "deteccion",
+       "detector"
+      ],
+      [
+       "analiz",
+       "recog",
+       "recopil",
+       "monitoriz",
+       "supervis",
+       "vigil",
+       "fallos seguridad",
+       "actividad sospechos",
+       "alert",
+       "anomal",
+       "ataque",
+       "avis",
+       "notific",
+       "identific"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "HIDS",
+     "t": "HIDS (host): supervisa dispositivos/equipos independientes; monitoriza archivos sensibles periódicamente (instantáneas) e informa si ve alteraciones; cuando avisa, a menudo el intruso ya está dentro.",
+     "w": 2.2,
+     "g": [
+      [
+       "hids$ host",
+       "hids$ equipo",
+       "hids$ maquin",
+       "hids$ dispositiv",
+       "hids$ ordenador",
+       "hids$ servidor",
+       "hids$ individual",
+       "hids$ local",
+       "host$ indepen",
+       "host concret",
+       "equipo concret",
+       "cada maquin",
+       "cada equipo",
+       "cada host",
+       "dispositivos independ",
+       "equipos independ",
+       "maquina individual",
+       "dentro equipo",
+       "instal equipo",
+       "instal maquin",
+       "equipo individual",
+       "un solo equipo",
+       "un solo host",
+       "un host",
+       "en host",
+       "en equipo"
+      ],
+      [
+       "archiv sensibl",
+       "ficher sensibl",
+       "archiv important",
+       "ficher important",
+       "archiv critic",
+       "ficher critic",
+       "instantane",
+       "hids$ archiv",
+       "hids$ ficher",
+       "hids$ cambio",
+       "hids$ modific",
+       "hids$ alteraci",
+       "hids$ integridad",
+       "host archiv",
+       "host ficher",
+       "periodic",
+       "alteraci archiv",
+       "cambios archiv",
+       "cambios ficher",
+       "modific archiv",
+       "modific ficher",
+       "logs$ host",
+       "archivos sistema",
+       "ficheros sistema"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "NIDS",
+     "t": "NIDS (red): analiza todos los paquetes buscando patrones sospechosos/anomalías; monitoriza el tráfico entrante, saliente o local e intenta detectar el ataque en curso y notificarlo.",
+     "w": 2.2,
+     "g": [
+      [
+       "nids$ red",
+       "nids$ paquet",
+       "nids$ trafic",
+       "red$ paquet",
+       "redes$ paquet",
+       "analiz red",
+       "vigil red",
+       "monitoriz red",
+       "supervis red",
+       "trafic red",
+       "segmento red",
+       "toda red",
+       "analiz trafic",
+       "monitoriz trafic",
+       "vigil trafic",
+       "supervis trafic",
+       "nids$ segmento",
+       "sniffer",
+       "promiscu",
+       "trafic entrante",
+       "trafic saliente",
+       "red escuch",
+       "escuch trafic",
+       "escuch red",
+       "todo trafic",
+       "revis trafic",
+       "mir trafic",
+       "inspeccion trafic",
+       "inspeccion paquet",
+       "toda la red"
+      ],
+      [
+       "paquet patron",
+       "paquet sospechos",
+       "patron sospechos",
+       "patron ataque",
+       "patrones$ trafic",
+       "trafic sospechos",
+       "anomal trafic",
+       "anomal red",
+       "trafic anomal",
+       "ataque curso",
+       "en curso",
+       "todos paquet",
+       "analiz paquet",
+       "analiz todos",
+       "busc patron",
+       "buscand patron",
+       "busc firmas",
+       "busc comportamiento",
+       "comportamientos raro",
+       "comportamiento sospech",
+       "comportamiento raro",
+       "firmas$",
+       "entrante saliente",
+       "trafic local",
+       "detect anomal",
+       "detect patron",
+       "paquet anomal",
+       "paquet maliciosos",
+       "trafic maliciosos",
+       "firmas ataque"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "IPS = IDS + cortafuegos",
+     "t": "IPS (prevención): analiza conexiones y protocolos en tiempo real, emite alarmas y además actúa: descarta paquetes y desconecta conexiones. IPS = IDS + cortafuegos.",
+     "w": 2.4,
+     "g": [
+      [
+       "ids$ cortafuego",
+       "ips$ cortafuego",
+       "ips$ firewall",
+       "ids$ firewall",
+       "cortafuego ids",
+       "firewall ids",
+       "cortafuego ips",
+       "firewall ips",
+       "ids$ prevenc",
+       "prevenc intrus",
+       "ids$ ademas",
+       "ips$ ids$",
+       "ids$ ips$",
+       "evolucion ids",
+       "ids$ mejorad",
+       "ids$ activo",
+       "ids$ actua",
+       "ids$ pued actuar",
+       "cortafuego",
+       "firewall"
+      ],
+      [
+       "descart",
+       "bloque",
+       "desconect",
+       "corta$ ataque",
+       "cortan$ ataque",
+       "corta$ conexion",
+       "cort conexion",
+       "cortan conexion",
+       "corta conexion",
+       "detien",
+       "impid",
+       "tiempo real",
+       "paran ataque",
+       "parar ataque",
+       "actua$",
+       "actuar",
+       "actuan$",
+       "toma medidas",
+       "tomar medidas",
+       "rechaz",
+       "elimin trafic",
+       "elimin paquet",
+       "frena",
+       "frenar"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Extra: tipos de detección",
+     "t": "(Extra) Tipos de detección: firmas, análisis de protocolo con estado y anomalías.",
+     "w": 1,
+     "g": [
+      [
+       "firma",
+       "anomal",
+       "protocol",
+       "heuristic",
+       "comportamiento",
+       "estado$"
+      ]
+     ],
+     "o": 1
+    }
    ]
   },
   {
@@ -1519,12 +2355,132 @@ const BANK = {
    "num": "UF4.1",
    "q": "Explica por qué el canal de una red inalámbrica debe considerarse inseguro y qué ataques activos son posibles.",
    "model": "Para acceder a una red cableada hace falta una conexión física al cableado; en una inalámbrica no. El canal de las redes inalámbricas debe considerarse inseguro al ser compartido: los datos circulan libremente por el aire y cualquiera puede escucharlos. Además se pueden inyectar nuevos paquetes o modificar los ya existentes, que son ataques activos.\nPara mejorar la seguridad: mecanismos de autenticación red-cliente y cifrado de la información transmitida. Opciones: filtrado MAC, VPN, 802.1X y RADIUS, WPA/WPA2, portal cautivo. WEP se considera no seguro.",
-   "checklist": [
-    "Canal compartido",
-    "Datos por el aire → cualquiera puede escucharlos (pasivo)",
-    "Inyectar nuevos paquetes (activo)",
-    "Modificar paquetes existentes (activo)",
-    "Medidas: autenticación y cifrado"
+   "rubric": [
+    {
+     "s": "Canal compartido",
+     "t": "En una red cableada hace falta conexión física al cable; en una inalámbrica no. El canal es compartido (medio abierto), por eso es inseguro.",
+     "w": 2,
+     "g": [
+      [
+       "compart",
+       "conexion fisica",
+       "sin cable",
+       "no cable",
+       "medio comun",
+       "medio abiert",
+       "abiert",
+       "acceso fisico",
+       "sin acceso fisico",
+       "broadcast",
+       "difund"
+      ]
+     ]
+    },
+    {
+     "s": "Datos por el aire: se pueden escuchar",
+     "t": "Los datos circulan libremente por el aire y cualquiera puede escucharlos (ataque pasivo).",
+     "w": 2.4,
+     "g": [
+      [
+       "aire$",
+       "ondas",
+       "radio$",
+       "radiofrecuencia",
+       "senal",
+       "libremente",
+       "inalambric",
+       "difund",
+       "wifi",
+       "wi fi"
+      ],
+      [
+       "escuch",
+       "intercept",
+       "captur",
+       "leer",
+       "leen$",
+       "espi",
+       "sniff",
+       "acced",
+       "cualquier",
+       "rastre",
+       "monitor",
+       "ver datos",
+       "ver informacion"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Activo: inyectar paquetes",
+     "t": "Ataque activo: se pueden inyectar nuevos paquetes en la red.",
+     "w": 2,
+     "g": [
+      [
+       "inyect",
+       "inyecc",
+       "insert",
+       "introduc",
+       "nuevos paquet",
+       "nuevo paquet",
+       "anad paquet",
+       "anadir paquet",
+       "meter paquet",
+       "met paquet",
+       "paquet falso",
+       "paquet fals",
+       "paquet maliciosos",
+       "suplant",
+       "falsific",
+       "enviar paquet",
+       "generar trafic",
+       "spoof"
+      ]
+     ]
+    },
+    {
+     "s": "Activo: modificar paquetes",
+     "t": "Ataque activo: se pueden modificar los paquetes que ya circulan.",
+     "w": 2,
+     "g": [
+      [
+       "modific",
+       "alter",
+       "cambi",
+       "manipul",
+       "man in the middle",
+       "mitm$",
+       "hombre medio",
+       "tamper"
+      ]
+     ]
+    },
+    {
+     "s": "Medidas: autenticación y cifrado",
+     "t": "Para mejorar: autenticación red-cliente y cifrado de la información (filtrado MAC, VPN, 802.1X/RADIUS, WPA/WPA2, portal cautivo; WEP no es seguro).",
+     "w": 1.6,
+     "g": [
+      [
+       "autentic",
+       "filtrad mac",
+       "802",
+       "radius",
+       "portal cautiv",
+       "contrasen",
+       "wpa",
+       "identific",
+       "control acceso"
+      ],
+      [
+       "cifr",
+       "encript",
+       "wpa",
+       "vpn$",
+       "cripto"
+      ]
+     ],
+     "n": 2
+    }
    ]
   },
   {
@@ -1534,12 +2490,168 @@ const BANK = {
    "num": "UF5.1",
    "q": "Define una VPN, los mecanismos que utiliza y cuál es su objetivo. Identifica ventajas y desventajas.",
    "model": "Una VPN (red privada virtual) es una tecnología que permite establecer una conexión similar a la de una red LAN sobre una red pública como Internet. Utiliza mecanismos de encapsulación o tunelización y encriptación. Su objetivo es transportar datos privados sobre una infraestructura de red pública.\nVentajas frente a abrir puertos o alquilar líneas dedicadas: coste (no hay que alquilar líneas específicas), movilidad de los clientes y escalabilidad (es sencillo crear nuevos túneles para nuevas oficinas o usuarios).\nDesventajas (usa la red pública): calidad del servicio (rendimiento y fiabilidad dependen del ISP), sobrecarga por la encapsulación y el cifrado, y escalabilidad más costosa (un túnel por cada punto que se agrega).\nModos: acceso remoto (cliente-servidor) e interconexión de redes o site-to-site (servidor-servidor, transparente para los clientes).",
-   "checklist": [
-    "Definición: LAN sobre red pública",
-    "Mecanismos: encapsulación/tunelización y encriptación",
-    "Objetivo: datos privados sobre red pública",
-    "Ventajas: coste, movilidad, escalabilidad",
-    "Desventajas: QoS depende del ISP, sobrecarga, escalabilidad costosa"
+   "rubric": [
+    {
+     "s": "Definición de VPN",
+     "t": "VPN (red privada virtual): tecnología que permite una conexión similar a una LAN sobre una red pública como Internet.",
+     "w": 2,
+     "g": [
+      [
+       "privad",
+       "virtual",
+       "lan$",
+       "red local",
+       "conexion segur",
+       "tunel segur",
+       "red propia"
+      ],
+      [
+       "public",
+       "internet",
+       "insegur",
+       "externa",
+       "ajena"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Mecanismos: tunelización y cifrado",
+     "t": "Mecanismos: encapsulación / tunelización y encriptación.",
+     "w": 2.4,
+     "g": [
+      [
+       "encapsul",
+       "tunel",
+       "tuneliz",
+       "tunnel",
+       "encapsulamiento",
+       "empaquet"
+      ],
+      [
+       "encript",
+       "cifr",
+       "cripto",
+       "ipsec",
+       "wireguard",
+       "ssl",
+       "tls$"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Objetivo",
+     "t": "Objetivo: transportar datos privados sobre una infraestructura de red pública.",
+     "w": 1.6,
+     "g": [
+      [
+       "transport dato",
+       "datos privad",
+       "informacion privad",
+       "comunicac privad",
+       "comunicac segur",
+       "conexion segur",
+       "conect segur",
+       "viaj",
+       "datos segur",
+       "proteg datos",
+       "seguridad datos",
+       "transmit",
+       "trasmit",
+       "acceso remot",
+       "acced remot",
+       "acced red",
+       "unir sedes",
+       "conectar sedes",
+       "conectar oficinas",
+       "intercambi",
+       "conectar redes",
+       "comunicar redes",
+       "privacidad",
+       "confidencialidad"
+      ]
+     ]
+    },
+    {
+     "s": "Ventajas",
+     "t": "Ventajas: coste (sin líneas dedicadas), movilidad de los clientes y escalabilidad (fácil crear nuevos túneles).",
+     "w": 2,
+     "g": [
+      [
+       "coste",
+       "costes",
+       "precio",
+       "economic",
+       "barat",
+       "ahorr",
+       "linea dedicada",
+       "lineas dedicada",
+       "alquil"
+      ],
+      [
+       "movilidad",
+       "remot",
+       "cualquier lugar",
+       "teletrabaj",
+       "desde casa",
+       "moviles",
+       "fuera oficina"
+      ],
+      [
+       "escalab",
+       "nuevos tunel",
+       "nuevas oficinas",
+       "crecer",
+       "ampli",
+       "flexib",
+       "nuevos usuarios",
+       "nuevas sedes"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Desventajas",
+     "t": "Desventajas: calidad de servicio que depende del ISP (rendimiento y fiabilidad), sobrecarga por encapsulación y cifrado, y escalabilidad más costosa (un túnel por cada punto).",
+     "w": 2,
+     "g": [
+      [
+       "calidad",
+       "qos$",
+       "isp$",
+       "proveedor",
+       "rendimient",
+       "fiabilid",
+       "velocid",
+       "lent",
+       "latenc",
+       "depende",
+       "ancho banda"
+      ],
+      [
+       "sobrecarga",
+       "overhead",
+       "cabecera",
+       "consum",
+       "recursos",
+       "carga$",
+       "retard"
+      ],
+      [
+       "costos",
+       "tunel cada",
+       "tunel por cada",
+       "un tunel",
+       "mas coste",
+       "cada punto",
+       "cada sede",
+       "complej",
+       "dificil escal"
+      ]
+     ],
+     "n": 2
+    }
    ]
   },
   {
@@ -1549,14 +2661,159 @@ const BANK = {
    "num": "UF6.1",
    "q": "Explica el objetivo de un servidor proxy y qué tipos existen.",
    "model": "Objetivo: centralizar el tráfico entre Internet y una red local, de forma que los ordenadores de la red local no necesiten conexión directa a Internet; también controlar los accesos no permitidos desde Internet hacia la red local y viceversa. Suele tener al menos dos interfaces de red (LAN e Internet).\nTipos según quién implementa la política: proxy local (en la misma máquina que el cliente) y proxy de red o externo (equipo externo; caché, bloqueo, control de tráfico, compartir IP).\nOtros tipos: proxy NAT (enmascara IPs, compartir una IP para salir a Internet), proxy web o caché (barrera y caché de páginas), proxy inverso (entre Internet y los servidores web; permite a usuarios externos acceder a servidores internos) y proxy transparente (combinación de proxy con NAT; el cliente no configura nada).\nFunciones: filtro de contenidos, caché, cortafuegos, autenticación de usuarios, registro de logs.",
-   "checklist": [
-    "Centralizar el tráfico LAN–Internet",
-    "Controlar accesos en ambos sentidos",
-    "Local vs externo",
-    "NAT",
-    "Web/caché",
-    "Inverso",
-    "Transparente"
+   "rubric": [
+    {
+     "s": "Objetivo del proxy",
+     "t": "Objetivo: centralizar el tráfico entre Internet y la red local, de modo que los equipos de la LAN no necesiten conexión directa a Internet; suele tener al menos dos interfaces de red.",
+     "w": 2,
+     "g": [
+      [
+       "centraliz",
+       "intermediari",
+       "intermed",
+       "entre internet",
+       "punto unico",
+       "pasarela",
+       "puente",
+       "sin conexion directa",
+       "no necesit conexion",
+       "conexion directa",
+       "compart conexion",
+       "compart internet",
+       "compart acceso",
+       "salir internet",
+       "dos interfac",
+       "dos tarjeta",
+       "unico punto"
+      ]
+     ]
+    },
+    {
+     "s": "Controlar accesos en ambos sentidos",
+     "t": "También controla los accesos no permitidos desde Internet hacia la red local y viceversa.",
+     "w": 1.4,
+     "g": [
+      [
+       "control acces",
+       "control trafic",
+       "controlar trafic",
+       "filtr",
+       "bloque",
+       "restring",
+       "denegar",
+       "no permitid",
+       "no autoriz",
+       "permitid",
+       "segur",
+       "vigil",
+       "monitoriz",
+       "politic",
+       "entra sale",
+       "entra salen",
+       "entra sal",
+       "lo que entra",
+       "control entra",
+       "ambos sentidos",
+       "dos sentidos",
+       "entrante",
+       "saliente"
+      ]
+     ]
+    },
+    {
+     "s": "Tipos: local y externo",
+     "t": "Según quién aplica la política: proxy local (en la misma máquina que el cliente) y proxy de red o externo (equipo externo: caché, bloqueo, control de tráfico, compartir IP).",
+     "w": 1.6,
+     "g": [
+      [
+       "proxy local",
+       "propio equipo",
+       "propia maquin",
+       "local misma",
+       "local mismo",
+       "misma maquin",
+       "mismo equipo",
+       "mismo ordenador",
+       "tipo local",
+       "local cliente"
+      ],
+      [
+       "extern",
+       "proxy red",
+       "proxy de red",
+       "otro equipo",
+       "servidor dedicad",
+       "equipo independ"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Tipo: proxy NAT",
+     "t": "Proxy NAT: enmascara las IP; permite compartir una sola IP para salir a Internet.",
+     "w": 1.4,
+     "g": [
+      [
+       "nat$",
+       "enmascar",
+       "compart ip",
+       "compart direccion",
+       "una ip",
+       "una sola ip",
+       "ocult ip",
+       "traduccion direccion",
+       "traduccion"
+      ]
+     ]
+    },
+    {
+     "s": "Tipo: proxy web / caché",
+     "t": "Proxy web o caché: actúa de barrera y guarda en caché las páginas.",
+     "w": 1.4,
+     "g": [
+      [
+       "cach",
+       "proxy web",
+       "paginas",
+       "almacen pagin",
+       "guard pagin",
+       "acelera"
+      ]
+     ]
+    },
+    {
+     "s": "Tipo: proxy inverso",
+     "t": "Proxy inverso: entre Internet y los servidores web; permite a usuarios externos acceder a servidores internos.",
+     "w": 1.4,
+     "g": [
+      [
+       "invers",
+       "revers",
+       "usuarios extern",
+       "acced servidor",
+       "servidor internos$",
+       "servidor interno$",
+       "servidores web",
+       "balanc"
+      ]
+     ]
+    },
+    {
+     "s": "Tipo: proxy transparente",
+     "t": "Proxy transparente: combinación de proxy con NAT; el cliente no configura nada.",
+     "w": 1.4,
+     "g": [
+      [
+       "transparent",
+       "sin configur",
+       "no configur",
+       "ninguna configur",
+       "puerta enlace",
+       "gateway",
+       "desconoc"
+      ]
+     ]
+    }
    ]
   },
   {
@@ -1566,13 +2823,176 @@ const BANK = {
    "num": "UF6.2",
    "q": "Define el proxy transparente: qué combina, qué ventaja tiene para el cliente y quién lo suele utilizar. Define el proxy inverso: entre qué elementos se sitúa y cómo oculta varios servidores tras un mismo nombre y dirección IP.",
    "model": "Proxy transparente: es una combinación de un proxy con NAT, para que las conexiones se enruten dentro del proxy y el cliente no tenga que hacer ninguna configuración. El objetivo es que el usuario desconozca que se está utilizando un proxy. Las máquinas de la red interna utilizan como puerta de enlace la máquina que actúa como proxy. Lo suelen utilizar organizaciones con redes locales que quieren filtrar o controlar el tráfico sin configurar cada cliente.\nProxy inverso: se sitúa entre Internet y los servidores web internos. En lugar de dar acceso a Internet a los usuarios internos, permite a los usuarios de Internet acceder a determinados servidores internos. Hace que distintos servidores y servicios se muestren como una sola unidad, ocultando varios servidores detrás del mismo nombre y la misma dirección IP. Sus dos funciones principales son la seguridad (solo reenvía las solicitudes que se quieren atender, p. ej. solo puertos 80 y 443) y el equilibrado de carga (reparte el tráfico entre varios servidores).",
-   "checklist": [
-    "Transparente = proxy + NAT",
-    "Cliente no configura nada / no lo sabe",
-    "Clientes usan el proxy como puerta de enlace",
-    "Inverso: entre Internet y servidores internos",
-    "Varios servidores tras mismo nombre e IP",
-    "Seguridad y equilibrado de carga"
+   "rubric": [
+    {
+     "s": "Transparente = proxy + NAT",
+     "t": "Proxy transparente: combinación de un proxy con NAT, para que las conexiones se enruten dentro del proxy.",
+     "w": 1.8,
+     "g": [
+      [
+       "nat$",
+       "traduccion direccion",
+       "traduccion",
+       "enmascar"
+      ]
+     ]
+    },
+    {
+     "s": "Ventaja para el cliente: no configura nada",
+     "t": "El cliente no tiene que hacer ninguna configuración; el usuario desconoce que usa un proxy.",
+     "w": 2,
+     "g": [
+      [
+       "no configur",
+       "sin configur",
+       "ninguna configur",
+       "nada configur",
+       "configur nada",
+       "ni configur",
+       "ni entera",
+       "ni sabe",
+       "ni sab",
+       "no hac nada",
+       "no toc nada",
+       "desconoc",
+       "no sab",
+       "no sep",
+       "no se entera",
+       "no entera",
+       "invisible",
+       "no nota",
+       "no percib",
+       "sin que",
+       "automatic",
+       "sin necesidad configur",
+       "no hace falta configur",
+       "ni siquiera",
+       "no tien configur"
+      ]
+     ]
+    },
+    {
+     "s": "Puerta de enlace",
+     "t": "Las máquinas de la red interna usan como puerta de enlace la máquina que actúa de proxy.",
+     "w": 1.2,
+     "g": [
+      [
+       "puerta enlace",
+       "gateway",
+       "enrut",
+       "router$",
+       "pasarela"
+      ]
+     ]
+    },
+    {
+     "s": "Quién lo usa",
+     "t": "Lo suelen utilizar organizaciones con redes locales que quieren filtrar o controlar el tráfico sin configurar cada cliente.",
+     "w": 1.4,
+     "g": [
+      [
+       "organizac",
+       "empres",
+       "red local",
+       "redes local",
+       "lan$",
+       "corporativ",
+       "administrador",
+       "colegio",
+       "universidad",
+       "centros",
+       "institucion",
+       "filtrar trafic",
+       "control trafic",
+       "controlar trafic",
+       "filtr"
+      ]
+     ]
+    },
+    {
+     "s": "Inverso: entre Internet y servidores internos",
+     "t": "Proxy inverso: se sitúa entre Internet y los servidores web internos; en vez de dar Internet a los internos, permite a los usuarios de Internet acceder a determinados servidores internos.",
+     "w": 2,
+     "g": [
+      [
+       "internet",
+       "extern",
+       "public",
+       "fuera",
+       "exterior"
+      ],
+      [
+       "servidor",
+       "internos$",
+       "interno$",
+       "internas$",
+       "interna$"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Oculta varios servidores tras un mismo nombre e IP",
+     "t": "Hace que distintos servidores y servicios se muestren como una sola unidad: varios servidores detrás del mismo nombre y la misma dirección IP.",
+     "w": 1.6,
+     "g": [
+      [
+       "vari",
+       "mult",
+       "much",
+       "distint",
+       "mism",
+       "diferent",
+       "todos"
+      ],
+      [
+       "nombre",
+       "ip$",
+       "direccion",
+       "una sola",
+       "un solo",
+       "unidad",
+       "ocult",
+       "unica",
+       "unico",
+       "dominio"
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "Función: seguridad",
+     "t": "Función: seguridad; solo reenvía las solicitudes que se quieren atender (p. ej. solo puertos 80 y 443).",
+     "w": 1,
+     "g": [
+      [
+       "segur",
+       "80$",
+       "443$",
+       "puertos",
+       "reenv",
+       "filtr",
+       "protec",
+       "firewall",
+       "cortafuego"
+      ]
+     ]
+    },
+    {
+     "s": "Función: equilibrado de carga",
+     "t": "Función: equilibrado de carga; reparte el tráfico entre varios servidores.",
+     "w": 1.2,
+     "g": [
+      [
+       "equilibr",
+       "balanc",
+       "repart",
+       "distribu carga",
+       "load",
+       "carga$"
+      ]
+     ]
+    }
    ]
   }
  ],
@@ -1879,6 +3299,123 @@ const KEY='sadEstudio.v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LET='abcdefgh';
+// ---- CORRECTOR AUTOMÁTICO DE DESARROLLO (sin red, sin claves) ----
+const ESS_STOP=new Set('a al algo ante con contra de del desde e el ella ello en entre es esta estan este esto ha han hay la las le les lo los me mi muy o os otra otro para pero por que se ser si sobre son su sus te tu un una uno unos unas y ya como cual cuales cuando donde mas u'.split(' '));
+function essNorm(s,keepDollar){
+  let t=String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  t=t.replace(keepDollar?/[^a-z0-9$]+/g:/[^a-z0-9]+/g,' ').trim();
+  return t?t.split(' '):[];
+}
+function essLev(a,b){
+  const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;
+  let prev=[];for(let j=0;j<=n;j++)prev[j]=j;
+  for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}
+  return prev[n];
+}
+function essTok(w,tk){
+  if(tk.x)return w===tk.t;
+  const t=tk.t;
+  if(t.length<=2)return w===t;
+  if(w.startsWith(t))return true;
+  if(t.length>=6&&w.length>=5){
+    if(essLev(w.slice(0,t.length),t)<=1)return true;
+    if(essLev(w.slice(0,t.length+1),t)<=1)return true;
+    if(essLev(w.slice(0,t.length-1),t)<=1)return true;
+  }
+  return false;
+}
+const ESS_GAP=3;
+function essCompile(p){
+  return essNorm(p,true).map(x=>({t:x.replace(/\$/g,''),x:x.indexOf('$')>=0})).filter(k=>k.t&&(k.x||!ESS_STOP.has(k.t)));
+}
+function essPhrase(words,toks){
+  if(!toks.length)return false;
+  function from(k,pos){ // busca toks[k] en words[pos..pos+gap]
+    const lim=k===0?words.length-1:Math.min(words.length-1,pos+1+ESS_GAP);
+    for(let j=(k===0?0:pos+1);j<=lim;j++){
+      if(essTok(words[j],toks[k])){if(k===toks.length-1||from(k+1,j))return true;}
+    }
+    return false;
+  }
+  return from(0,-1);
+}
+function essPoint(r,words){
+  if(!r._c)r._c=r.g.map(g=>g.map(essCompile).filter(c=>c.length));
+  let hits=0;
+  for(const g of r._c){if(g.some(c=>essPhrase(words,c)))hits++;}
+  const need=r.n||r._c.length||1;
+  return Math.min(1,hits/need);
+}
+function essGradeFr(e,fr){
+  let tot=0,got=0;
+  e.rubric.forEach((r,i)=>{if(!r.o)tot+=r.w;got+=r.w*(fr[i]||0);});
+  return Math.min(10,Math.round(100*got/tot)/10);
+}
+function essWords(text){return String(text==null?'':text).split(/\s+/).filter(w=>/[0-9A-Za-zÀ-ÿ]/.test(w)).length;}
+// devuelve {fr:[0..1 por punto], grade:0..10, nw}
+function evalEssay(e,text){
+  const nw=essWords(text);
+  if(nw===0)return {fr:e.rubric.map(()=>0),grade:0,nw:0};
+  const words=essNorm(text).filter(w=>!ESS_STOP.has(w));
+  const fr=e.rubric.map(r=>{try{return essPoint(r,words);}catch(x){return 0;}});
+  let grade=essGradeFr(e,fr);
+  if(nw<4)grade=Math.min(grade,1);
+  return {fr,grade,nw};
+}
+// nota → escala del repaso: 0 Mal, 1 Difícil, 2 Bien, 3 Fácil
+function essayG(grade){return grade>=9?3:grade>=8?2:grade>=5?1:0;}
+
+function essStart(e,text,noSched){
+  const ev=evalEssay(e,text);
+  const att={id:e.id,text:text||'',fr:ev.fr,grade:ev.grade,nw:ev.nw,prev:null,ok:false,res:null,ovr:false};
+  P.essays[e.id]=P.essays[e.id]||{};
+  if(att.text.trim())P.essays[e.id].txt=att.text;
+  if(noSched){save();return att;}
+  essCommit(e,att);
+  return att;
+}
+function essCommit(e,att){
+  att.prev=P.srs[e.id]?JSON.stringify(P.srs[e.id]):null;
+  att.ok=att.grade>=8;
+  record(e.id,att.ok);
+  att.res=schedule(e.id,essayG(att.grade));
+  P.essays[e.id]=P.essays[e.id]||{};
+  P.essays[e.id].mark=GNAME[att.res.g]+' ('+att.grade.toFixed(1)+'/10)';
+  save();
+}
+// «Revisar nota»: deshace la planificación anterior y vuelve a aplicarla con la nota revisada
+function essRevise(e,att,checks){
+  const had=!!att.res;
+  if(had){
+    if(att.prev==null)delete P.srs[e.id];else P.srs[e.id]=JSON.parse(att.prev);
+    const s=stat(e.id);if(att.ok)s.ok=Math.max(0,s.ok-1);else s.bad=Math.max(0,s.bad-1);
+  }
+  att.fr=e.rubric.map((r,i)=>checks[i]?1:0);
+  att.grade=essGradeFr(e,att.fr);att.ovr=true;
+  if(had)essCommit(e,att);
+}
+function essGradeLine(att){return 'Nota <b>'+att.grade.toFixed(1)+' / 10</b>'+(att.ovr?' (revisada)':'');}
+function essFeedbackHtml(e,att){
+  let h='<h3>Puntos clave</h3><div class="pts">'+e.rubric.map((r,i)=>{
+    const f=att.fr[i];const c=f>=1?'ok':f>0?'mid':(r.o?'ex':'no');
+    const ic=f>=1?'✅':f>0?'🟡':(r.o?'➖':'❌');
+    let body;
+    if(f>=1)body='<b>'+esc(r.s)+'</b>';
+    else if(r.o)body='<b>'+esc(r.s)+'</b> <span class="mut">(extra: suma si lo pones, no resta)</span><div>'+esc(r.t)+'</div>';
+    else body='<b>'+esc(r.s)+'</b> <span class="mut">'+(f>0?'(a medias)':'(falta)')+'</span><div>'+esc(r.t)+'</div>';
+    return '<div class="pt '+c+'">'+ic+' '+body+'</div>';}).join('')+'</div>';
+  h+='<h3>Respuesta modelo</h3><div class="expl">'+esc(e.model)+'</div>';
+  h+='<p class="mut">ℹ️ La nota comprueba que aparezcan los conceptos clave, no la calidad de la redacción.</p>';
+  h+='<details class="rev"'+(att.ovr?' open':'')+'><summary>Revisar nota</summary><p class="mut">Si la app no ha reconocido algo que sí dijiste con otras palabras, márcalo y recalcula.</p><div class="chk">'
+    +e.rubric.map((r,i)=>'<label class="chip"><input type="checkbox" data-ec="'+i+'" '+(att.fr[i]>=1?'checked ':'')+'> '+esc(r.s)+'</label>').join('')
+    +'</div><div class="row" style="margin-top:8px"><button type="button" data-erev="'+e.id+'">Recalcular nota</button></div></details>';
+  return h;
+}
+function essBind(root,e,att,after){
+  const b=root.querySelector('[data-erev="'+e.id+'"]');
+  if(b)b.onclick=()=>{const checks={};root.querySelectorAll('[data-ec]').forEach(c=>{checks[+c.dataset.ec]=c.checked;});essRevise(e,att,checks);after();};
+}
+
 const MCQ=BANK.mcq, ESS=BANK.essay, CARDS=BANK.cards;
 const ALL=[...MCQ,...CARDS];
 const byId=Object.fromEntries([...ALL,...ESS].map(x=>[x.id,x]));
@@ -1974,7 +3511,6 @@ function autoGrade(correct,elapsed,expected){
   if(elapsed<=2*expected)return 2;
   return 1;
 }
-function essayGrade(pct){return pct<50?0:pct<75?1:pct<90?2:3;}
 
 function capDue(now,due){
   if(now>=CAP_DAY)return Math.min(due,now+dayMs);   // después del 18 dic: como mucho 1 día
@@ -2151,24 +3687,24 @@ function repaso(){
     const pool=POOLS[Rpool]();const due=dueItems(pool);const soon=dueItems(pool,SOON);const nw=pool.filter(x=>!P.srs[x.id]||!P.srs[x.id].reps).length;
     let h='<div class="card"><h2>Repaso espaciado</h2><p class="mut">Elige qué quieres repasar:</p><div class="row">'+btns+'</div>'
     +'<p style="margin-top:12px">'+POOLNAMES[Rpool]+': pendientes ahora <b>'+due.length+'</b>'+(soon.length>due.length?' <span class="mut">(+'+(soon.length-due.length)+' en los próximos 10 min)</span>':'')+' <span class="mut">· '+nw+' sin ver todavía</span></p>'
-    +'<p class="mut">La app calcula sola si ha sido Fácil, Bien, Difícil o Mal según si aciertas y lo que tardas (comparado con lo que se tarda en leer la pregunta). En tarjetas solo marcas «Acerté» o «Fallé»; en desarrollo marcas los puntos clave que incluiste. Los intervalos se limitan para que todo vuelva antes del 19 de diciembre.</p>';
+    +'<p class="mut">La app calcula sola si ha sido Fácil, Bien, Difícil o Mal según si aciertas y lo que tardas (comparado con lo que se tarda en leer la pregunta). En tarjetas solo marcas «Acerté» o «Fallé»; en desarrollo escribes tu respuesta y la app la corrige sola (nota sobre 10 según los puntos clave). Los intervalos se limitan para que todo vuelva antes del 19 de diciembre.</p>';
     if(due.length)h+='<button type="button" class="pri" id="rstart">Empezar '+POOLNAMES[Rpool]+' ('+due.length+')</button>';
     else if(soon.length){const nx=nextDueIn(pool);h+='<p>Nada pendiente ahora. Lo siguiente vuelve '+fmtIn(nx)+'.</p><button type="button" id="rcheck">Comprobar</button>';}
     else h+='<p>¡Nada pendiente hoy en '+POOLNAMES[Rpool]+'! 🎉</p>';
     app().innerHTML=h+'</div>';
     app().querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>{Rpool=b.dataset.pool;repaso();});
-    const b=$('#rstart');if(b)b.onclick=()=>{R={pool:pool,list:shuffle(due),i:0,rev:false,order:null,picked:null,shownAt:null,res:null,checks:null};renderR();};
+    const b=$('#rstart');if(b)b.onclick=()=>{R={pool:pool,list:shuffle(due),i:0,rev:false,order:null,picked:null,shownAt:null,res:null,checks:null,att:null,txt:'',reqIdx:null};renderR();};
     const c=$('#rcheck');if(c)c.onclick=()=>repaso();
     return;}
   renderR();
 }
 function requeueInSession(x){
   const ahead=R.list.slice(R.i+1);
-  if(ahead.some(y=>y.id===x.id))return;
+  if(ahead.some(y=>y.id===x.id))return -1;
   const gap=3+Math.floor(Math.random()*3);
-  R.list.splice(Math.min(R.list.length,R.i+1+gap),0,x);
+  const at=Math.min(R.list.length,R.i+1+gap);R.list.splice(at,0,x);return at;
 }
-function rNext(){R.i++;R.rev=false;R.order=null;R.picked=null;R.shownAt=null;R.res=null;R.checks=null;R.elapsed=null;renderR();}
+function rNext(){R.i++;R.rev=false;R.order=null;R.picked=null;R.shownAt=null;R.res=null;R.checks=null;R.elapsed=null;R.att=null;R.txt='';R.reqIdx=null;renderR();}
 function rApply(x,g){
   const res=schedule(x.id,g);
   if(res.requeue)requeueInSession(x);
@@ -2193,11 +3729,9 @@ function renderR(){
     if(R.rev){h+=resultBox(R.res,R.picked===x.answer?'correcta':'incorrecta · respuesta: '+LET[R.order.indexOf(x.answer)]+')');h+='<div class="expl">'+esc(x.expl)+'</div>';}
   }else if(kind==='e'){
     h+='<div class="mut" style="margin-top:6px">'+esc(x.num)+'</div><div class="q">'+esc(x.q)+'</div>';
-    if(!R.rev)h+='<textarea id="rta" placeholder="Escribe o piensa tu respuesta…"></textarea><div class="row" style="margin-top:12px"><button type="button" class="pri" id="rshow">Ver respuesta modelo (Espacio)</button></div>';
+    if(!R.att)h+='<textarea id="rta" placeholder="Escribe tu respuesta con tus palabras…">'+esc(R.txt||'')+'</textarea><p class="mut">La app corrige sola: busca los puntos clave en lo que escribes (acepta sinónimos y pequeñas faltas).</p><div class="row" style="margin-top:8px"><button type="button" class="pri" id="rcorr">Corregir (Ctrl+Enter)</button></div>';
     else{
-      h+='<div class="expl">'+esc(x.model)+'</div><h3>Puntos clave: marca los que incluiste</h3>'+checklistHtml(x,R.checks,!!R.res);
-      if(R.res)h+=resultBox(R.res,essayPct(x,R.checks)+' % de los puntos clave');
-      else h+='<div class="row" style="margin-top:10px"><button type="button" class="pri" id="rcalc">Calcular nota</button></div>';
+      h+='<div class="expl"><b>Tu respuesta</b>\n'+esc(R.att.text.trim()?R.att.text:'(en blanco)')+'</div>'+resultBox(R.res,essGradeLine(R.att))+'<div class="row" style="margin-top:10px"><button type="button" class="pri" id="rnext2">Siguiente ⏎</button></div>'+essFeedbackHtml(x,R.att);
     }
   }else{
     h+='<div class="q" style="margin-top:8px">'+esc(x.q)+'</div>';
@@ -2214,19 +3748,14 @@ function renderR(){
     R.picked=R.order[+b.dataset.k];const ok=R.picked===x.answer;record(x.id,ok);
     rApply(x,autoGrade(ok,el,expectedMs(mcqText(x))));});
   const s=$('#rshow');if(s)s.onclick=()=>{R.elapsed=NOW()-R.shownAt;R.rev=true;renderR();};
+  const rc=$('#rcorr');if(rc){const ta=$('#rta');ta.oninput=()=>{R.txt=ta.value;};ta.onkeydown=ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key==='Enter'){ev.preventDefault();rc.click();}};
+    rc.onclick=()=>{R.txt=ta.value;const att=essStart(x,R.txt);R.att=att;R.res=att.res;R.rev=true;R.reqIdx=att.res.requeue?requeueInSession(x):null;renderR();};}
+  if(R.att)essBind(app(),x,R.att,()=>{if(R.reqIdx!=null&&R.reqIdx>=0&&R.list[R.reqIdx]===x)R.list.splice(R.reqIdx,1);R.reqIdx=null;R.res=R.att.res;if(R.res.requeue)R.reqIdx=requeueInSession(x);renderR();});
   const hit=$('#rhit');if(hit)hit.onclick=()=>{record(x.id,true);rApply(x,autoGrade(true,R.elapsed,expectedMs(x.q)));};
   const miss=$('#rmiss');if(miss)miss.onclick=()=>{record(x.id,false);rApply(x,0);};
-  R.checks=R.checks||{};
-  bindChecklist(R.checks);
-  const calc=$('#rcalc');if(calc)calc.onclick=()=>{const pct=essayPct(x,R.checks);record(x.id,pct>=75);rApply(x,essayGrade(pct));};
   const nx=$('#rnext');if(nx)nx.onclick=rNext;
+  const nx2=$('#rnext2');if(nx2)nx2.onclick=rNext;
 }
-function checklistHtml(e,checks,locked){
-  return '<div class="chk">'+e.checklist.map((k,i)=>'<label class="chip"><input type="checkbox" data-ck="'+i+'" '+(checks&&checks[i]?'checked ':'')+(locked?'disabled ':'')+'> '+esc(k)+'</label>').join('')+'</div>';
-}
-function bindChecklist(checks){app().querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{checks[+c.dataset.ck]=c.checked;});}
-function essayPct(e,checks){const n=e.checklist.length||1;let k=0;for(let i=0;i<e.checklist.length;i++)if(checks&&checks[i])k++;return Math.round(100*k/n);}
-
 // ---- TARJETAS ----
 let C=null;
 function tarjetas(){
@@ -2252,22 +3781,23 @@ function renderC(){
 }
 
 // ---- DESARROLLO ----
+const DA={};
+function desShow(e){const att=DA[e.id];const box=$('#er_'+e.id);if(!att||!box)return;
+  box.innerHTML=resultBox(att.res,essGradeLine(att))+essFeedbackHtml(e,att);
+  essBind(box,e,att,()=>desShow(e));}
 function desarrollo(){
-  let h='<h2>Preguntas de desarrollo</h2><p class="mut">Escribe o piensa tu respuesta, pulsa «Ver respuesta modelo» y márcala con la lista de puntos clave.</p>';
+  let h='<h2>Preguntas de desarrollo</h2><p class="mut">Escribe tu respuesta con tus palabras y pulsa «Corregir»: la app te pone la nota (sobre 10) según los puntos clave que aparecen en tu texto. Funciona sin conexión y no mira la calidad de la redacción.</p>';
   ESS.forEach(e=>{const st=P.essays[e.id]||{};
     h+='<div class="card"><div><span class="tag">'+esc(e.num)+'</span><span class="tag">'+esc(e.topic)+'</span>'+(st.mark?'<span class="tag">'+esc(st.mark)+'</span>':'')+'</div><div class="q" style="margin-top:6px">'+esc(e.q)+'</div>'
     +'<textarea id="ta_'+e.id+'" placeholder="Tu respuesta…">'+esc(st.txt||'')+'</textarea>'
-    +'<div class="row"><button data-show="'+e.id+'">Ver respuesta modelo</button></div>'
-    +'<div id="md_'+e.id+'" style="display:none"><div class="expl">'+esc(e.model)+'</div><h3>Puntos clave: marca los que incluiste</h3><div class="chk">'+e.checklist.map((k,i)=>'<label class="chip"><input type="checkbox" data-eid="'+e.id+'" data-ck="'+i+'"> '+esc(k)+'</label>').join('')+'</div>'
-    +'<div class="row" style="margin-top:10px"><button type="button" class="pri" data-ecalc="'+e.id+'">Calcular nota</button></div><div id="er_'+e.id+'"></div></div></div>';});
+    +'<div class="row"><button type="button" class="pri" data-corr="'+e.id+'">Corregir</button><button type="button" data-show="'+e.id+'">Ver respuesta modelo</button></div>'
+    +'<div id="md_'+e.id+'" style="display:none"><div class="expl">'+esc(e.model)+'</div></div><div id="er_'+e.id+'"></div></div>';});
   app().innerHTML=h;
-  ESS.forEach(e=>{$('#ta_'+e.id).oninput=ev=>{P.essays[e.id]=P.essays[e.id]||{};P.essays[e.id].txt=ev.target.value;save();};});
+  ESS.forEach(e=>{$('#ta_'+e.id).oninput=ev=>{P.essays[e.id]=P.essays[e.id]||{};P.essays[e.id].txt=ev.target.value;save();};if(DA[e.id])desShow(e);});
   app().querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const d=$('#md_'+b.dataset.show);d.style.display=d.style.display==='none'?'block':'none';});
-  app().querySelectorAll('[data-ecalc]').forEach(b=>b.onclick=()=>{const e=byId[b.dataset.ecalc];const boxes=[...app().querySelectorAll('input[data-eid="'+e.id+'"]')];
-    const checks={};boxes.forEach((c,i)=>checks[i]=c.checked);const pct=essayPct(e,checks);const g=essayGrade(pct);
-    record(e.id,pct>=75);const res=schedule(e.id,g);
-    P.essays[e.id]=P.essays[e.id]||{};P.essays[e.id].mark=GNAME[g]+' ('+pct+' %)';save();
-    $('#er_'+e.id).innerHTML=resultBox(res,pct+' % de los puntos clave');});
+  app().querySelectorAll('[data-corr]').forEach(b=>b.onclick=()=>{const e=byId[b.dataset.corr];const txt=$('#ta_'+e.id).value;
+    if(!(DA[e.id]&&DA[e.id].text===txt))DA[e.id]=essStart(e,txt);
+    desShow(e);});
 }
 
 // ---- SIMULACRO ----
@@ -2276,11 +3806,11 @@ function simulacro(){
   if(M)return renderMock();
   app().innerHTML='<div class="card"><h2>Simulacro de examen</h2>'
    +'<div class="row"><label>Preguntas test <input type="number" id="mn" min="1" max="'+MCQ.length+'" value="30"></label><label>Desarrollo <input type="number" id="me" min="0" max="'+ESS.length+'" value="2"></label><label>Minutos <input type="number" id="mt" min="5" value="60"></label></div>'
-   +'<p class="mut">Sin corrección hasta el final. Al terminar verás la nota sobre 10 (sin penalización por fallo) y la lista de fallos. En desarrollo te autoevalúas.</p>'
+   +'<p class="mut">Sin corrección hasta el final. Al terminar verás la nota sobre 10 (sin penalización por fallo) y la lista de fallos. Los desarrollos los corrige la app sola (puntos clave).</p>'
    +'<button class="pri" id="mstart">Empezar simulacro</button></div>';
   $('#mstart').onclick=()=>{
     const n=Math.max(1,Math.min(MCQ.length,+$('#mn').value||30)),ne=Math.max(0,Math.min(ESS.length,+$('#me').value||0));
-    M={qs:shuffle(MCQ).slice(0,n).map(q=>({q,order:shuffle(q.options.map((_,i)=>i)),pick:null})),es:shuffle(ESS).slice(0,ne),i:0,end:Date.now()+((+$('#mt').value)||60)*60000,phase:'run',essMarks:[]};
+    M={qs:shuffle(MCQ).slice(0,n).map(q=>({q,order:shuffle(q.options.map((_,i)=>i)),pick:null})),es:shuffle(ESS).slice(0,ne),i:0,end:Date.now()+((+$('#mt').value)||60)*60000,phase:'run',essMarks:[],etxt:[]};
     clearInterval(timer);timer=setInterval(tick,1000);renderMock();
   };
 }
@@ -2306,28 +3836,30 @@ function renderMock(){
     $('#mnext').onclick=()=>{M.i++;if(M.i>=total&&!M.es.length)finishMock();else renderMock();};
     app().querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{M.i=+b.dataset.j;renderMock();});
   }else{const e=M.es[M.i-total];
-    app().innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><span class="mut">Desarrollo '+(M.i-total+1)+' / '+M.es.length+'</span><span class="timer" id="mclock">--:--</span></div><div class="q">'+esc(e.q)+'</div><textarea id="mea" placeholder="Escribe tu respuesta (o hazla en papel)…"></textarea>'
-     +'<div class="row"><button id="mprev">← Anterior</button><button class="pri" id="mfin">Terminar y corregir</button></div></div>';
-    tick();$('#mprev').onclick=()=>{M.i--;renderMock();};$('#mfin').onclick=finishMock;
+    app().innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><span class="mut">Desarrollo '+(M.i-total+1)+' / '+M.es.length+'</span><span class="timer" id="mclock">--:--</span></div><div class="q">'+esc(e.q)+'</div><textarea id="mea" placeholder="Escribe tu respuesta con tus palabras…">'+esc(M.etxt[M.i-total]||'')+'</textarea>'
+     +'<div class="row"><button id="mprev">← Anterior</button>'+(M.i-total<M.es.length-1?'<button id="mnext">Siguiente →</button>':'')+'<button class="pri" id="mfin">Terminar y corregir</button></div></div>';
+    tick();const ek=M.i-total;$('#mea').oninput=ev=>{M.etxt[ek]=ev.target.value;};
+    $('#mprev').onclick=()=>{M.i--;renderMock();};const mn=$('#mnext');if(mn)mn.onclick=()=>{M.i++;renderMock();};$('#mfin').onclick=finishMock;
   }
 }
 function finishMock(){if(!M||M.phase==='done')return;clearInterval(timer);M.phase='done';
   mockVisit();
   M.qs.forEach(it=>{if(it.pick===null)return;const ok=it.pick===it.q.answer;record(it.q.id,ok);
     it.srsRes=schedule(it.q.id,autoGrade(ok,it.spent||0,expectedMs(mcqText(it.q))));});
+  M.eatt=M.es.map((e,k)=>{const t=(M.etxt&&M.etxt[k])||'';return essStart(e,t,!t.trim());});
   mockResult();}
 function mockResult(){
   const n=M.qs.length,ok=M.qs.filter(it=>it.pick===it.q.answer).length;
-  const ne=M.es.length;const essPts=M.essMarks.reduce((a,b)=>a+b,0);
+  const ne=M.es.length;if(!M.eatt)M.eatt=M.es.map((e,k)=>essStart(e,(M.etxt&&M.etxt[k])||'',true));const essPts=M.eatt.reduce((a,x)=>a+x.grade/10,0);
   const wT=ne?n:n, tot=n+ne;   // todas las preguntas pesan igual
   const score=10*(ok+essPts)/tot;
-  let h='<div class="card"><h2>Nota: '+score.toFixed(2)+' / 10</h2><p>Test: <b>'+ok+'/'+n+'</b>'+(ne?' · Desarrollo (autoevaluado): <b>'+essPts.toFixed(1)+'/'+ne+'</b>':'')+'</p>';
-  if(ne)h+='<p class="mut">Todas las preguntas (test y desarrollo) pesan igual. Marca cada desarrollo:</p>'+M.es.map((e,k)=>'<div class="row" style="margin:6px 0"><span style="flex:1">'+esc(e.num)+' '+esc(e.q.slice(0,80))+'…</span><button data-e="'+k+'" data-p="0">Mal (0)</button><button data-e="'+k+'" data-p="0.5">Regular (0,5)</button><button data-e="'+k+'" data-p="1">Bien (1)</button></div><details><summary>Respuesta modelo</summary><div class="expl">'+esc(e.model)+'</div><ul>'+e.checklist.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul></details>').join('');
+  let h='<div class="card"><h2>Nota: '+score.toFixed(2)+' / 10</h2><p>Test: <b>'+ok+'/'+n+'</b>'+(ne?' · Desarrollo (corregido por la app): <b>'+essPts.toFixed(1)+'/'+ne+'</b>':'')+'</p>';
+  if(ne)h+='<p class="mut">Todas las preguntas (test y desarrollo) pesan igual; cada desarrollo vale su nota / 10, corregida por la app.</p>'+M.es.map((e,k)=>{const a=M.eatt[k];return '<div class="card" data-eroot="'+k+'"><span class="tag">'+esc(e.num)+'</span> <b>'+essGradeLine(a)+'</b><div class="q">'+esc(e.q)+'</div>'+(a.text.trim()?'<div class="expl"><b>Tu respuesta</b>\n'+esc(a.text)+'</div>':'<p class="mut">(en blanco)</p>')+'<details'+(a.ovr?' open':'')+'><summary>Ver corrección</summary>'+essFeedbackHtml(e,a)+'</details></div>';}).join('');
   const wrong=M.qs.filter(it=>it.pick!==it.q.answer);
   if(wrong.length)h+='<h3>Fallos ('+wrong.length+')</h3>'+wrong.map(it=>'<div style="margin:10px 0"><span class="tag">'+esc(it.q.topic)+'</span><div class="q">'+esc(it.q.q)+'</div><div class="mono mut">Tu respuesta: '+(it.pick===null?'(en blanco)':esc(it.q.options[it.pick]))+'</div><div class="expl">✔ '+esc(it.q.options[it.q.answer])+'<br>'+esc(it.q.expl)+'</div></div>').join('');
   h+=`<div class="row"><button class="pri" id="msave">Guardar resultado</button><button onclick="M=null;simulacro()">Nuevo simulacro</button></div></div>`;
   app().innerHTML=h;
-  app().querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{M.essMarks[+b.dataset.e]=+b.dataset.p;mockResult();});
+  M.es.forEach((e,k)=>{const root=app().querySelector('[data-eroot="'+k+'"]');if(root)essBind(root,e,M.eatt[k],()=>mockResult());});
   $('#msave').onclick=()=>{P.mocks.push({date:new Date().toLocaleDateString('es-ES'),score,ok,n,ess:ne?essPts.toFixed(1)+'/'+ne:''});save();alert('Guardado');};
 }
 
@@ -2337,7 +3869,7 @@ function falladas(){
   let h='<div class="card"><h2>Falladas ('+l.length+')</h2><p class="mut">Una pregunta sale de esta lista cuando la vuelves a acertar en Test o Repaso.</p>';
   if(l.length)h+='<button class="pri" id="fgo">Practicarlas en modo test</button>';
   h+='</div>';
-  l.forEach(x=>{h+='<div class="card"><span class="tag">'+esc(x.topic)+'</span>'+(x.id[0]==='m'?'<div class="q">'+esc(x.q)+'</div><div class="expl">✔ '+esc(x.options[x.answer])+'<br>'+esc(x.expl)+'</div>':'<div class="q">'+esc(x.q)+'</div><div class="expl">'+esc(x.a)+'</div>')+'</div>';});
+  l.forEach(x=>{h+='<div class="card"><span class="tag">'+esc(x.topic)+'</span>'+(x.id[0]==='m'?'<div class="q">'+esc(x.q)+'</div><div class="expl">✔ '+esc(x.options[x.answer])+'<br>'+esc(x.expl)+'</div>':'<div class="q">'+esc(x.q)+'</div><div class="expl">'+esc(x.a!=null?x.a:x.model)+'</div>')+'</div>';});
   app().innerHTML=h;const b=$('#fgo');if(b)b.onclick=()=>{const qs=l.filter(x=>x.id[0]==='m');if(!qs.length)return;T={list:shuffle(qs),i:0,ok:0,wrong:[],answered:false,order:null,done:false};go('test');};
 }
 
@@ -2361,7 +3893,7 @@ document.addEventListener('keydown',e=>{
   }else if(view==='repaso'&&R){
     const x=R.list[R.i];
     if(!R.rev&&x.id[0]==='m'&&num>=0&&num<x.options.length){const b=app().querySelector('.opt[data-k="'+num+'"]');if(b)b.click();}
-    else if(!R.rev&&x.id[0]!=='m'&&(e.key===' '||e.key==='Enter')){e.preventDefault();R.elapsed=NOW()-R.shownAt;R.rev=true;renderR();}
+    else if(!R.rev&&x.id[0]==='c'&&(e.key===' '||e.key==='Enter')){e.preventDefault();R.elapsed=NOW()-R.shownAt;R.rev=true;renderR();}
     else if(R.res&&e.key==='Enter'){rNext();}
   }else if(view==='tarjetas'&&C){
     if(e.key===' '&&!C.rev){e.preventDefault();C.elapsed=NOW()-C.shownAt;C.rev=true;renderC();}
