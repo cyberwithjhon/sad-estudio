@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Estudio ASIR</title>
+<script>try{if(location.search.indexOf('s=')<0&&localStorage.getItem('asir.subject')==='aso'){location.replace('aso.html');}else{localStorage.setItem('asir.subject','sad');}}catch(e){}</script>
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--fg:#1d2330;--mut:#667;--acc:#2563eb;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--line:#e2e5ea;--warn:#b45309}
 body.dark{--bg:#0f141b;--card:#18202b;--fg:#e6e9ef;--mut:#9aa4b2;--acc:#60a5fa;--ok:#4ade80;--okbg:#14321f;--bad:#f87171;--badbg:#3a1717;--line:#2a3442;--warn:#fbbf24}
@@ -67,13 +68,14 @@ details.rev{margin-top:10px}details.rev summary{cursor:pointer;font-weight:600}
 .twob{display:grid;grid-template-columns:1fr 1fr}
 .chk{display:flex;flex-direction:column;gap:6px;margin-top:6px} .chk label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px}
 button,label,.opt,.flip{cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.08);touch-action:manipulation}
+.subj{display:inline-flex;margin-left:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-weight:600;font-size:.85em;vertical-align:middle}.subj a{padding:4px 12px;color:var(--fg);text-decoration:none}.subj a.on{background:var(--acc);color:#fff}
 </style>
 </head>
 <body>
 <div id="jsbanner" class="banner">Si los botones no responden, ábrelo en el navegador (Safari/Chrome).</div>
 <div id="storewarn" class="banner" hidden>No se puede guardar el progreso en esta vista. Cópialo antes de cerrar.<div class="row" style="margin-top:6px"><button type="button" id="cpProg">Copiar código de progreso</button><button type="button" id="psProg">Pegar código</button></div><textarea id="progCode" style="display:none;min-height:70px;margin-top:6px" placeholder="Pega aquí el código"></textarea><div class="row"><button type="button" id="psGo" style="display:none">Cargar código pegado</button></div></div>
 <header>
-  <div class="brand"><span>Estudio ASIR</span><button id="theme" title="Modo oscuro">🌙</button></div>
+  <div class="brand"><span>Estudio ASIR <span class="subj"><a class="on" href="index.html?s=sad">SAD</a><a href="aso.html">ASO</a></span></span><button id="theme" title="Modo oscuro">🌙</button></div>
   <nav id="nav"></nav>
 </header>
 <main id="app"></main>
@@ -3299,6 +3301,7 @@ const KEY='sadEstudio.v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LET='abcdefgh';
+const OTHER_MSG='Ese progreso es de ASO: cárgalo en la sección ASO.';
 // ---- CORRECTOR AUTOMÁTICO DE DESARROLLO (sin red, sin claves) ----
 const ESS_STOP=new Set('a al algo ante con contra de del desde e el ella ello en entre es esta estan este esto ha han hay la las le les lo los me mi muy o os otra otro para pero por que se ser si sobre son su sus te tu un una uno unos unas y ya como cual cuales cuando donde mas u'.split(' '));
 function essNorm(s,keepDollar){
@@ -3470,9 +3473,11 @@ async function unpackProgress(code){
   let u;
   if(code.indexOf('SADZ1.')===0){const buf=await new Response(new Blob([b64dec(code.slice(6))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();u=new Uint8Array(buf);}
   else if(code.indexOf('SAD1.')===0)u=b64dec(code.slice(5));
+  else if(code.indexOf('ASO')===0)throw new Error('otra');
   else u=new TextEncoder().encode(code);   // por si pegan el JSON directamente
   const p=JSON.parse(new TextDecoder().decode(u));
   if(!p||p.v!==1)throw new Error('formato');
+  if(p.subj&&p.subj!=='sad')throw new Error('otra');
   return p;
 }
 
@@ -3879,7 +3884,7 @@ function ajustes(){
    +'<h3>Atajos de teclado</h3><ul><li>1–4: elegir opción</li><li>Enter: siguiente</li><li>Espacio: voltear tarjeta / mostrar respuesta</li></ul>'
    +'<h3>Fuentes del banco</h3><ul>'+[...new Set([...MCQ,...ESS,...CARDS].map(x=>x.source))].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>';
   $('#exp').onclick=()=>{const b=new Blob([JSON.stringify(P)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sad-progreso-'+new Date().toISOString().slice(0,10)+'.json';a.click();};
-  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p&&p.v===1){P=p;save();applyTheme();alert('Progreso importado');go('inicio');}else alert('Fichero no válido');}catch(x){alert('Fichero no válido');}};r.readAsText(f);};
+  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p&&p.v===1&&p.subj&&p.subj!=='sad'){alert(OTHER_MSG);}else if(p&&p.v===1){P=p;save();applyTheme();alert('Progreso importado');go('inicio');}else alert('Fichero no válido');}catch(x){alert('Fichero no válido');}};r.readAsText(f);};
   $('#reset').onclick=()=>{if(confirm('¿Borrar todo el progreso?')){P={v:1,srs:{},stats:{},failed:[],essays:{},mocks:[],theme:P.theme};save();go('inicio');}};
 }
 
@@ -3910,11 +3915,11 @@ function applyTheme(){const dark=P.theme?P.theme==='dark':matchMedia('(prefers-c
 $('#theme').onclick=()=>{P.theme=document.body.classList.contains('dark')?'light':'dark';save();applyTheme();};
 // botones del aviso de almacenamiento
 (function(){
-  const cp=$('#cpProg'),ps=$('#psProg'),ta=$('#progCode'),go=$('#psGo');
+  const cp=$('#cpProg'),ps=$('#psProg'),ta=$('#progCode'),gob=$('#psGo');
   if(cp)cp.onclick=async()=>{const code=await packProgress();ta.style.display='block';ta.value=code;
     try{await navigator.clipboard.writeText(code);cp.textContent='Copiado ✓';}catch(e){ta.focus();ta.select();cp.textContent='Copia el texto de abajo';}};
-  if(ps)ps.onclick=()=>{ta.style.display='block';go.style.display='inline-block';ta.value='';ta.focus();};
-  if(go)go.onclick=async()=>{try{P=await unpackProgress(ta.value);migrateAll();save();applyTheme();go('inicio');alert('Progreso cargado');}catch(e){alert('Código no válido');}};
+  if(ps)ps.onclick=()=>{ta.style.display='block';gob.style.display='inline-block';ta.value='';ta.focus();};
+  if(gob)gob.onclick=async()=>{let p;try{p=await unpackProgress(ta.value);}catch(e){alert(e&&e.message==='otra'?OTHER_MSG:'Código no válido');return;}P=p;migrateAll();save();applyTheme();go('inicio');alert('Progreso cargado');};
 })();
 function migrateAll(){Object.keys(P.srs||{}).forEach(id=>srs(id));}
 async function boot(){
