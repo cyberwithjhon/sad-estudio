@@ -189,11 +189,8 @@ const BANK = {
 "De tipo 2.",
 "De tipo 1."
 ],
-"answer": [
-1,
-2
-],
-"expl": "En el cuestionario de la UF1 las dos marcadas como correctas son «De tipo 2» y «De tipo 1». El dato real (clase y temario): VirtualBox es un hipervisor de tipo 2, alojado sobre el SO anfitrión."
+"answer": 1,
+"expl": "VirtualBox es un hipervisor de tipo 2, alojado sobre el sistema operativo anfitrión."
 },
 {
 "id": "m109",
@@ -422,12 +419,12 @@ const BANK = {
 "source": "Cuestionario UF2 (profesor)",
 "q": "¿Cómo se llama el comando en Bash que se utiliza para obtener información sobre el sistema operativo?",
 "options": [
-"50 g/L.",
-"5 g/L.",
-"Precisa pero no exacta."
+"uname",
+"whoami",
+"pwd"
 ],
 "answer": 0,
-"expl": "Pregunta defectuosa del cuestionario: las opciones no corresponden al enunciado, pero el cuestionario marca «50 g/L.» como correcta. El comando que da información del sistema es uname -a (o cat /etc/os-release)."
+"expl": "uname (por ejemplo uname -a) muestra información del sistema operativo y del kernel. whoami muestra el usuario actual y pwd el directorio en el que estás."
 },
 {
 "id": "m212",
