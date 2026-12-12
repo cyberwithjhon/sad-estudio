@@ -1555,7 +1555,8 @@ const BANK = {
 "chmod",
 "permis ejecuc",
 "ejecutabl",
-"x$"
+"x$",
+"permiso ejecucion"
 ]
 ]
 },
@@ -1825,7 +1826,10 @@ const BANK = {
 "ejecuc",
 "x$",
 "ejecutar",
-"ejecutabl"
+"ejecutabl",
+"no tiene ejecucion",
+"sin ejecucion",
+"falta ejecucion"
 ]
 ]
 },
@@ -1968,7 +1972,10 @@ const BANK = {
 "relativ",
 "path",
 "absolut",
-"ruta complet"
+"ruta complet",
+"ruta relativa",
+"rutas relativas",
+"sin ruta"
 ]
 ]
 },
@@ -2239,7 +2246,12 @@ const BANK = {
 "host",
 "sobre sistema",
 "encima",
-"aplicacion"
+"aplicacion",
+"sobre so",
+"sistema operativo",
+"encima so",
+"programa$",
+"programas$"
 ]
 ]
 },
@@ -2859,7 +2871,9 @@ const BANK = {
 [
 "configur equip",
 "equipo",
-"computer"
+"computer",
+"equipos",
+"computer configuration"
 ]
 ]
 },
@@ -3503,7 +3517,11 @@ const BANK = {
 "no se comparte",
 "no permit compart",
 "no se pued desplieg",
-"no despleg"
+"no despleg",
+"no puede compartirse",
+"no es compartible",
+"no admite compartir",
+"no se deja compartir"
 ]
 ]
 },
@@ -3682,7 +3700,10 @@ const BANK = {
 [
 "restrictiv",
 "mas limit",
-"menor"
+"menor",
+"restrictivo",
+"restrictiva",
+"limit"
 ]
 ]
 },
@@ -3846,7 +3867,14 @@ const BANK = {
 "total servic",
 "servicios hay",
 "servicios de cada",
-"servicios por"
+"servicios por",
+"cuenta servicios",
+"cuenta los servicios",
+"cuantos servicios",
+"numero de servicios",
+"cantidad servicios",
+"servicios que hay",
+"cuantos hay"
 ]
 ]
 },
@@ -4100,7 +4128,9 @@ const BANK = {
 [
 "enable adaccount",
 "enabled true",
-"habilit"
+"habilit",
+"habilitar cuenta",
+"activar cuenta"
 ]
 ]
 },
@@ -4195,7 +4225,10 @@ const BANK = {
 "no lo encuentr",
 "no detect",
 "no descubr",
-"no se encuentr"
+"no se encuentr",
+"no encuentra",
+"no localiza",
+"no detecta"
 ]
 ]
 },
@@ -4395,7 +4428,13 @@ const BANK = {
 "reconoc",
 "como local",
 "nss",
-"ve usuario"
+"ve usuario",
+"encuentra usuario",
+"existe usuario",
+"usuario existe",
+"localiza",
+"muestra usuario",
+"aparece usuario"
 ]
 ]
 },
@@ -4496,7 +4535,11 @@ const BANK = {
 "volc",
 "vuelc",
 "muestr contenid",
-"cat ldap"
+"cat ldap",
+"exporta",
+"volcar",
+"extrae",
+"enseña"
 ]
 ]
 },
@@ -4713,7 +4756,9 @@ const BANK = {
 [
 "dos barr",
 "2 barr",
-"ldap 10 0 2 15"
+"ldap 10 0 2 15",
+"dos barras",
+"2 barras"
 ]
 ]
 }
@@ -4878,7 +4923,11 @@ const BANK = {
 "w": 5,
 "g": [
 [
-"nss"
+"nss",
+"encuentra",
+"localiza",
+"identifica",
+"consulta"
 ],
 [
 "resuelv",
@@ -4895,7 +4944,10 @@ const BANK = {
 "w": 5,
 "g": [
 [
-"pam"
+"pam",
+"autentica",
+"autenticacion",
+"sesion"
 ],
 [
 "autentic",
@@ -5105,7 +5157,9 @@ const BANK = {
 "acceso direct",
 "shortcut",
 "uax url",
-"escritori"
+"escritori",
+"acceso directo",
+"atajo"
 ]
 ]
 }
@@ -6665,11 +6719,70 @@ function essGradeFr(e,fr){
   return Math.min(10,Math.round(100*got/tot)/10);
 }
 function essWords(text){return String(text==null?'':text).split(/\s+/).filter(w=>/[0-9A-Za-zÀ-ÿ]/.test(w)).length;}
+// ---- abreviaturas y sinónimos (solo en la respuesta del alumno; los patrones no cambian) ----
+// Cada abreviatura añade sus palabras completas; la palabra original se conserva (dc$ sigue casando con «dc»).
+const ESS_ALIAS={
+ app:['aplicacion'],apps:['aplicacion'],aplicaciones:['aplicacion'],programa:['aplicacion'],programas:['aplicacion'],
+ vm:['maquina','virtual'],vms:['maquina','virtual'],mv:['maquina','virtual'],
+ dc:['controlador','dominio'],dcs:['controlador','dominio'],controladores:['controlador'],
+ ad:['active','directory'],
+ ou:['unidad','organizativa'],ous:['unidad','organizativa'],uo:['unidad','organizativa'],uos:['unidad','organizativa'],
+ hd:['disco'],hdd:['disco'],ssd:['disco'],discos:['disco'],
+ dir:['directorio'],dirs:['directorio'],carpeta:['directorio'],carpetas:['directorio'],directorios:['directorio'],
+ archivo:['fichero'],archivos:['fichero'],ficheros:['fichero'],
+ pc:['equipo'],pcs:['equipo'],ordenador:['equipo'],ordenadores:['equipo'],computador:['equipo'],computadora:['equipo'],equipos:['equipo'],
+ host:['anfitrion'],anfitriones:['anfitrion'],
+ guest:['invitado'],guests:['invitado'],invitados:['invitado'],
+ pass:['contrasena'],pwd:['contrasena'],password:['contrasena'],passwords:['contrasena'],clave:['contrasena'],claves:['contrasena'],contrasenas:['contrasena'],
+ user:['usuario'],users:['usuario'],usuarios:['usuario'],
+ gpo:['directiva','grupo'],gpos:['directiva','grupo'],directivas:['directiva'],
+ permisos:['permiso'],
+};
+// sinónimos que dependen del contexto (no valen en todos los casos)
+const ESS_ALIAS_CTX=[
+ // «fija» = estática solo junto a IP / dirección / red
+ {re:/\b(ip|ips|direccion|direcciones)\s+(fija|fijas)\b/g,rep:'$1 estatica'},
+ {re:/\b(fija|fijas)\s+(ip|direccion)\b/g,rep:'estatica $2'},
+ // «internal network» / «bridged» de VirtualBox
+ {re:/\binternal\s+network\b/g,rep:'red interna'},
+ {re:/\bbridged(\s+adapter)?\b/g,rep:'puente'},
+ {re:/\bhost\s*-?\s*only\b/g,rep:'solo anfitrion'},
+ // «+x» / «permiso x» = permiso de ejecución
+ {re:/(^|\s)\+\s*x\b/g,rep:'$1permiso ejecucion'},
+ {re:/\b(permiso|permisos)\s+(de\s+)?x\b/g,rep:'permiso ejecucion'},
+ {re:/\bx\s+de\s+ejecucion\b/g,rep:'ejecucion'},
+ // «RAM» = memoria
+ {re:/\bram\b/g,rep:'memoria ram'},
+];
+function essPre(s){
+  let t=String(s==null?'':s).toLowerCase();
+  // abreviaturas con puntos ANTES de quitar la puntuación: S.O. · S. O. · SS.OO. · V.M. · D.C. · A.D. · O.U.
+  t=t.replace(/\bs\s*\.\s*s\s*\.\s*o\s*\.\s*o\s*\.?/g,' sistema operativo ');
+  t=t.replace(/\bs\s*\.\s*o\s*\.?(?![a-z])/g,' sistema operativo ');
+  t=t.replace(/\bv\s*\.\s*m\s*\.?(?![a-z])/g,' maquina virtual ');
+  t=t.replace(/\bd\s*\.\s*c\s*\.?(?![a-z])/g,' controlador de dominio ');
+  t=t.replace(/\ba\s*\.\s*d\s*\.?(?![a-z])/g,' active directory ');
+  t=t.replace(/\bo\s*\.\s*u\s*\.?(?![a-z])/g,' unidad organizativa ');
+  // backslash y barras en rutas/UNC se tratan como separadores (ya lo hace la normalización)
+  t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  ESS_ALIAS_CTX.forEach(a=>{t=t.replace(a.re,a.rep);});
+  return t;
+}
+function essAlias(words){
+  const out=[];
+  for(let i=0;i<words.length;i++){
+    const w=words[i];out.push(w);
+    if(w==='so'){ // «SO» = sistema operativo, salvo «SO» de salida en redirecciones no aplica; evitar «so» inglés tras negación no hace daño
+      out.push('sistema','operativo');continue;}
+    const a=ESS_ALIAS[w];if(a)out.push(...a);
+  }
+  return out;
+}
 // devuelve {fr:[0..1 por punto], grade:0..10, nw}
 function evalEssay(e,text){
   const nw=essWords(text);
   if(nw===0)return {fr:e.rubric.map(()=>0),grade:0,nw:0};
-  const words=essNorm(text).filter(w=>!ESS_STOP.has(w));
+  const words=essAlias(essNorm(essPre(text)).filter(w=>!ESS_STOP.has(w)));
   const fr=e.rubric.map(r=>{try{return essPoint(r,words);}catch(x){return 0;}});
   let grade=essGradeFr(e,fr);
   if(nw<4)grade=Math.min(grade,1);
