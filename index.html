@@ -1432,6 +1432,711 @@ const BANK = {
    "answer": 1,
    "expl": "Telnet transmite todo, incluidas las credenciales, en texto plano; por eso se sustituye por SSH, que cifra.",
    "origin": "profesor"
+  },
+  {
+   "id": "m171",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Desde un equipo Linux quieres impedir que salgan conexiones TCP hacia Facebook. Con host -t a www.facebook.com has averiguado que su IP es 179.60.192.36. ¿Qué regla lo consigue?",
+   "options": [
+    "iptables -A INPUT -p tcp -d 179.60.192.36 -j DROP",
+    "iptables -A OUTPUT -p tcp -s 179.60.192.36 -j DROP",
+    "iptables -t nat -A OUTPUT -p tcp -d 179.60.192.36 -j DROP",
+    "iptables -A OUTPUT -p tcp -d 179.60.192.36 -j DROP"
+   ],
+   "answer": 3,
+   "expl": "Como Facebook es un dominio, primero se busca su IP (host -t a www.facebook.com). El tráfico que genera el propio equipo hacia fuera pasa por OUTPUT y la IP de Facebook es el destino (-d). INPUT filtra lo que llega al equipo; -s compara el origen (Facebook sería quien envía); y la tabla nat sirve para traducir direcciones, no para filtrar.",
+   "origin": "practica"
+  },
+  {
+   "id": "m172",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Tu router Linux da salida a Internet a la LAN y su cadena FORWARD ya tiene como primera regla:\niptables -A FORWARD -s 192.168.1.0/24 -j ACCEPT\nQuieres que ningún equipo de la LAN llegue a Facebook (179.60.192.36). ¿Qué comando es correcto?",
+   "options": [
+    "iptables -A FORWARD -d 179.60.192.36 -j DROP",
+    "iptables -I FORWARD 1 -d 179.60.192.36 -j DROP",
+    "iptables -A OUTPUT -d 179.60.192.36 -j DROP",
+    "iptables -I INPUT 1 -s 179.60.192.36 -j DROP"
+   ],
+   "answer": 1,
+   "expl": "El tráfico de la LAN atraviesa el router, así que va por FORWARD, y la regla debe evaluarse antes del ACCEPT: -I FORWARD 1 la coloca la primera. Con -A quedaría detrás del ACCEPT y nunca se aplicaría (la primera regla que coincide decide). OUTPUT solo afecta al tráfico que genera el propio router e INPUT al que va dirigido a él.",
+   "origin": "practica"
+  },
+  {
+   "id": "m173",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Has bloqueado con iptables una sola IP de facebook.com, pero un alumno sigue entrando a Facebook. ¿Cuál es la explicación más probable?",
+   "options": [
+    "Filtra por cabeceras (IP y puerto), no por dominio, y el dominio puede usar otras IPs",
+    "iptables solo permite bloquear puertos y nunca direcciones IP concretas de destino",
+    "El objetivo DROP no funciona con tráfico HTTPS porque este viaja cifrado por el puerto 443",
+    "Las reglas con -d solo se aplican a direcciones IP que pertenecen a la red local"
+   ],
+   "answer": 0,
+   "expl": "Un cortafuegos de filtrado de paquetes mira las cabeceras (IP, puerto), no el dominio. Para filtrar por dominio es más cómodo un proxy como Squid (dstdomain), que trabaja a nivel de aplicación. iptables sí filtra por IP y DROP también vale para HTTPS, porque actúa sobre la cabecera TCP/IP.",
+   "origin": "practica"
+  },
+  {
+   "id": "m174",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "La cadena INPUT de un servidor tiene esta primera regla:\niptables -A INPUT -p tcp --dport 22 -j ACCEPT\nDespués ejecutas:\niptables -A INPUT -s 10.0.0.5 -p tcp --dport 22 -j DROP\n¿Qué ocurre cuando 10.0.0.5 intenta entrar por SSH?",
+   "options": [
+    "Se bloquea: un DROP más específico siempre tiene prioridad sobre un ACCEPT general",
+    "Se bloquea: -A coloca la regla nueva al principio de la cadena y la evalúa antes",
+    "Entra: la regla 1 coincide primero y acepta, así que el DROP nunca se evalúa",
+    "iptables rechaza el comando, porque contradice a la regla anterior de la cadena"
+   ],
+   "answer": 2,
+   "expl": "Las reglas se evalúan en orden y la primera que coincide decide. -A añade AL FINAL, por eso el DROP queda detrás del ACCEPT. Para que funcione hay que insertarlo antes (-I INPUT 1 ...). iptables no comprueba contradicciones.",
+   "origin": "practica"
+  },
+  {
+   "id": "m175",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Necesitas que una regla de DROP para 10.0.0.5 se evalúe antes que todas las que ya existen en INPUT. ¿Qué comando usas?",
+   "options": [
+    "iptables -I INPUT 1 -s 10.0.0.5 -j DROP",
+    "iptables -A INPUT -s 10.0.0.5 -j DROP",
+    "iptables -R INPUT 1 -s 10.0.0.5 -j DROP",
+    "iptables -D INPUT 1 -s 10.0.0.5 -j DROP"
+   ],
+   "answer": 0,
+   "expl": "-I (insert) coloca la regla en la posición indicada (1 = la primera) sin perder las demás. -A la pone al final, así que se evaluaría después; -R reemplaza (y por tanto pierdes) la regla que ya estaba en esa posición; -D borra una regla en lugar de añadirla.",
+   "origin": "practica"
+  },
+  {
+   "id": "m176",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Administras un servidor por SSH. La cadena INPUT está vacía y ejecutas:\niptables -P INPUT DROP\n¿Qué pasa?",
+   "options": [
+    "Nada: las conexiones SSH ya establecidas se mantienen siempre aunque cambies la política",
+    "Pierdes la sesión: nada coincide con una regla y la política DROP descarta también tu SSH",
+    "Solo se bloquea el tráfico saliente del servidor, por lo que SSH sigue funcionando",
+    "El comando falla, porque no existe ninguna regla ACCEPT previa en la cadena INPUT"
+   ],
+   "answer": 1,
+   "expl": "La política es lo que se aplica a los paquetes que no coinciden con ninguna regla. Primero hay que permitir lo necesario (loopback, ESTABLISHED,RELATED y el puerto 22) y la política DROP se pone la última, como en la práctica de la VPN.",
+   "origin": "practica"
+  },
+  {
+   "id": "m177",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Quieres eliminar todo el tráfico Telnet entrante hacia un servidor. ¿Qué regla es correcta?",
+   "options": [
+    "iptables -A INPUT -p tcp --sport 23 -j DROP",
+    "iptables -A OUTPUT -p tcp --dport 23 -j DROP",
+    "iptables -A INPUT -p udp --dport 23 -j DROP",
+    "iptables -A INPUT -p tcp --dport 23 -j DROP"
+   ],
+   "answer": 3,
+   "expl": "Telnet usa TCP 23 y el cliente se conecta al puerto 23 del servidor (puerto destino, --dport) en un paquete que entra (INPUT). --sport 23 sería el puerto de origen; OUTPUT filtra lo que sale; y Telnet no usa UDP.",
+   "origin": "practica"
+  },
+  {
+   "id": "m178",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Un atacante escanea el puerto 23 de tu servidor y la regla que lo cubre usa -j DROP. ¿Qué percibe el atacante?",
+   "options": [
+    "Recibe un mensaje ICMP de destino inalcanzable que le confirma que el puerto está cerrado",
+    "La conexión se acepta un instante y el cortafuegos la corta justo después",
+    "No recibe respuesta: no sabe si la máquina existe o está encendida; la conexión caduca",
+    "Recibe un aviso de que el cortafuegos ha registrado y bloqueado su intento"
+   ],
+   "answer": 2,
+   "expl": "DROP descarta en silencio (denegación). Es REJECT el que responde con un ICMP de destino inalcanzable (rechazo). El registro lo hace -j LOG y no se avisa al origen.",
+   "origin": "practica"
+  },
+  {
+   "id": "m179",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Quieres que quien intente entrar por Telnet (TCP 23) a tu servidor reciba de inmediato un «destino inalcanzable» en vez de esperar al tiempo de espera. ¿Qué regla usas?",
+   "options": [
+    "iptables -A INPUT -p tcp --dport 23 -j DROP",
+    "iptables -A INPUT -p tcp --dport 23 -j ACCEPT",
+    "iptables -A INPUT -p tcp --dport 23 -j LOG",
+    "iptables -A INPUT -p tcp --dport 23 -j REJECT"
+   ],
+   "answer": 3,
+   "expl": "REJECT descarta y avisa al origen con un ICMP de destino inalcanzable. DROP descarta sin responder (el cliente espera hasta el timeout), ACCEPT deja pasar y LOG solo anota en el registro, sin decidir nada.",
+   "origin": "practica"
+  },
+  {
+   "id": "m180",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "¿Para qué sirve la regla iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT?",
+   "options": [
+    "Aceptar cualquier conexión nueva que llegue desde Internet hacia el servidor",
+    "Registrar en el log todas las conexiones que ya están establecidas",
+    "Aceptar el tráfico de respuesta de conexiones ya establecidas o relacionadas",
+    "Descartar los paquetes que pertenecen a conexiones que ya se han cerrado"
+   ],
+   "answer": 2,
+   "expl": "Deja pasar las respuestas sin abrir puertos a conexiones nuevas. Es la base de una política restrictiva (lista blanca): todo denegado salvo lo explícito y el tráfico de retorno.",
+   "origin": "practica"
+  },
+  {
+   "id": "m181",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Un alumno configura la cadena INPUT en este orden:\n1) iptables -A INPUT -p tcp --dport 80 -s 192.168.1.0/24 -j ACCEPT\n2) iptables -A INPUT -j DROP\n3) iptables -A INPUT -p tcp --dport 22 -j ACCEPT\nDesde la LAN la web funciona, pero SSH no. ¿Cuál es el error?",
+   "options": [
+    "El DROP general está antes que la regla del 22, y la primera que coincide decide",
+    "Falta la opción -s en la regla del puerto 22 y por eso nunca coincide",
+    "SSH usa UDP y las reglas del ejemplo solo cubren tráfico TCP",
+    "La regla del puerto 80 bloquea todo el tráfico que no sea de la LAN"
+   ],
+   "answer": 0,
+   "expl": "No tiene sentido poner una regla que deniega todo y después permitir algo concreto: el paquete SSH coincide con la regla 2 y nunca llega a la 3. Hay que poner los ACCEPT concretos antes del DROP general (o usar -P INPUT DROP al final).",
+   "origin": "practica"
+  },
+  {
+   "id": "m182",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "¿Qué hace esta regla?\niptables -A FORWARD -i eth1 -o eth0 -s 192.168.1.0/24 -p tcp --dport 443 -j ACCEPT",
+   "options": [
+    "Permite que desde Internet (eth0) se acceda por HTTPS a los equipos de la LAN (eth1)",
+    "Permite reenviar HTTPS (TCP 443) de la LAN, que entra por eth1, hacia Internet por eth0",
+    "Permite el tráfico HTTPS que genera el propio cortafuegos hacia la LAN (eth1)",
+    "Descarta todo el tráfico de la LAN y deja pasar únicamente el HTTPS hacia eth0"
+   ],
+   "answer": 1,
+   "expl": "-i = interfaz de entrada, -o = interfaz de salida, -s = origen, --dport = puerto de destino y FORWARD = tráfico que atraviesa el equipo. El sentido contrario necesitaría -i eth0 -o eth1 y -d en lugar de -s. Y ACCEPT permite, no descarta.",
+   "origin": "practica"
+  },
+  {
+   "id": "m183",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Para impedir que los equipos de la LAN naveguen por HTTP, un alumno escribe:\niptables -A FORWARD -s 192.168.1.0/24 -p tcp --sport 80 -j DROP\ny siguen navegando. ¿Por qué?",
+   "options": [
+    "En FORWARD no se pueden filtrar puertos, solo direcciones IP de origen y destino",
+    "HTTP funciona sobre UDP y la regla solo vale para tráfico TCP, por eso falla",
+    "Falta la opción -o, que es obligatoria en todas las reglas de la cadena FORWARD",
+    "Debería ser --dport 80: las peticiones HTTP van al puerto 80 de destino"
+   ],
+   "answer": 3,
+   "expl": "--sport es el puerto de origen y los clientes usan un puerto alto aleatorio como origen; el 80 es el puerto de destino (--dport). Sí se pueden usar puertos en FORWARD y HTTP va sobre TCP.",
+   "origin": "practica"
+  },
+  {
+   "id": "m184",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "Tu router obtiene su IP pública dinámicamente de la operadora. ¿Qué objetivo de NAT es el adecuado para que la LAN salga a Internet?",
+   "options": [
+    "DNAT en PREROUTING, porque cambia la IP de destino de los paquetes de la LAN",
+    "MASQUERADE en POSTROUTING (tabla nat), porque toma la IP de salida de la interfaz",
+    "SNAT con una IP fija en --to-source, ya que MASQUERADE solo funciona con IP estática",
+    "ACCEPT en la tabla filter, porque con IPs privadas no hace falta ningún NAT"
+   ],
+   "answer": 1,
+   "expl": "MASQUERADE es un caso especial de SNAT que se usa siempre que la IP externa se obtiene dinámicamente. DNAT sirve para el sentido contrario (acceso desde fuera a servicios internos) y sin NAT las IPs privadas no salen a Internet.",
+   "origin": "practica"
+  },
+  {
+   "id": "m185",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "¿En qué tabla y cadena se escriben las reglas de SNAT y las de DNAT?",
+   "options": [
+    "SNAT: tabla nat, cadena POSTROUTING. DNAT: tabla nat, cadena PREROUTING",
+    "SNAT: tabla nat, cadena PREROUTING. DNAT: tabla nat, cadena POSTROUTING",
+    "Ambas en la tabla filter: SNAT en INPUT y DNAT en OUTPUT",
+    "Ambas en la tabla filter, cadena FORWARD"
+   ],
+   "answer": 0,
+   "expl": "Gancho: PRE = antes de enrutar, se cambia el DESTINO (DNAT, acceso desde fuera a un servidor interno); POST = después de enrutar, se cambia el ORIGEN (SNAT, salida de la LAN). La tabla filter es la de por defecto y solo filtra.",
+   "origin": "practica"
+  },
+  {
+   "id": "m186",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "¿Qué comando lista las reglas de la tabla filter con contadores de paquetes, sin resolver nombres y numerando las reglas?",
+   "options": [
+    "iptables -L -n -v",
+    "iptables -L -n --line-numbers",
+    "iptables -L -n -v --line-numbers",
+    "iptables -L -v --line-numbers"
+   ],
+   "answer": 2,
+   "expl": "-L lista, -n muestra IPs y puertos en numérico (sin resolver nombres), -v añade los contadores y --line-numbers numera las reglas (útil luego para borrar con -D). A cada alternativa le falta una de esas tres cosas.",
+   "origin": "practica"
+  },
+  {
+   "id": "m187",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "La regla número 3 de la cadena INPUT ya no hace falta. ¿Cómo la eliminas sin tocar las demás?",
+   "options": [
+    "iptables -F INPUT",
+    "iptables -D INPUT 3",
+    "iptables -I INPUT 3",
+    "iptables -L INPUT 3"
+   ],
+   "answer": 1,
+   "expl": "-D (delete) borra una regla concreta de la cadena, por número o por su especificación. -F borra todas las reglas de la cadena, -I inserta una regla nueva y -L solo lista.",
+   "origin": "practica"
+  },
+  {
+   "id": "m188",
+   "topic": "UF5 · iptables/NAT",
+   "source": "Práctica iptables",
+   "q": "En un servidor con la política de INPUT en DROP ejecutas iptables -F. ¿Qué ocurre con el tráfico entrante?",
+   "options": [
+    "Se borran las reglas y la política vuelve sola a ACCEPT, así que entra todo el tráfico",
+    "Solo se borran las reglas de la cadena OUTPUT; las de INPUT no se tocan",
+    "Se borran las reglas, pero la política sigue en DROP y se descarta todo lo entrante",
+    "El comando falla mientras la política de INPUT siga estando en DROP"
+   ],
+   "answer": 2,
+   "expl": "-F (flush) vacía las reglas, pero no cambia las políticas: eso solo lo hace -P. Por eso un flush con política DROP deja el servidor sin tráfico entrante.",
+   "origin": "practica"
+  },
+  {
+   "id": "m189",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "En /srv/sad-acl hay un archivo prueba.txt. ¿Qué hace setfacl -m u:juan:rw prueba.txt?",
+   "options": [
+    "Cambia el propietario del archivo prueba.txt para que pase a ser el usuario juan",
+    "Da lectura y escritura a todos los miembros del grupo que se llama juan",
+    "Quita a juan los permisos de lectura y escritura que tuviera en el archivo",
+    "Da a juan lectura y escritura mediante una entrada ACL, sin cambiar propietario ni grupo"
+   ],
+   "answer": 3,
+   "expl": "-m modifica/añade una entrada; u: indica usuario (g: sería grupo). No cambia el propietario (eso es chown) y para quitar la entrada se usa -x. Se comprueba con getfacl (debe aparecer user:juan:rw-).",
+   "origin": "practica"
+  },
+  {
+   "id": "m190",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "Quieres que el grupo sat tenga solo lectura sobre informe.txt, sin cambiar el grupo propietario del archivo. ¿Qué comando usas?",
+   "options": [
+    "setfacl -m g:sat:r informe.txt",
+    "setfacl -m u:sat:r informe.txt",
+    "chgrp sat informe.txt",
+    "setfacl -x g:sat informe.txt"
+   ],
+   "answer": 0,
+   "expl": "g: crea una entrada de grupo nombrado. u:sat sería un usuario llamado sat; chgrp cambia el grupo propietario (justo lo que no quieres); -x elimina la entrada en vez de crearla.",
+   "origin": "practica"
+  },
+  {
+   "id": "m191",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "Tras ejecutar setfacl -m m::--- prueba.txt, getfacl muestra:\nuser:juan:rw-    #effective:---\n¿Qué significa?",
+   "options": [
+    "Juan puede leer y escribir, porque el campo effective es solo informativo",
+    "La entrada de juan se ha eliminado del archivo al aplicar la máscara vacía",
+    "Juan conserva la entrada, pero la máscara deja sus permisos efectivos en ninguno",
+    "Juan solo puede leer, porque la máscara vacía deja pasar la lectura"
+   ],
+   "answer": 2,
+   "expl": "La máscara limita los permisos efectivos de las entradas de usuarios y grupos. La línea #effective muestra lo que realmente puede hacer. La entrada sigue existiendo (solo -x la elimina).",
+   "origin": "practica"
+  },
+  {
+   "id": "m192",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "En una ACL, la máscara (mask) limita los permisos efectivos de varias entradas. ¿A cuáles NO afecta?",
+   "options": [
+    "Al propietario del archivo y a la categoría other",
+    "Al grupo propietario del archivo y a sus miembros",
+    "A los usuarios con entrada nombrada, como u:juan",
+    "A los grupos con entrada nombrada, como g:sat"
+   ],
+   "answer": 0,
+   "expl": "La máscara afecta a usuarios nombrados, grupos nombrados y al grupo propietario. No limita al propietario (user::) ni a other::.",
+   "origin": "practica"
+  },
+  {
+   "id": "m193",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "¿Qué hace setfacl -k /srv/sad-acl/segundo?",
+   "options": [
+    "Elimina todas las ACL extendidas, tanto normales como predeterminadas",
+    "Elimina solo las ACL predeterminadas (default) del directorio",
+    "Elimina únicamente la entrada de un usuario concreto",
+    "Aplica la ACL de forma recursiva a todo el contenido del directorio"
+   ],
+   "answer": 1,
+   "expl": "-k = quitar las ACL por defecto. -b quita todas las ACL extendidas, -x quita una entrada concreta (por ejemplo u:juan) y -R es la recursividad.",
+   "origin": "practica"
+  },
+  {
+   "id": "m194",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "El directorio /srv/sad-acl/segundo ya contiene archivo1.txt y archivo2.txt. Ejecutas:\nsetfacl -d -m g:sat:rwX /srv/sad-acl/segundo\ny después creas nuevo.txt. ¿Qué archivos tendrán entrada del grupo sat?",
+   "options": [
+    "Los tres archivos, porque -d aplica la ACL también a lo que ya existía",
+    "Solo archivo1.txt y archivo2.txt, que son los que ya estaban en el directorio",
+    "Ninguno, porque -d solo tiene efecto cuando se combina con la opción -R",
+    "Solo nuevo.txt y lo que se cree después: -d marca lo que heredan los nuevos"
+   ],
+   "answer": 3,
+   "expl": "La ACL predeterminada (-d) no modifica los archivos que ya existían, solo afecta a los que se creen en adelante. Para lo existente hay que usar -R.",
+   "origin": "practica"
+  },
+  {
+   "id": "m195",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "Quieres que el grupo sat tenga rwX sobre todo lo que ya hay en /srv/sad-acl/segundo y también sobre lo que se cree en el futuro. ¿Qué comandos usas?",
+   "options": [
+    "setfacl -R -m g:sat:rwX /srv/sad-acl/segundo\nsetfacl -d -m g:sat:rwX /srv/sad-acl/segundo",
+    "setfacl -R -m g:sat:rwX /srv/sad-acl/segundo\ngetfacl /srv/sad-acl/segundo",
+    "setfacl -d -m g:sat:rwX /srv/sad-acl/segundo\ngetfacl /srv/sad-acl/segundo",
+    "setfacl -m g:sat:rwX /srv/sad-acl/segundo\nsetfacl -b /srv/sad-acl/segundo"
+   ],
+   "answer": 0,
+   "expl": "-R aplica a lo que ya existe y -d define la herencia para lo nuevo: hacen falta los dos. Solo -R deja sin cubrir los archivos futuros; solo -d no toca los actuales (getfacl solo comprueba); y -b borra todas las ACL extendidas que acabas de poner.",
+   "origin": "practica"
+  },
+  {
+   "id": "m196",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "Según el temario, ¿cuándo se considera extendida una ACL?",
+   "options": [
+    "Cuando solo tiene entradas de propietario, grupo y otros, sin máscara",
+    "Cuando se aplica con -R sobre un directorio y todo su contenido",
+    "Cuando incluye más entradas: máscara y usuarios o grupos nombrados",
+    "Cuando el archivo tiene permisos 777 para propietario, grupo y otros"
+   ],
+   "answer": 2,
+   "expl": "ACL estándar o mínima = solo propietario, grupo y otros. ACL extendida = además máscara y usuarios o grupos nombrados (se ve el + en ls -l).",
+   "origin": "practica"
+  },
+  {
+   "id": "m197",
+   "topic": "UF2 · ACL",
+   "source": "Práctica ACL (archivos)",
+   "q": "Un alumno quiere dar lectura y escritura a juan sobre prueba.txt y escribe:\nsetfacl -m juan:rw prueba.txt\n¿Cuál es el fallo?",
+   "options": [
+    "Falta la opción -R para que el cambio se aplique al archivo",
+    "Falta indicar el tipo de entrada: tendría que ser u:juan:rw",
+    "La opción -m solo sirve para modificar permisos de grupos",
+    "Hay que usar getfacl en lugar de setfacl para modificar permisos"
+   ],
+   "answer": 1,
+   "expl": "El formato de una entrada es tipo:nombre:permisos (u:, g:, o:, m:). Sin el tipo, setfacl no sabe si juan es un usuario o un grupo. getfacl solo consulta.",
+   "origin": "practica"
+  },
+  {
+   "id": "m198",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "Quieres que Squid no deje navegar a Facebook (ni www.facebook.com ni m.facebook.com). ¿Qué configuración es correcta?",
+   "options": [
+    "acl facebook dstdomain .facebook.com\nhttp_access allow facebook",
+    "acl facebook src .facebook.com\nhttp_access deny facebook",
+    "acl facebook port 80\nhttp_access deny facebook",
+    "acl facebook dstdomain .facebook.com\nhttp_access deny facebook"
+   ],
+   "answer": 3,
+   "expl": "dstdomain compara el dominio de destino de la petición (el punto inicial incluye los subdominios). La ACL solo define la condición: se activa con http_access deny. allow la dejaría pasar; src compara la IP de origen de los clientes, no dominios; y port 80 bloquearía toda la web.",
+   "origin": "practica"
+  },
+  {
+   "id": "m199",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "En Squid, ¿qué diferencia hay entre dstdomain facebook.com y dstdomain .facebook.com?",
+   "options": [
+    "Ninguna: el punto inicial es opcional y Squid lo ignora al comparar el dominio",
+    "Con punto coincide el dominio y sus subdominios; sin punto, solo facebook.com",
+    "Con el punto solo coinciden los subdominios y no el dominio principal",
+    "El punto obliga a Squid a resolver primero la IP del dominio y comparar"
+   ],
+   "answer": 1,
+   "expl": "El punto inicial es el comodín de subdominios. En el temario el ejemplo es acl prohibidas dstdomain google.com; para cubrir también www.google.com se escribe .google.com.",
+   "origin": "practica"
+  },
+  {
+   "id": "m200",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "Tienes este squid.conf:\nacl lan src 192.168.1.0/24\nacl facebook dstdomain .facebook.com\nhttp_access allow lan\nhttp_access deny facebook\nhttp_access deny all\nLos equipos de la LAN siguen entrando a Facebook. ¿Cómo se arregla?",
+   "options": [
+    "Cambiando http_access deny all por http_access allow all al final",
+    "Escribiendo la regla http_access deny !facebook antes de allow lan",
+    "No hay fallo: Squid aplica la última regla que coincide con la petición",
+    "Poniendo http_access deny facebook antes de http_access allow lan"
+   ],
+   "answer": 3,
+   "expl": "En el proxy el orden de los http_access es determinante: gana la primera que coincide. Si se permite toda la LAN antes, la petición ya ha pasado y el deny posterior no hace nada (igual que el orden de -A en iptables).",
+   "origin": "practica"
+  },
+  {
+   "id": "m201",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "¿Para qué sirve la última línea http_access deny all?",
+   "options": [
+    "Bloquea siempre a todos los clientes, aunque haya reglas allow antes",
+    "Borra las ACL que se hayan definido anteriormente en squid.conf",
+    "Deniega por defecto todo lo que no cumpla ninguna condición anterior",
+    "Registra en el log los accesos denegados por las reglas anteriores"
+   ],
+   "answer": 2,
+   "expl": "Como las reglas se evalúan en orden, deny all al final solo afecta a lo que no ha coincidido antes. Es el equivalente a la política DROP de iptables. No borra ACL ni registra nada.",
+   "origin": "practica"
+  },
+  {
+   "id": "m202",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "Dada esta configuración de Squid:\nacl lan src 192.168.1.0/24\nacl seguros port 80 443\nhttp_access allow lan seguros\nhttp_access deny all\n¿Qué permite?",
+   "options": [
+    "Navegar solo a los equipos de 192.168.1.0/24 y solo hacia los puertos 80 y 443",
+    "Navegar desde cualquier equipo, siempre que vaya hacia los puertos 80 o 443",
+    "Navegar a los equipos de la LAN hacia cualquier puerto de destino",
+    "Nada, porque el deny all final anula el allow que hay justo antes"
+   ],
+   "answer": 0,
+   "expl": "Las ACL de una misma línea http_access se combinan con Y (hay que cumplir todas): origen en la LAN Y puerto 80 o 443. El deny all solo se aplica a lo que no coincidió antes.",
+   "origin": "practica"
+  },
+  {
+   "id": "m203",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "Suponiendo acl lan src 192.168.1.0/24, ¿qué hace esta regla de Squid?\nhttp_access deny !lan",
+   "options": [
+    "Deniega a todo cliente que NO pertenezca a la red 192.168.1.0/24",
+    "Deniega el acceso a los clientes que pertenecen a la red 192.168.1.0/24",
+    "Permite navegar únicamente a los clientes que pertenecen a la LAN",
+    "Es un error de sintaxis, porque el ! no se admite en http_access"
+   ],
+   "answer": 0,
+   "expl": "El modificador ! delante del nombre de la ACL indica lo opuesto a lo dado en la lista. deny !lan = denegar a los que no son de la LAN. Una regla deny nunca permite nada.",
+   "origin": "practica"
+  },
+  {
+   "id": "m204",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "Con Squid quieres que solo el equipo 192.168.1.50 no pueda navegar, sin afectar al resto (la regla va antes del allow general). ¿Qué configuración es correcta?",
+   "options": [
+    "acl pc50 dst 192.168.1.50\nhttp_access deny pc50",
+    "acl pc50 src 192.168.1.50\nhttp_access allow pc50",
+    "acl pc50 src 192.168.1.50\nhttp_access deny pc50",
+    "acl pc50 dstdomain 192.168.1.50\nhttp_access deny pc50"
+   ],
+   "answer": 2,
+   "expl": "src es la IP de origen (el cliente que navega). dst sería la IP de destino (bloquearía las webs alojadas en esa IP); dstdomain compara nombres de dominio, no IPs; y allow lo dejaría navegar.",
+   "origin": "practica"
+  },
+  {
+   "id": "m205",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "¿Qué ventaja tiene Squid frente a iptables para bloquear facebook.com?",
+   "options": [
+    "Es más rápido porque solo analiza las cabeceras IP de cada paquete",
+    "Filtra por dominio sin necesitar ninguna ACL ni la directiva http_access",
+    "Trabaja en la capa de red, así que bloquea cualquier protocolo, no solo web",
+    "Trabaja a nivel de aplicación y filtra directamente por dominio (dstdomain)"
+   ],
+   "answer": 3,
+   "expl": "iptables filtra paquetes por cabeceras (IP y puerto), así que hay que buscar antes la IP. Los proxies funcionan en la capa de aplicación y trabajan con dominios, pero siempre mediante ACL activadas con http_access.",
+   "origin": "practica"
+  },
+  {
+   "id": "m206",
+   "topic": "UF6 · ACL de Squid",
+   "source": "Práctica ACL de Squid",
+   "q": "Defines acl prohibidas dstdomain .google.com en squid.conf, pero no añades ninguna línea http_access que la use. ¿Qué efecto tiene?",
+   "options": [
+    "Bloquea google.com, porque toda ACL con el nombre «prohibidas» deniega",
+    "Ninguno: la ACL solo define la condición; hay que activarla con http_access",
+    "Squid no arranca, porque no admite ACL definidas que luego no se usan",
+    "Permite google.com de forma explícita para todos los clientes"
+   ],
+   "answer": 1,
+   "expl": "Primero se define la lista de control (acl) y después se activa con http_access. El nombre de la ACL no significa nada para Squid: lo que decide es allow o deny.",
+   "origin": "practica"
+  },
+  {
+   "id": "m207",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "¿Dónde se sitúa normalmente un proxy inverso?",
+   "options": [
+    "Entre los usuarios de la red local e Internet, para que puedan navegar",
+    "Entre Internet y los servidores web internos, reenviando las peticiones de fuera",
+    "En el propio equipo del cliente, donde aplica su política de acceso",
+    "Entre los dos routers de una VPN site-to-site, cifrando el túnel"
+   ],
+   "answer": 1,
+   "expl": "Un proxy inverso se suele utilizar entre Internet y los servidores web. El que está entre la LAN e Internet es el proxy directo, y el que está en la máquina del cliente, un proxy local.",
+   "origin": "practica"
+  },
+  {
+   "id": "m208",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "¿Qué diferencia principal hay entre un proxy (directo) y un proxy inverso?",
+   "options": [
+    "El directo es para usuarios internos que salen; el inverso, para usuarios externos que entran",
+    "El directo es para usuarios externos que entran; el inverso, para usuarios internos que salen",
+    "El directo trabaja en la capa de aplicación y el inverso en la capa de red",
+    "El inverso no puede almacenar caché de páginas y el directo sí puede"
+   ],
+   "answer": 0,
+   "expl": "Por eso se dice que es un proxy-caché «al revés». Los dos funcionan en la capa de aplicación y el inverso también puede cachear.",
+   "origin": "practica"
+  },
+  {
+   "id": "m209",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "¿Cuáles son las dos funciones más importantes de un proxy inverso?",
+   "options": [
+    "El cifrado de discos y las copias de seguridad",
+    "La asignación de IPs (DHCP) y la resolución de nombres (DNS)",
+    "La seguridad y el equilibrado de carga",
+    "El antivirus y el antispam"
+   ],
+   "answer": 2,
+   "expl": "Seguridad (oculta y filtra lo que llega a los servidores) y equilibrado de carga (reparte el tráfico entre varios servidores para mejorar el rendimiento).",
+   "origin": "practica"
+  },
+  {
+   "id": "m210",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "¿Qué ventaja de seguridad aporta un proxy inverso delante de varios servidores web internos?",
+   "options": [
+    "Cifra los discos de los servidores internos para que nadie lea sus datos",
+    "Hace innecesario el cortafuegos perimetral, porque filtra todo el tráfico",
+    "Asigna una IP pública distinta a cada servidor interno de la red",
+    "Oculta los servidores reales tras un mismo nombre e IP; el cliente no conecta con ellos"
+   ],
+   "answer": 3,
+   "expl": "El proxy inverso hace que distintos servidores y servicios se muestren como una sola unidad. No sustituye al cortafuegos y no hace falta IP pública para cada servidor, justo lo contrario.",
+   "origin": "practica"
+  },
+  {
+   "id": "m211",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "Un proxy inverso delante de servidores web, ¿qué tráfico debe reenviar?",
+   "options": [
+    "Todo el tráfico que reciba, sea del puerto que sea, sin hacer selección",
+    "Solo el tráfico que procede de la red local y nunca el de Internet",
+    "Solo lo que quiere atender: peticiones web a los puertos 80 y 443",
+    "Solo el tráfico cifrado, es decir, las peticiones al puerto 443"
+   ],
+   "answer": 2,
+   "expl": "El proxy inverso solo reenvía las solicitudes que se quieren atender y así selecciona el tráfico, lo que mejora la seguridad.",
+   "origin": "practica"
+  },
+  {
+   "id": "m212",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "Tienes tres servidores web en la red interna, una única conexión a Internet y quieres acceder a ellos desde Internet repartiendo la carga. ¿Qué solución encaja?",
+   "options": [
+    "Un proxy inverso que reparta la carga entre los tres servidores",
+    "Un proxy transparente que actúe como puerta de enlace de la red",
+    "Un proxy NAT para que compartan una misma dirección IP",
+    "Un proxy local instalado en cada uno de los tres servidores"
+   ],
+   "answer": 0,
+   "expl": "El proxy inverso es útil cuando hay varios servidores en la red interna, una única conexión a Internet y se quiere acceder a ellos desde fuera. El transparente y el NAT sirven para la salida de los clientes internos.",
+   "origin": "practica"
+  },
+  {
+   "id": "m213",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "En una red los equipos usan como puerta de enlace la máquina del proxy y no han configurado nada en el navegador; los usuarios ni saben que hay un proxy. ¿Qué tipo de proxy es?",
+   "options": [
+    "Proxy inverso, que protege a los servidores internos frente a Internet",
+    "Proxy transparente: un proxy combinado con NAT, sin configurar clientes",
+    "Proxy local, que se instala en la misma máquina que el cliente",
+    "Proxy con autenticación, que identifica a cada usuario al conectarse"
+   ],
+   "answer": 1,
+   "expl": "El transparente enruta las conexiones por el proxy sin configurar el cliente. El inverso, en cambio, protege a los servidores internos frente a quienes vienen de Internet.",
+   "origin": "practica"
+  },
+  {
+   "id": "m214",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "¿Qué hace esta configuración de Nginx?\nserver {\n  listen 80;\n  server_name www.ejemplo.com;\n  location / {\n    proxy_pass http://192.168.1.10:8080;\n  }\n}",
+   "options": [
+    "Redirige al navegador del cliente a otra URL mediante una redirección HTTP 301",
+    "Da salida a Internet a los equipos de 192.168.1.0/24, como un proxy directo de la LAN",
+    "Bloquea el acceso a www.ejemplo.com para todos los clientes que lo soliciten",
+    "Reenvía las peticiones del puerto 80 al servidor interno 192.168.1.10:8080 (proxy inverso)"
+   ],
+   "answer": 3,
+   "expl": "proxy_pass reenvía la petición al servidor de dentro y devuelve la respuesta al cliente, que solo habla con el proxy. No redirige al cliente, y server_name/listen definen qué peticiones atiende el proxy, no a quién bloquea. (En clase no se vio esta herramienta; es la sintaxis estándar de Nginx.)",
+   "origin": "practica"
+  },
+  {
+   "id": "m215",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "En Apache como proxy inverso se usa:\nProxyPass \"/\" \"http://192.168.1.10/\"\nProxyPassReverse \"/\" \"http://192.168.1.10/\"\n¿Para qué sirve ProxyPassReverse?",
+   "options": [
+    "Reenvía al servidor interno las peticiones que llegan al puerto 80 del proxy",
+    "Reescribe las redirecciones de las respuestas para no revelar el servidor interno",
+    "Reparte la carga de peticiones entre varios servidores web del mismo grupo",
+    "Cifra con TLS el tráfico entre el proxy inverso y el servidor web interno"
+   ],
+   "answer": 1,
+   "expl": "ProxyPass envía las peticiones al servidor interno (reenvío); ProxyPassReverse ajusta las cabeceras de redirección (Location...) de las respuestas para que el cliente no vea la dirección interna. El reparto de carga y el cifrado son otras funciones. (Sintaxis estándar de Apache mod_proxy; no se vio en clase.)",
+   "origin": "practica"
+  },
+  {
+   "id": "m216",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "En un squid.conf aparecen estas líneas:\nhttp_port 80 accel defaultsite=www.ejemplo.com\ncache_peer 192.168.1.10 parent 80 0 no-query originserver\n¿Qué papel hace Squid con esta configuración?",
+   "options": [
+    "Proxy inverso (modo acelerador) delante del servidor web interno 192.168.1.10",
+    "Proxy directo que da salida a Internet a todos los equipos de la red local",
+    "Proxy transparente que intercepta la navegación de los clientes de la LAN",
+    "Filtro que deniega el acceso a www.ejemplo.com a todos los clientes"
+   ],
+   "answer": 0,
+   "expl": "accel pone a Squid en modo acelerador (proxy inverso) y cache_peer ... originserver indica el servidor real al que reenvía. (Sintaxis estándar de Squid; en las notas de clase solo se vieron las ACL y http_access.)",
+   "origin": "practica"
+  },
+  {
+   "id": "m217",
+   "topic": "UF6 · Proxy inverso",
+   "source": "Práctica proxy inverso",
+   "q": "Publicas tres servidores web internos a través de un proxy inverso situado en la DMZ. ¿Qué debe abrir el cortafuegos perimetral hacia Internet?",
+   "options": [
+    "Los puertos 80 y 443 directamente hacia cada uno de los tres servidores web internos",
+    "Todo el tráfico FORWARD hacia la red interna, para que el proxy pueda reenviar",
+    "Solo TCP 80 y 443 hacia la IP del proxy inverso; los servidores internos no se exponen",
+    "Todos los puertos hacia el proxy inverso, para que pueda atender cualquier servicio"
+   ],
+   "answer": 2,
+   "expl": "La gracia del proxy inverso es que Internet solo ve al proxy. El cortafuegos permite solo lo necesario (política restrictiva) y es el proxy quien reenvía a los servidores de dentro.",
+   "origin": "practica"
   }
  ],
  "essay": [
