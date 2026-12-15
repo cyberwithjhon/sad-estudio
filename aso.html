@@ -69,7 +69,8 @@ details.rev{margin-top:10px}details.rev summary{cursor:pointer;font-weight:600}
 .chk{display:flex;flex-direction:column;gap:6px;margin-top:6px} .chk label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px}
 button,label,.opt,.flip{cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.08);touch-action:manipulation}
 .subj{display:inline-flex;margin-left:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-weight:600;font-size:.85em;vertical-align:middle}.subj a{padding:4px 12px;color:var(--fg);text-decoration:none}.subj a.on{background:var(--acc);color:#fff}
-img.case{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin:8px 0;cursor:zoom-in;background:#fff}
+img.case.imgfail{min-height:60px;padding:18px;color:#555;background:#f3f4f6}
+img.case{display:block;max-width:100%;height:auto;min-height:28px;border-radius:8px;border:1px solid var(--line);margin:8px 0;cursor:zoom-in;background:#fff}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;overflow:auto;-webkit-overflow-scrolling:touch;display:none}
 #zoom img{display:block;width:min(1400px,230vw);max-width:none;height:auto}
 #zoom button{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:51}
@@ -150,7 +151,10 @@ function pickTxt(q,p){if(p==null||(Array.isArray(p)&&!p.length))return '(en blan
 function hasPick(p){return p!=null&&!(Array.isArray(p)&&!p.length);}
 function inPick(p,oi){return Array.isArray(p)?p.includes(oi):p===oi;}
 function togglePick(p,oi){p=Array.isArray(p)?p.slice():[];const k=p.indexOf(oi);if(k>=0)p.splice(k,1);else p.push(oi);return p;}
-function imgHtml(x){return x&&x.img?'<img class="case" src="'+esc(x.img)+'" alt="Imagen del caso" loading="lazy"><div class="mut" style="margin:-4px 0 6px">🔍 Toca la imagen para ampliarla</div>':'';}
+function imgHtml(x){return x&&x.img?'<img class="case" src="'+esc(x.img)+'" alt="Imagen del caso" decoding="async" onerror="imgRetry(this)"><div class="mut" style="margin:-4px 0 6px">🔍 Toca la imagen para ampliarla</div>':'';}
+// Si una imagen de caso no carga (red lenta o corte), se reintenta sola hasta 3 veces.
+function imgRetry(im){const n=+(im.dataset.rt||0);if(n>=3){im.classList.add('imgfail');im.alt='No se pudo cargar la imagen. Toca aquí para reintentar';im.onclick=()=>{im.dataset.rt=0;im.classList.remove('imgfail');imgRetry(im);};return;}
+  im.dataset.rt=n+1;const base=im.getAttribute('src').split('?')[0];setTimeout(()=>{im.src=base+'?r='+(n+1);},1200*(n+1));}
 document.addEventListener('click',ev=>{const t=ev.target;if(t&&t.matches&&t.matches('img.case')){const z=document.getElementById('zoom');z.querySelector('img').src=t.src;z.style.display='block';z.scrollTo(0,0);}});
 // ---- CORRECTOR AUTOMÁTICO DE DESARROLLO (sin red, sin claves) ----
 const ESS_STOP=new Set('a al algo ante con contra de del desde e el ella ello en entre es esta estan este esto ha han hay la las le les lo los me mi muy o os otra otro para pero por que se ser si sobre son su sus te tu un una uno unos unas y ya como cual cuales cuando donde mas u'.split(' '));
